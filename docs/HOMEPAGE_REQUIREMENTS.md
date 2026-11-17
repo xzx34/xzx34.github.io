@@ -1,6 +1,6 @@
 # 主页与 CV 维护要求
 
-最后整理：2026-11-11
+最后整理：2026-11-17
 
 ## 1. 本文档的用途与更新方式
 
@@ -238,7 +238,7 @@ CV 维护属于本任务的长期职责，工作目录为 `/Users/zixiang/Amadeu
 - 两份标准 CV 自 2026-11-11 起直接使用 [Yue Zhao 的 CV 模板](https://github.com/yzhao062/yzhao062.github.io/tree/main/cv)。`res.cls` 保持上游原文件及版权说明，个人适配集中在 `cv-yue-layout.tex`；来源和版本记录在 `TEMPLATE_SOURCE.md`。原 `resume.cls`、`cv-layout.tex`、`fonts/` 保留供历史材料使用。Makefile 继续通过 Tectonic 构建两份标准 CV，输出至 `../../output/pdf`。
 - CV Research Summary 保留用户确认的两条主线：**Evaluation and Post-Training** 与 **Trustworthy AI**；暂不设置 AI, Science, and Society。用户最新要求学习 Yue Zhao 的处理，细分为三个或四个具体方向；每点说明研究问题、方法与 insight，并以两列关键词呈现，不能只罗列领域名或逐篇串讲论文。当前完整版实现为四点，文案维护在 `research-summary.tex`；单页版使用 `research-summary-short.tex` 中对应的精简总述。这是 CV 的研究分类，不自动覆盖第 3 节仍有效的主页研究文案。JevOut 对应自然上下文引起的决策可靠性问题，不描述为资源使用研究；后训练相关描述须区分实际训练、环境与数据、反馈可靠性研究。
 - 两份 CV 共用 `career/resume/meta-experience.tex`。Meta AI 的身份使用 **Research Collaboration**，不能改写为实习或雇佣身份；更新该经历时维护共享文件，避免两份版本产生事实分歧。
-- 两份 CV 的 Education 包含 USC CS Ph.D.、Prof. Yue Zhao、FORTIS Lab 和预计 2030 年毕业，以及四川大学本科。用户于 2026-11-11 要求恢复本科条目，覆盖此前删除要求；使用已核实的 `Sichuan University`、`B.Eng. in Computer Science and Technology`、`Sep. 2022 -- Jun. 2026`、`Chengdu, China`，不沿用社交简介中的 B.S. 简称，也不添加未经要求的 GPA。
+- 两份 CV 的 Education 包含 USC CS Ph.D.、Prof. Yue Zhao、FORTIS Lab 和预计 2029 年 6 月毕业（以当前两份标准源文件为准），以及四川大学本科。用户于 2026-11-11 要求恢复本科条目，覆盖此前删除要求；使用已核实的 `Sichuan University`、`B.Eng. in Computer Science and Technology`、`Sep. 2022 -- Jun. 2026`、`Chengdu, China`，不沿用社交简介中的 B.S. 简称，也不添加未经要求的 GPA。
 - 研究经历明确说明主导项目，并在项目名称上提供对应链接：Meta AI—Grid-Bench；WeChat AI—AlgoWorlds；Alibaba—Inside the Unfair Judge；MBZUAI—SocialMaze、GTA、DyFlow；MINE Lab / Notre Dame—Cross-Lingual Pitfalls、Adaptive Distraction；MIT CTL—Temporal-IRL。有项目页时优先链接项目页，否则使用已核实的正式论文页或 arXiv 摘要页。Microsoft 保留主导 LLM/VLM 评测的描述，不虚构项目名或链接；论文作者与共同贡献标记不因经历中的 Led 表述而改变。
 - 两份标准 CV 的论文列表均以 Grid-Bench、AlgoWorlds 开头，JevOut 紧跟 DyFlow；其他论文保留各版本原有相对顺序。此排序仅用于 CV，不自动改变首页的 Latest Preprints / Selected Work。
 - Research Experience 更明确呈现后训练关联：AlgoWorlds 的可验证环境与轨迹生成、SocialMaze 的推理轨迹后训练、Cross-Lingual Pitfalls 的失败样例驱动后训练与迁移评测，以及 Inside the Unfair Judge 对训练反馈可靠性的启示。区分实际训练实验、训练数据/环境和评测方法；不得写成 Unfair Judge 已开展端到端 RLHF/RLAIF，也不得将 GTA/DyFlow 泛称为后训练成果。
@@ -251,6 +251,7 @@ CV 维护属于本任务的长期职责，工作目录为 `/Users/zixiang/Amadeu
 - 排版以阅读与空间分配为先，不以“保持页数、无溢出”代替视觉验收。新模板使用 res.cls 的侧栏结构；完整版论文采用作者在前、标题在后、随后列发表状态与链接的参考格式，完整记录位于 `publications-full.tex`，不改变作者、标题、状态或既定排序。单页版允许沿用紧凑的标题优先条目。论文条目、贡献说明和链接组不得跨页散落。
 - 尽量消除正文段落只有 1–2 个单词的尾行：优先准确地精简或补足内容，不为凑行添加空话。正式论文标题、作者与贡献标记不能为排版而改写，可通过合理断行和短语不拆分来控制尾行；避免强制两端对齐产生异常字间距。独立栏目标签、年份、机构名等不是需要凑字的正文尾行。
 - 修改个人 CV 的共享样式时，保持旧 `resume.cls`、匿名模板和历史申请快照不受影响；新增样式、联系信息、研究介绍及论文数据依赖均须加入 Makefile。验收应对比正文、实际 PDF 链接和元数据，并检查全部页面、页脚、页边距及字体嵌入。
+- CV 页脚的 Last updated 与实际维护日期同步，两份标准版共用日期；不能只更新 PDF 内容而遗留旧页脚。主页 CV 入口在稳定 PDF 路径后使用内容 SHA-256 前十二位作为 `?v=` 参数，每次更新 PDF 时同步该参数，避免旧浏览器缓存；原无参数地址继续可用。
 - 主页 `files/Zixiang_Xu_Full_CV.pdf` 是公开分发副本。任务包含网站 CV 更新时，使用已验证的标准完整版同步，并核对字节一致；记录维护职责本身不触发网站替换或发布。
 - 对外发送时从上述标准 PDF 中按用途选择；创建定制申请材料时另存快照。下表中的材料、匿名模板、备份和临时文件不自动随日常 CV 更新，也不自动删除或覆盖；Fellowship 专用源文件位于 `career/fellowships/`。
 
@@ -269,6 +270,13 @@ CV 维护属于本任务的长期职责，工作目录为 `/Users/zixiang/Amadeu
 | 排版检查与临时产物 | `tmp/pdfs/`；历史截图及临时文件 |
 
 ## 11. 待同步事项与变更记录
+
+### 2026-11-17：修复 CV 下载副本滞后
+
+- 核实网站仓库及线上 PDF 均仍为 11 月 11 日版本（SHA-256 `a31011e4bb458854980403dbc0d7bbef6e0cf20925f385fedef22754a1db073d`），而 Amadeus 两份标准 CV 已于 11 月 16 日改为预计 `Jun. 2029` 毕业；这次差异来自未同步的发布副本，不能只归因于浏览器缓存。
+- 保留标准 CV 的既有内容，仅将共享页脚更新日期改为 11 月 17 日，重新构建两份 PDF；完整版四页、单页版一页，63/43 个链接和元数据保留。与 11 月 16 日标准 PDF 比较，文字与逐页像素差异均只在页脚日期。
+- 网站同步标准完整版，SHA-256 `1966159d2fe14aacd5a3539a2cbbb9cf8a27d1e1f72f4697ba62a903d08e8d55`；桌面与窄屏共用的 CV 配置增加 `?v=1966159d2fe1`。主页正文、论文数据、风格及 Meta 展示边界不变。
+- 发布前的线上文件、旧版备份、编译日志和验证结果保存在 `/Users/zixiang/project/outputs/cv-sync-2026-11-17/`；部署后须核对带参数和原始 PDF 地址均与标准完整版字节一致，以及主页两个 CV 入口使用新参数。
 
 ### 2026-11-11：新版 CV 同步至网站
 
