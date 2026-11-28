@@ -111,7 +111,7 @@ I am a Ph.D. student in [Computer Science](https://www.cs.usc.edu/) at the [Univ
 <div class="service-list">
   <div class="service-item animate-on-scroll"><strong>Conference Reviewer</strong><p>AAAI 2027; ICLR 2026–2027; COLM 2026; NeurIPS 2026; NLPCC 2025.</p></div>
   <div class="service-item animate-on-scroll"><strong>ACL Rolling Review Reviewer</strong><p>February and May 2025; August and October 2026 cycles.</p></div>
-  <div class="service-item animate-on-scroll"><strong>Workshop Reviewer</strong><p>VLM4RWD at NeurIPS 2026; GroundLM and REALM at EMNLP 2026; Social Simulation with LLMs at COLM 2025.</p></div>
+  <div class="service-item animate-on-scroll"><strong>Workshop Reviewer</strong><p>Deployable AI (DAI) at AAAI 2027; VLM4RWD at NeurIPS 2026; GroundLM and REALM at EMNLP 2026; Social Simulation with LLMs at COLM 2025.</p></div>
 </div>
 
 <span class="anchor legacy-anchor" id="-miscellaneous"></span>

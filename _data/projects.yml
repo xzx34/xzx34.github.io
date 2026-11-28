@@ -1,5 +1,5 @@
 - name: "RewardAudit: Automated Testing of Rule-Based Verifiers for LLM Evaluation and RLVR"
-  description: "Model-free audits of reward functions and verifiers for reinforcement learning with verifiable rewards, detecting false rewards and incorrectly rejected answers without a model or GPU."
+  description: "Tests whether checkers reward incorrect answers or reject correct ones, without using a model or GPU. An audit of 185 open-source checkers confirmed high-severity defects in 81 of them."
   links:
     - label: "Code"
       url: "https://github.com/xzx34/RewardAudit"
