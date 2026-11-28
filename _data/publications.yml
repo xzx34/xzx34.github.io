@@ -135,6 +135,35 @@
     - label: "Code & Data"
       url: "https://github.com/xzx34/GTA"
 
+- title: "Crucible: Evaluating LLM Agents in Executable Chemistry Research Environments"
+  preprint: true
+  venue:
+    - "Preprint 2026"
+  authors: "Yinjun Liu*, Xinye Li*, Ruisen Peng*, Lang Gao, <strong>Zixiang Xu</strong>, Zirui Song, Xiuying Chen <span class='equal-contribution'>(* Equal contribution)</span>"
+  links:
+    - label: "Paper"
+      url: "https://arxiv.org/abs/2611.34254"
+
+- title: "ProbeAgent: Principled Diagnosis of Agent Failures in Verifiable Environments"
+  preprint: true
+  venue:
+    - "Preprint 2026"
+  authors: "Yue Huang, Yuchen Ma, Shuhang Lin, Yuyang Wu, Zixuan Weng, <strong>Zixiang Xu</strong>, Xiangqi Wang, Yuexing Hao, Yujun Zhou, Yue Zhao, Olexandr Isayev, Stefan Feuerriegel, Xiangliang Zhang"
+  links:
+    - label: "Project Page"
+      url: "https://howiehwong.github.io/probeagent/index.html"
+    - label: "Paper"
+      url: "https://arxiv.org/abs/2611.26897"
+
+- title: "What a Calibrated Probability Hides: Belief-Level Post-Training for Decision Models"
+  preprint: true
+  venue:
+    - "Preprint 2026"
+  authors: "Xinye Li*, Zirui Song*, Huaxing Liu, Xiang Wang, Shuai Li, <strong>Zixiang Xu</strong>, Yinjun Liu, Zhewen Zhang, Xiaojun Chang, Xiuying Chen <span class='equal-contribution'>(* Equal contribution)</span>"
+  links:
+    - label: "Paper"
+      url: "https://arxiv.org/abs/2611.25168"
+
 - title: "Do LLMs “Feel”? Emotion Circuits Discovery and Control"
   venue:
     - "ICML 2026"
