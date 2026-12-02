@@ -1,6 +1,6 @@
 # 主页与 CV 维护要求
 
-最后整理：2026-11-28
+最后整理：2026-12-01
 
 ## 1. 本文档的用途与更新方式
 
@@ -272,6 +272,12 @@ CV 维护属于本任务的长期职责，工作目录为 `/Users/zixiang/Amadeu
 | 排版检查与临时产物 | `tmp/pdfs/`；历史截图及临时文件 |
 
 ## 11. 待同步事项与变更记录
+
+### 2026-12-01：Grid-Bench 的 AAAI 2027 GSR-VLM workshop 版本
+
+- Grid-Bench 在 Latest Preprints、完整论文页及三版 CV 中继续以公开 arXiv 标题作为唯一论文条目，Paper 指向 `https://arxiv.org/abs/2610.22312`。首页使用单列条目末尾的 workshop 链接，完整论文页在会议栏展示录用说明。
+- 独立项目页注明录用稿标题 `Grid-Bench: Evaluating Spatial State Prediction in LLMs`，venue 使用 [GSR-VLM Workshop at AAAI 2027](https://gsr-vlm.org/)。展示形式以主办方正式通知或具名日程为准。
+- 本轮只纳入 Grid-Bench 的录用信息。用户指定暂缓的两项工作，等待其各自的 arXiv 记录正式公开后再考虑加入主页、项目页和三版 CV。
 
 ### 2026-11-28：补合作预印本、DAI 审稿并新增两页 CV
 

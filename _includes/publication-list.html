@@ -17,6 +17,9 @@
       {% for venue_line in paper.venue %}
       <span>{{ venue_line }}</span>
       {% endfor %}
+      {% if paper.workshop_version %}
+      <span>Workshop version accepted at the <a href="{{ paper.workshop_version.url | escape }}">{{ paper.workshop_version.venue | escape }}</a></span>
+      {% endif %}
     </div>
     {% endunless %}
     <div class="publication-details">
@@ -31,6 +34,9 @@
         <span class="pub-btn pub-btn--pending" role="link" aria-disabled="true" title="{{ link.label | escape }} link forthcoming" aria-label="{{ link.label | escape }} for {{ paper.title | escape }} — forthcoming">{{ link.label | escape }}</span>
         {% endif %}
         {% endfor %}
+        {% if include.group == 'preprints' and paper.workshop_version %}
+        <a class="pub-btn" href="{{ paper.workshop_version.url | escape }}" aria-label="Workshop version of {{ paper.title | escape }} accepted at the {{ paper.workshop_version.venue | escape }}">{{ paper.workshop_version.venue | escape }}</a>
+        {% endif %}
       </div>
       {% endif %}
     </div>
