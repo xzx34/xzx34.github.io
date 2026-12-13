@@ -575,6 +575,49 @@ body {
     font-size: 1em;
 }
 
+.bio-section p,
+.project-item p,
+.experience-item p {
+    text-wrap: pretty;
+}
+
+@media (max-width: 610px) {
+    .author__content { min-width: 115px; }
+    .sidebar .author__name {
+        font-size: 1.02em;
+        line-height: 1.3;
+
+        span { display: block; white-space: nowrap; }
+    }
+
+    .author__urls-wrapper { flex: 1; max-width: 147px; }
+    .author__urls_sm {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(28px, 1fr));
+        padding: 0;
+        font-size: 1.5rem;
+        line-height: 1.5;
+
+        a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 32px;
+            min-height: 35px;
+        }
+    }
+
+    .greedy-nav .visible-links li a { margin-inline: .45rem; }
+}
+
+@media (max-width: 365px) {
+    .author__content { min-width: 110px; }
+    .author__urls_sm {
+        font-size: 1.32rem;
+        a { min-width: 26px; }
+    }
+}
+
 /* A quiet, keyboard-accessible pronunciation disclosure below the name. */
 .sidebar:has(.author__pronunciation[open]) {
     position: relative;
@@ -779,6 +822,28 @@ body {
 
 .masthead__menu {
     position: relative;
+    // Keep the theme switch outside the width used by the responsive menu.
+    padding-right: 3.2rem;
+}
+
+.greedy-nav {
+    min-width: 0;
+
+    button {
+        color: #707c87;
+        background: transparent;
+        border-radius: 5px;
+
+        &:not(.close) .navicon,
+        .navicon::before,
+        .navicon::after { background: currentColor; }
+    }
+}
+
+.greedy-nav button:focus-visible,
+.theme-toggle:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
 }
 
 .theme-toggle {
@@ -803,7 +868,7 @@ body {
         border-color: rgba(0, 54, 159, 0.15);
     }
 
-    &:focus {
+    &:focus:not(:focus-visible) {
         outline: none;
     }
 }
@@ -838,6 +903,8 @@ body {
 
     .greedy-nav {
         background: #161b22;
+
+        button { color: #afbac5; }
 
         a {
             color: #8b949e;

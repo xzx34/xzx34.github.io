@@ -9,7 +9,8 @@
   </div>
 
   <div class="author__content">
-    <h3 class="author__name">{{ author.name }}</h3>
+    {% assign name_parts = author.name | split: "（" %}
+    <h3 class="author__name">{{ name_parts.first | escape }}{% if name_parts.size > 1 %}<span lang="zh-Hans">（{{ name_parts.last | escape }}</span>{% endif %}</h3>
     {% if author.pronunciation %}
     <details class="author__pronunciation">
       <summary>How to pronounce?</summary>
@@ -26,9 +27,6 @@
   <div class="author__urls-wrapper">
     <!-- <button class="btn btn--inverse">More Info & Contact</button> -->
     <ul class="author__urls social-icons">
-      {% if site.description %}
-        <li><div style="white-space: normal; margin-bottom: 1em;">{{ site.description }}</div></li>
-      {% endif %}
       {% if author.employer %}
         <li><i class="fas fa-fw fa-university" aria-hidden="true"></i> {{ author.employer }}</li>
       {% endif %}

@@ -2,7 +2,7 @@
 permalink: /publications/
 title: "Publications"
 seo_title: "Publications | Zixiang Xu"
-description: "Publications by Zixiang Xu on frontier model evaluation, post-training, AI for scientific discovery, and the societal implications of AI."
+description: "Publications by Zixiang Xu on large language model post-training, frontier model evaluation, trustworthy AI, and AI for mathematics and science."
 excerpt: "All publications by Zixiang Xu"
 author_profile: true
 ---
