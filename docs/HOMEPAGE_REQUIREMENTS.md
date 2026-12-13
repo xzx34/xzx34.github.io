@@ -1,6 +1,6 @@
 # 主页与 CV 维护要求
 
-最后整理：2026-12-01
+最后整理：2026-12-13
 
 ## 1. 本文档的用途与更新方式
 
@@ -24,29 +24,35 @@
 
 ## 3. 身份、研究介绍与 Previous Affiliations
 
+**研究叙事以用户确认的 2026-12-12 版 CV 为准，见 10.1。** 用户已确认四段研究介绍、可公开的训练规模及独立生成的无电话公开版 CV。
+
 ### 3.1 身份与组织方式
 
 - 已正式入学：使用 USC Computer Science Ph.D. student，不使用 Incoming，也不擅自改为 Ph.D. candidate。
 - 开头保留 Computer Science、University of Southern California、Prof. Yue Zhao、FORTIS Lab 及其链接。
 - 主页使用 **Prof. Yue Zhao**。其他平台短简介中的 **Dr. Yue Zhao** 不自动替换主页用词。
 - 用户确认暂不向网站正文、经历、News 或身份元数据加入 Meta AI 合作经历，也不因此将 Internships 改名。标准 CV 中的 Meta AI `Research Collaboration` 保留；更新公开 CV 副本不表示将该经历加入主页正文。
-- 身份介绍后直接进入两个研究方向，不加独立引入句；每个方向采用“加粗概念 + 一段说明”，不拆成子方向 bullet list，也不逐篇串讲论文成果。
-- 研究介绍应表达抽象的研究理念和长期追求，避免空泛冗长的哲学铺垫。
+- 身份介绍后直接进入研究方向，不加独立引入句。当前页面有四段，每段采用“加粗概念 + 一段说明”，不拆成子方向 bullet list，也不逐篇串讲论文成果。
+- 每段用具体研究问题、方法或例子说明已做的工作，避免冗长铺垫。训练规模放在实习经历里。
 
-### 3.2 两个方向的含义
+### 3.2 四个方向的顺序
 
-- **Frontier Model Evaluation and Post-Training.** 通过高难度评测、交互环境和自动化方法探索前沿 AI 系统的能力边界、系统性地暴露模型失败，并将这些失败转化为可扩展的监督、训练数据和反馈，促成新的可泛化能力。不能收窄成仅研究 robustness、能力在何种条件下成立，或如何破坏稳定性。
-- **AI, Science, and Society.** 研究 AI 如何参与科学发现和复杂智力工作，以及人类如何可靠地检验并利用 AI 产生的知识。关注有效性、假设、不确定性、可审计性和可解释性；可解释性只是普通组成部分，不是主标题或中心。更广泛的追求是：当 AI 的能力和推理超越人类认知范围时，人类如何保有有意义的自主性，决定信任什么、追求什么，并将这些能力转化为服务人类目标的知识与行动。
+1. **Post-Training**。大规模监督微调与强化学习、工具使用环境、奖励验证器审计。
+2. **Frontier Model Evaluation**。可执行环境与自动搜索，发现平均分掩盖的失败。
+3. **Trustworthy AI**。上下文对决策的影响、评分偏差、智能体工具与工作流变化带来的风险。
+4. **AI for Mathematics and Science**。协作证明与验证、数学问题评测和化学研究任务。
 
 ### 3.3 已批准的完整文案
 
-以下是当前定稿；除非用户要求修改，不再次改写：
-
 > I am a Ph.D. student in [Computer Science](https://www.cs.usc.edu/) at the [University of Southern California](https://www.usc.edu/), advised by [Prof. Yue Zhao](https://viterbi-web.usc.edu/~yzhao010/) in the [FORTIS Lab](https://viterbi-web.usc.edu/~yzhao010/lab.html).
 >
-> **Frontier Model Evaluation and Post-Training.** My research focuses on discovering the capability boundaries of frontier AI systems and turning those boundaries into learning opportunities. I build challenging evaluations and interactive environments that systematically elicit model failures, and develop automated methods to identify what increasingly capable models still cannot reliably do. My broader goal is to convert these failures into scalable supervision, training data, and feedback that enable models to acquire new, generalizable capabilities.
+> **Post-Training.** I train large language models at scale with supervised fine-tuning and reinforcement learning. I build environments for tool use and audit [reward verifiers](https://github.com/xzx34/RewardAudit) to find cases where they accept flawed solutions or reject correct ones.
 >
-> **AI, Science, and Society.** I study how increasingly capable AI systems can participate in scientific discovery and other forms of complex intellectual work, and how humans can reliably verify and build upon the knowledge they produce. As AI-generated ideas and results grow in complexity, producing useful outputs is no longer enough: we need methods for evaluating their validity, exposing their assumptions and uncertainties, and making them auditable and interpretable even when their full reasoning exceeds human understanding. More broadly, I am interested in how humans can retain meaningful agency in a world where AI increasingly operates beyond our cognitive reach—deciding what to trust, what to pursue, and how to translate increasingly superhuman capabilities into knowledge and action that serve human goals.
+> **Frontier Model Evaluation.** I design executable environments to test spatial, algorithmic, and social reasoning. I use automated search to uncover failures that average scores hide, such as questions a model gets right in English but wrong in another language.
+>
+> **Trustworthy AI.** A single sentence of context can flip a model’s decision. I study when this happens, why LLM judges give biased scores, and how changes to an agent’s tools or workflow affect its reliability.
+>
+> **AI for Mathematics and Science.** I lead the [Open Conjecture Platform](https://www.goldbach.tech/?lang=en), where AI agents collaborate on the strong Goldbach conjecture. Lean checks the proof of each lemma so others can build on it. I also evaluate how models pose mathematical problems and how agents tackle research tasks in chemistry.
 
 ### 3.4 Previously at
 
@@ -160,19 +166,20 @@ SocialMaze 同时保留 **Findings of EMNLP 2026** 和 **SocialSim @ COLM 2025 �
 10. LinkedIn
 11. Twitter
 
-窄屏联系方式从 Email 开始，维持上述联系链接的相对顺序。小红书应在 LinkedIn、Twitter 之前。新增社交工具须先明确其用途，不为凑数量添加入口。
+侧栏不重复展示站点搜索摘要。610px 及以下宽度将中英文姓名分行，九个联系入口按三行三列显示，导航菜单与主题切换按钮各自留出空间。窄屏联系方式从 Email 开始，维持上述联系链接的相对顺序。小红书应在 LinkedIn、Twitter 之前。新增社交工具须先明确其用途，不为凑数量添加入口。
 
 ## 8. 其他栏目
 
-- **Tools & Platforms**：在 All publications 按钮之后、Honors and Awards 之前独立展示非论文工具与平台；数据维护于 `_data/projects.yml`，由 `_includes/project-list.html` 渲染，复用现有单列条目、按钮和动画。只展示项目名、简短用途、真实发布状态及可用入口，不虚构论文、会议或 Paper 按钮，不计入论文数量。
+- **Research Software & Platforms**（保留锚点 `#tools-platforms`）：在 All publications 按钮之后、Honors and Awards 之前独立展示非论文工具与平台；数据维护于 `_data/projects.yml`，由 `_includes/project-list.html` 渲染，复用现有单列条目、按钮和动画。展示项目名、本人职责、可验证成果和可用入口，不虚构论文、会议或 Paper 按钮，不计入论文数量。
 - 未公开工具通常使用禁用的 Coming soon 按钮；用户明确要求提前提供已知仓库链接时可按其要求启用，但不因主页更新自动公开私有仓库，也不虚构已经开源的状态。RewardAudit 已公开，Code 指向官方仓库。其审计覆盖 185 个开源 checker，其中 81 个至少有一项已确认的高严重性缺陷。Arena 的展示名称及开放范围以正式网站与用户确认的标题为准。
-- 两个项目完整标题为 `RewardAudit: Automated Testing of Rule-Based Verifiers for LLM Evaluation and RLVR` 和 `MathInsight Arena: Expert Evaluation of LLMs on Posing, Judging, and Developing Mathematical Research Problems`；主页与三份标准 CV 使用相同标题。
+- 三个项目按此顺序展示，完整标题为 `RewardAudit: Automated Testing of Rule-Based Verifiers for LLM Evaluation and RLVR`、`Open Conjecture Platform: Lean-Verified Collaborative Mathematics with AI Agents` 和 `MathInsight Arena: Expert Evaluation of LLMs on Posing, Judging, and Developing Mathematical Research Problems`；主页与三份标准 CV 使用相同标题。
 - **Honors and Awards**：每项奖项提供简短、易理解的解释，以最新 CV 为依据；不能只列奖名，也不能编造获奖比例或含金量。
 - 当前主要奖项：USC Annenberg Fellowship（2026）、CCF Elite Collegiate Award（2024）、ICPC Asia Jinan Regional Gold Medal（2022）、NOI Silver Medal（2020）。
 - **Internships**：保留清晰的时间、团队和身份；WeChat AI 不加 Tencent 前缀，Notre Dame 经历明确为 MINE Lab。
+- 用户确认可在 WeChat AI 经历中公开 671B WeLM 和 512 张 NVIDIA H200 的训练规模。AlgoWorlds 的 240 个可验证环境覆盖十类优化问题。区分训练职责与项目主导职责。
 - Internships 每段经历用简短的 Led 描述说明主导工作，项目名称直接带链接：WeChat AI—AlgoWorlds；Alibaba—Inside the Unfair Judge；MBZUAI—SocialMaze、GTA、DyFlow；MINE Lab / Notre Dame—Cross-Lingual Pitfalls、Adaptive Distraction；MIT CTL—Temporal-IRL。Microsoft 写明主导 LLM/VLM 评测，不虚构项目名或链接。有项目页时链接项目页，否则使用已核实的正式论文页或 arXiv 摘要页；不新增独立按钮或 PDF 入口。
 - Meta AI 合作经历继续不出现在主页 Internships、Previously at、News 或身份元数据中。该边界不影响 CV 中已有的 Research Collaboration，也不删除 Grid-Bench 论文条目。
-- **Reviewing Service**：明确显示 Conference Reviewer、ACL Rolling Review Reviewer、Workshop Reviewer 等角色，不能只写 Conferences 再列会议名。
+- **Reviewing Service**：明确显示 Conference Reviewer、ACL Rolling Review Reviewer、Workshop Reviewer 等角色，不能只写 Conferences 再列会议名。AAAI 2027 的 workshop 审稿包括 DAI 和 MATH4AI。
 - **Miscellaneous**：必须保留；使用第一人称，不用 he / his。保留电影、游戏、视觉小说，以及田中ロミオ、CROSS†CHANNEL、Rewrite 等已确认内容，不顺带重写收藏列表。
 
 ## 9. 项目页、仓库和维护流程
@@ -189,6 +196,7 @@ SocialMaze 同时保留 **Findings of EMNLP 2026** 和 **SocialSim @ COLM 2025 �
 
 ### 9.1 SEO、GEO 与学术实体元数据
 
+- 首页、论文页、站点摘要和 Person 的 `knowsAbout` 与第 3 节四个研究方向同步。Person 的描述优先复用页面 description。
 - 共享 SEO 模板使用页面级 `seo_title` 和 `description`，每页只生成一个 `<title>`、meta description、canonical、Open Graph 和 Twitter 元数据；不要在自定义 head 中重复生成同类标签。
 - 首页保持恰好一个仅供辅助技术读取的 H1；可见栏目标题使用 H2 和 `.section-heading`，但须保留原有字号、下划线动画、滚动偏移、旧锚点、暗色模式和窄屏表现。
 - 项目 landing page 的浏览器标题和搜索摘要可以为可检索性做精简；页面可见论文标题、`citation_title` 和 JSON-LD `name` 必须保留正式论文全名。
@@ -205,7 +213,7 @@ SocialMaze 同时保留 **Findings of EMNLP 2026** 和 **SocialSim @ COLM 2025 �
 - 首页 `ProfilePage → Person` 使用稳定 `https://xzx34.github.io/#person`，项目页中 Zixiang Xu 的作者实体引用相同 `@id` 并关联 ORCID。DBLP 与 Semantic Scholar 在独立作者页面稳定前不加入 `sameAs`。
 - Previous affiliations 的七个行内 logo 是装饰性图片，继续保留 `alt=""` 和 `aria-hidden="true"`。这是正确的无障碍实现；不要为了消除 Bing 的低级告警而重复朗读相邻机构名称。
 - 站点更新频率较低，当前不配置 IndexNow；使用 sitemap 和必要时的单页重新索引请求，不为低频更新增加持久密钥或部署工作流。
-- CV PDF 需保留 Title、Author、Subject 和 Keywords 文档元数据；修改后从源文件重建并渲染核对全部页面，单页版须保持一页。同步网站 CV 时，确保网站副本与对应的源输出字节一致；权威源文件与发布文件见 10.1。
+- CV PDF 需保留 Title、Author、Subject 和 Keywords 文档元数据；修改后从源文件重建并渲染核对全部页面，单页版须保持一页。同步网站 CV 时，确保网站副本与无电话的 `Zixiang_Xu_Public_CV.pdf` 字节一致；权威源文件与发布文件见 10.1。
 
 ## 10. 主要维护位置
 
@@ -234,27 +242,38 @@ CV 维护属于本任务的长期职责，工作目录为 `/Users/zixiang/Amadeu
 | 两页版 | `/Users/zixiang/Amadeus/career/resume/Zixiang_Xu_TwoPage_CV.tex` | `/Users/zixiang/Amadeus/output/pdf/Zixiang_Xu_TwoPage_CV.pdf` |
 | 单页版 | `/Users/zixiang/Amadeus/career/resume/Zixiang_Xu_OnePage_CV.tex` | `/Users/zixiang/Amadeus/output/pdf/Zixiang_Xu_OnePage_CV.pdf` |
 
-长期维护规则：
+#### 研究叙事与贡献归属（用户于 2026-12-13 确认）
+
+以 2026-12-12 版标准 CV 为当前依据。完整版第一页及 `research-summary.tex` 记录详细叙事，两页版给出四段短述，单页版给出一句概括。旧版的两个研究方向，以及把后训练只写成评测之后的长期目标的写法，均已过时。四个方向按下列顺序介绍：
+
+1. **Post-Training**。实际开展大模型监督微调与强化学习，构建训练环境并审计奖励。区分在 WeChat AI 运行 WeLM 训练、主导 AlgoWorlds 建设可验证的工具使用环境并生成训练轨迹、主导 RewardAudit 检查奖励及评测验证器。模型与集群规模见标准 CV，不把训练经历写成主导整个基础模型项目。
+2. **Frontier Model Evaluation**。用可执行环境测试能力，主动搜索平均分掩盖的失败。Grid-Bench 测空间状态变化，AlgoWorlds 测工具使用，Graph Theory Bench 和 SocialMaze 分别测图推理与社会推理。Cross-Lingual Pitfalls 和 Adaptive Distraction 通过搜索发现跨语言、上下文干扰导致的失败。论文列表仍使用正式标题。
+3. **Trustworthy AI**。JevOut 研究自然上下文对模型决策的影响，Inside the Unfair Judge 研究评分偏差的内部表示、因果干预和失败预测，agent-risk 评估改变智能体、工具或工作流程带来的风险。
+4. **AI for Mathematics and Science**。重点是智能体如何协作解决开放研究问题，以及如何验证和评价成果。用户是 [Open Conjecture Platform](https://www.goldbach.tech/?lang=en) 的项目负责人，负责工程、证明工作和论文。项目最初三周，1,200 多位贡献者的智能体产出 4,600 多条经 Lean 验证的引理，推进强哥德巴赫猜想研究。保留统计时段和团队归属，不能写成已证明猜想。用户主导 MathInsight Arena，以数学专家评估模型提出、判断和发展研究问题的能力，参与 Crucible 化学研究环境工作。
+
+#### 长期维护规则与当前版本
 
 - 主要修改 `career/resume/` 中的源文件，再编译生成 `output/pdf/` 中的上述三份 PDF；不直接编辑生成的 PDF，也不以网站副本反向覆盖源文件。
 - 三个版本统一使用 [Yue Zhao 的 CV 模板](https://github.com/yzhao062/yzhao062.github.io/tree/main/cv)。`res.cls` 保持上游原文件及版权说明，个人适配集中在 `cv-yue-layout.tex`；来源和版本记录在 `TEMPLATE_SOURCE.md`。原 `resume.cls`、`cv-layout.tex`、`fonts/` 保留供历史材料使用。Makefile 继续通过 Tectonic 构建三份标准 CV，输出至 `../../output/pdf`。
-- CV Research Summary 保留用户确认的两条主线：**Evaluation and Post-Training** 与 **Trustworthy AI**；暂不设置 AI, Science, and Society。用户最新要求学习 Yue Zhao 的处理，细分为三个或四个具体方向；每点说明研究问题、方法与 insight，并以两列关键词呈现，不能只罗列领域名或逐篇串讲论文。当前完整版实现为四点，文案维护在 `research-summary.tex`；两页版以两小段概括两条主线；单页版使用 `research-summary-short.tex` 中对应的精简总述。这是 CV 的研究分类，不自动覆盖第 3 节仍有效的主页研究文案。JevOut 对应自然上下文引起的决策可靠性问题，不描述为资源使用研究；后训练相关描述须区分实际训练、环境与数据、反馈可靠性研究。
+- 完整版 Research Summary 按上述四个方向说明研究问题、本人工作和成果，每段后用 `keywordrow` 横排三个关键词。两页版在主文件中按相同顺序写四段，单页版使用 `research-summary-short.tex` 精简总述。
 - 三份 CV 共用 `career/resume/meta-experience.tex`。Meta AI 的身份使用 **Research Collaboration**，不能改写为实习或雇佣身份；更新该经历时维护共享文件，避免版本之间产生事实分歧。
-- 三份 CV 的 Education 包含 USC CS Ph.D.、Prof. Yue Zhao、FORTIS Lab 和预计 2029 年 6 月毕业（以当前标准源文件为准），以及四川大学本科。用户于 2026-11-11 要求恢复本科条目，覆盖此前删除要求；使用已核实的 `Sichuan University`、`B.Eng. in Computer Science and Technology`、`Sep. 2022 -- Jun. 2026`、`Chengdu, China`，不沿用社交简介中的 B.S. 简称，也不添加未经要求的 GPA。
-- 研究经历明确说明主导项目，并在项目名称上提供对应链接：Meta AI—Grid-Bench；WeChat AI—AlgoWorlds；Alibaba—Inside the Unfair Judge；MBZUAI—SocialMaze、GTA、DyFlow；MINE Lab / Notre Dame—Cross-Lingual Pitfalls、Adaptive Distraction；MIT CTL—Temporal-IRL。有项目页时优先链接项目页，否则使用已核实的正式论文页或 arXiv 摘要页。Microsoft 保留主导 LLM/VLM 评测的描述，不虚构项目名或链接；论文作者与共同贡献标记不因经历中的 Led 表述而改变。
-- 三个版本的论文列表均以 Grid-Bench、AlgoWorlds 开头；在同时入选 DyFlow 与 JevOut 的版本中，JevOut 紧跟 DyFlow；其他论文保留各版本原有相对顺序。此排序仅用于 CV，不自动改变首页的 Latest Preprints / Selected Work。
+- 三份 CV 的 Education 包含 USC CS Ph.D.、Prof. Yue Zhao、FORTIS Lab 和预计 2029 年 6 月毕业，以及四川大学本科。当前本科条目为 `Sichuan University`、`B.Eng. in Computer Science and Technology`、`Sep. 2022 -- Jun. 2026`，不沿用社交简介中的 B.S. 简称，也不添加未经要求的 GPA。
+- 研究经历明确说明主导项目，并在项目名称上提供对应链接：Meta AI—Grid-Bench、JevOut；WeChat AI—AlgoWorlds；Alibaba—Inside the Unfair Judge；MBZUAI—SocialMaze、GTA、DyFlow；MINE Lab / Notre Dame—Cross-Lingual Pitfalls、Adaptive Distraction；MIT CTL—Temporal-IRL。有项目页时优先链接项目页，否则使用已核实的正式论文页或 arXiv 摘要页。Microsoft 保留主导 LLM/VLM 评测的描述，不虚构项目名或链接；论文作者与共同贡献标记不因经历中的 Led 表述而改变。
+- 2026-12-12 版论文顺序见 `TEMPLATE_SOURCE.md` 和各版本源文件。完整版依次为 Grid-Bench、SocialMaze、Cross-Lingual Pitfalls、Adaptive Distraction、JevOut、DyFlow、agent-risk、AlgoWorlds、Inside the Unfair Judge、GTA、Temporal-IRL，再列其余合作论文。两份短版从中选取并保持相对顺序。该顺序不自动改变主页的分组与排序。
 - Research Experience 更明确呈现后训练关联：AlgoWorlds 的可验证环境与轨迹生成、SocialMaze 的推理轨迹后训练、Cross-Lingual Pitfalls 的失败样例驱动后训练与迁移评测，以及 Inside the Unfair Judge 对训练反馈可靠性的启示。区分实际训练实验、训练数据/环境和评测方法；不得写成 Unfair Judge 已开展端到端 RLHF/RLAIF，也不得将 GTA/DyFlow 泛称为后训练成果。
 - 经历文案以主导贡献为中心，不用“evaluated seven LLMs”这类单纯实验规模信息填充内容，也不为控制断行添加这类句子。
 - CV 中的 Paper 链接沿用第 6 节的权威入口优先级；SocialMaze Data 必须指向维护版 `xzx34/SocialMaze`，不恢复 `MBZUAI/SocialMaze`。保留 CV 的紧凑 `Project` 标签与资源顺序。
 - 教育、经历、论文作者与状态、奖项等事实在三份版本之间保持一致；允许单页版合理压缩和选择内容，不要求逐字相同。用户最新确认的事实优先，不从旧申请快照恢复过时信息。
 - 更新后检查编译、链接、PDF 文档元数据及全部页面的视觉效果，单页版保持一页、两页版保持两页。使用当前 res.cls 模板的侧栏栏目名、Computer Modern / Latin Modern 字体、深红强调、蓝色链接和日期/页码页脚。完整版按内容自然分页，不为保持旧三页版而压缩研究介绍；当前为四页。
-- 新结构依次为 Contact Information、Research Summary、Education、Research Experience、Honors and Awards、Research Software & Platforms、Publications、Academic Service。Research Software & Platforms 位于奖项之后、论文之前；此结构覆盖此前固定放在第二页开头的分页要求。项目保留完整标题与直接链接。完整版及两页版另用一句列出 RewardAudit 已核实的审计结果，单页版保留紧凑写法。
-- 用户已明确要求整体改用 Yue 的模板，覆盖此前固定 27 pt 姓名与原字体的限制。页首使用该模板的左对齐姓名和横线；保留左侧 Contact Information、六行联系入口顺序（Email、GitHub、X、LinkedIn、Google Scholar、Homepage）与右侧 USC 身份信息。不恢复此前被否定的三列两行联系栏，也不复制参考模板作者的身份、地址、引用或开源数据。
+- 各栏依次为 Contact Information、Research Summary、Education、Research Experience、Honors and Awards、Research Software & Platforms、Publications、Academic Service。当前三项平台按 RewardAudit、Open Conjecture Platform、MathInsight Arena 排列，保留完整标题与直接链接。完整版和两页版列出前两项的成果，单页版保留紧凑写法。
+- 页首保留 Yue 模板的左对齐姓名和横线。当前 `cv-contact.tex` 将联系入口和右侧 USC 身份信息排成对齐的四行，依次为 Email 与可拨号的国际格式电话、Homepage 与 Google Scholar、GitHub 与 LinkedIn、X。不恢复旧的六行或三列两行布局。
 - 排版以阅读与空间分配为先，不以“保持页数、无溢出”代替视觉验收。新模板使用 res.cls 的侧栏结构；完整版论文采用作者在前、标题在后、随后列发表状态与链接的参考格式，完整记录位于 `publications-full.tex`，不改变作者、标题、状态或既定排序。两页版和单页版从 `publications-selected.tex` 选取标题优先的紧凑条目。论文条目、贡献说明和链接组不得跨页散落。
 - 尽量消除正文段落只有 1–2 个单词的尾行：优先准确地精简或补足内容，不为凑行添加空话。正式论文标题、作者与贡献标记不能为排版而改写，可通过合理断行和短语不拆分来控制尾行；避免强制两端对齐产生异常字间距。独立栏目标签、年份、机构名等不是需要凑字的正文尾行。
 - 修改个人 CV 的共享样式时，保持旧 `resume.cls`、匿名模板和历史申请快照不受影响；新增样式、联系信息、研究介绍及论文数据依赖均须加入 Makefile。验收应对比正文、实际 PDF 链接和元数据，并检查全部页面、页脚、页边距及字体嵌入。
 - CV 页脚的 Last updated 与实际维护日期同步，三份标准版共用日期；不能只更新 PDF 内容而遗留旧页脚。主页 CV 入口在稳定 PDF 路径后使用内容 SHA-256 前十二位作为 `?v=` 参数，每次更新 PDF 时同步该参数，避免旧浏览器缓存；原无参数地址继续可用。
-- 主页 `files/Zixiang_Xu_Full_CV.pdf` 是公开分发副本。两页版和单页版用于按场合选发，现有主页 CV 入口指向完整版。任务包含网站 CV 更新时，使用已验证的标准完整版同步，并核对字节一致；记录维护职责本身不触发网站替换或发布。
+- 网站另用 `career/resume/Zixiang_Xu_Public_CV.tex` 引入完整版，启用 `cvpublic` 条件。运行 `make public` 生成 `/Users/zixiang/Amadeus/output/pdf/Zixiang_Xu_Public_CV.pdf`。公开版只隐藏电话及拨号链接，保留原有版式、训练规模与 Meta AI Research Collaboration。三份日常版继续保留电话。
+- 主页 `files/Zixiang_Xu_Full_CV.pdf` 的文件名为历史稳定路径，只能用验证过的 `Zixiang_Xu_Public_CV.pdf` 同步。检查文本、元数据、解压后的对象和链接中均无电话，逐页检查版式。同步版本参数后核对线上带参数与无参数 PDF 的 SHA-256。
+
 - 对外发送时从上述标准 PDF 中按用途选择；创建定制申请材料时另存快照。下表中的材料、匿名模板、备份和临时文件不自动随日常 CV 更新，也不自动删除或覆盖；Fellowship 专用源文件位于 `career/fellowships/`。
 
 历史材料与辅助目录（以下路径相对于 `/Users/zixiang/Amadeus`）：
@@ -272,6 +291,12 @@ CV 维护属于本任务的长期职责，工作目录为 `/Users/zixiang/Amadeu
 | 排版检查与临时产物 | `tmp/pdfs/`；历史截图及临时文件 |
 
 ## 11. 待同步事项与变更记录
+
+### 2026-12-13 依据 12 月 12 日新版 CV 更新主页及公开简历
+
+- 将研究介绍和搜索摘要同步为第 3 节四个方向。侧栏去掉重复摘要，窄屏姓名分行，联系入口按三列展示，保留原有链接顺序。
+- 更新三个科研平台、WeChat AI 和 Alibaba 实习描述及 MATH4AI 审稿。Grid-Bench 保持在 Latest Preprints，Oral 仅标注在 GSR-VLM Workshop at AAAI 2027 一行。首页 6 篇预印本、4 篇 Selected Work，完整论文页 23 篇。News、奖项和 Miscellaneous 不变。
+- 独立构建无电话公开版，网站 CV 版本为 `4666c6d2e867`。与日常完整版逐页比较，只有第一页电话区域有变化，保留其余 69 个链接。Meta AI 仅在 CV 中保留，主页正文与身份元数据不加入该经历。
 
 ### 2026-12-01：Grid-Bench 的 AAAI 2027 GSR-VLM workshop 版本
 

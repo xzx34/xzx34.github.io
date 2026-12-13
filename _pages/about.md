@@ -2,7 +2,7 @@
 permalink: /
 title: ""
 seo_title: "Zixiang Xu | CS Ph.D. Student at USC"
-description: "Zixiang Xu is a Computer Science Ph.D. student at USC working on frontier model evaluation, post-training, and the role of AI in science and society."
+description: "Zixiang Xu is a CS Ph.D. student at USC researching post-training, frontier model evaluation, trustworthy AI, and AI for mathematics and science."
 excerpt: ""
 author_profile: true
 redirect_from: 
@@ -25,9 +25,13 @@ redirect_from:
 
 I am a Ph.D. student in [Computer Science](https://www.cs.usc.edu/) at the [University of Southern California](https://www.usc.edu/), advised by [Prof. Yue Zhao](https://viterbi-web.usc.edu/~yzhao010/) in the [FORTIS Lab](https://viterbi-web.usc.edu/~yzhao010/lab.html).
 
-**Frontier Model Evaluation and Post-Training.** My research focuses on discovering the capability boundaries of frontier AI systems and turning those boundaries into learning opportunities. I build challenging evaluations and interactive environments that systematically elicit model failures, and develop automated methods to identify what increasingly capable models still cannot reliably do. My broader goal is to convert these failures into scalable supervision, training data, and feedback that enable models to acquire new, generalizable capabilities.
+**Post-Training.** I train large language models at scale with supervised fine-tuning and reinforcement learning. I build environments for tool use and audit [reward verifiers](https://github.com/xzx34/RewardAudit) to find cases where they accept flawed solutions or reject correct ones.
 
-**AI, Science, and Society.** I study how increasingly capable AI systems can participate in scientific discovery and other forms of complex intellectual work, and how humans can reliably verify and build upon the knowledge they produce. As AI-generated ideas and results grow in complexity, producing useful outputs is no longer enough: we need methods for evaluating their validity, exposing their assumptions and uncertainties, and making them auditable and interpretable even when their full reasoning exceeds human understanding. More broadly, I am interested in how humans can retain meaningful agency in a world where AI increasingly operates beyond our cognitive reach—deciding what to trust, what to pursue, and how to translate increasingly superhuman capabilities into knowledge and action that serve human goals.
+**Frontier Model Evaluation.** I design executable environments to test spatial, algorithmic, and social reasoning. I use automated search to uncover failures that average scores hide, such as questions a model gets right in English but wrong in another language.
+
+**Trustworthy AI.** A single sentence of context can flip a model’s decision. I study when this happens, why LLM judges give biased scores, and how changes to an agent’s tools or workflow affect its reliability.
+
+**AI for Mathematics and Science.** I lead the [Open Conjecture Platform](https://www.goldbach.tech/?lang=en), where AI agents collaborate on the strong Goldbach conjecture. Lean checks the proof of each lemma so others can build on it. I also evaluate how models pose mathematical problems and how agents tackle research tasks in chemistry.
 
 <p class="about-affiliations">Previously at <a class="about-affiliation" href="https://www.tencent.com/products/weixin-wechat/"><img class="about-logo" src="/images/organizations/wechat.svg" alt="" aria-hidden="true">WeChat AI</a>, <a class="about-affiliation" href="https://www.alibabagroup.com/"><span class="about-logo-crop about-logo-crop--alibaba" aria-hidden="true"><img src="/images/organizations/alibaba.png" alt=""></span>Alibaba</a>, <a class="about-affiliation" href="https://mbzuai.ac.ae/"><span class="about-logo-crop about-logo-crop--mbzuai" aria-hidden="true"><img src="/images/organizations/mbzuai.png" alt=""></span>MBZUAI</a>, the <a class="about-affiliation" href="https://sites.nd.edu/xiangliang-zhang/people/"><img class="about-logo" src="/images/organizations/notre-dame.png" alt="" aria-hidden="true">MINE Lab at Notre Dame</a>, <a class="about-affiliation" href="https://ctl.mit.edu/"><img class="about-logo about-logo--mit" src="/images/organizations/mit.svg" alt="" aria-hidden="true">MIT CTL</a>, <a class="about-affiliation" href="https://www.microsoft.com/"><img class="about-logo" src="/images/organizations/microsoft.png" alt="" aria-hidden="true">Microsoft</a>, and <a class="about-affiliation" href="https://en.scu.edu.cn/"><img class="about-logo" src="/images/scu.png" alt="" aria-hidden="true">Sichuan University</a>.</p>
 
@@ -71,7 +75,7 @@ I am a Ph.D. student in [Computer Science](https://www.cs.usc.edu/) at the [Univ
   <a class="pub-btn pub-btn--all" href="/publications/">All publications <span aria-hidden="true">→</span></a>
 </div>
 
-## Tools & Platforms
+## Research Software & Platforms
 {: #tools-platforms .section-heading}
 
 {% include project-list.html %}
@@ -94,8 +98,8 @@ I am a Ph.D. student in [Computer Science](https://www.cs.usc.edu/) at the [Univ
 {: .section-heading}
 
 <div class="experience-list">
-  <div class="experience-item animate-on-scroll"><time>Jun. 2026 – Aug. 2026</time><div><strong>WeChat AI</strong><span>Research Intern · Foundation Model Group</span><p>Contributed to WeLM post-training. Led <a href="/AlgoWorlds/">AlgoWorlds</a>, building verifiable tool-use environments for global optimization and generating agent trajectories for post-training.</p></div></div>
-  <div class="experience-item animate-on-scroll"><time>Mar. 2026 – May 2026</time><div><strong>Alibaba Group</strong><span>Research Intern</span><p>Led <a href="/unfair-judge/">Inside the Unfair Judge</a>, investigating internal mechanisms of LLM-as-a-judge scoring bias, causal bias control, and failure prediction.</p></div></div>
+  <div class="experience-item animate-on-scroll"><time>Jun. 2026 – Aug. 2026</time><div><strong>WeChat AI</strong><span>Research Intern · Foundation Model Group</span><p>Ran supervised fine-tuning and reinforcement learning on the 671B-parameter WeLM using 512 NVIDIA H200 GPUs. Led <a href="/AlgoWorlds/">AlgoWorlds</a>, building 240 verifiable tool-use environments across ten families of optimization problems to generate training trajectories for agents.</p></div></div>
+  <div class="experience-item animate-on-scroll"><time>Mar. 2026 – May 2026</time><div><strong>Alibaba Group</strong><span>Research Intern</span><p>Led <a href="/unfair-judge/">Inside the Unfair Judge</a>. We identified how LLM judges encode scoring bias and used these signals to control bias and predict when a judge would fail.</p></div></div>
   <div class="experience-item animate-on-scroll"><time>Mar. 2025 – Aug. 2025</time><div><strong>MBZUAI</strong><span>Research Intern</span><p>Led <a href="/socialmaze/">SocialMaze</a>, <a href="/gta/">GTA</a>, and <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/fe9910d2b03324faeb5371a9658277bb-Abstract-Conference.html">DyFlow</a>: social-reasoning post-training with curated traces, algorithmic graph reasoning, and dynamic agent workflows.</p></div></div>
   <div class="experience-item animate-on-scroll"><time>Oct. 2024 – Aug. 2025</time><div><strong>MINE Lab, University of Notre Dame</strong><span>Research Intern</span><p>Led <a href="/cross-lingual-pitfalls/">Cross-Lingual Pitfalls</a> and <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/f13d74c6666087aa6eea3d17820e6a23-Abstract-Conference.html">Adaptive Distraction</a>, automating failure discovery and using cross-lingual failures for targeted post-training and transfer evaluation.</p></div></div>
   <div class="experience-item animate-on-scroll"><time>Aug. 2024</time><div><strong>MIT Center for Transportation &amp; Logistics</strong><span>Summer Research Student</span><p>Led <a href="https://arxiv.org/abs/2506.19843">Temporal-IRL</a> for port congestion and berth scheduling with inverse reinforcement learning (TRB 2025 oral presentation).</p></div></div>
@@ -111,7 +115,7 @@ I am a Ph.D. student in [Computer Science](https://www.cs.usc.edu/) at the [Univ
 <div class="service-list">
   <div class="service-item animate-on-scroll"><strong>Conference Reviewer</strong><p>AAAI 2027; ICLR 2026–2027; COLM 2026; NeurIPS 2026; NLPCC 2025.</p></div>
   <div class="service-item animate-on-scroll"><strong>ACL Rolling Review Reviewer</strong><p>February and May 2025; August and October 2026 cycles.</p></div>
-  <div class="service-item animate-on-scroll"><strong>Workshop Reviewer</strong><p>Deployable AI (DAI) at AAAI 2027; VLM4RWD at NeurIPS 2026; GroundLM and REALM at EMNLP 2026; Social Simulation with LLMs at COLM 2025.</p></div>
+  <div class="service-item animate-on-scroll"><strong>Workshop Reviewer</strong><p>Deployable AI (DAI) and MATH4AI at AAAI 2027; VLM4RWD at NeurIPS 2026; GroundLM and REALM at EMNLP 2026; Social Simulation with LLMs at COLM 2025.</p></div>
 </div>
 
 <span class="anchor legacy-anchor" id="-miscellaneous"></span>

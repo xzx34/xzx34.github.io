@@ -40,7 +40,7 @@
     "url": "https://xzx34.github.io/",
     "image": "https://xzx34.github.io/images/zp.jpg",
     "jobTitle": "Computer Science PhD Student",
-    "description": "Zixiang Xu is a Computer Science Ph.D. student at USC working on frontier model evaluation, post-training, and the role of AI in science and society.",
+    "description": {{ page.description | default: site.description | jsonify }},
     "email": "mailto:zixiangx@usc.edu",
     "affiliation": {
       "@type": "CollegeOrUniversity",
@@ -57,12 +57,16 @@
       {"@type": "PropertyValue", "propertyID": "OpenAlex", "value": "A5148855372"}
     ],
     "knowsAbout": [
+      "Post-Training",
       "Frontier Model Evaluation",
-      "LLM Evaluation and Post-Training",
-      "Interactive AI Environments",
-      "AI for Scientific Discovery",
-      "Human-AI Collaboration",
-      "AI and Society"
+      "Trustworthy AI",
+      "AI for Mathematics and Science",
+      "Reinforcement Learning with Verifiable Rewards",
+      "Automated Failure Discovery",
+      "LLM-as-a-Judge",
+      "Agent Risk Assessment",
+      "Formal Verification in Lean",
+      "Multi-Agent Collaboration"
     ],
     "sameAs": [
       "{{ site.academic_identity.orcid }}",
