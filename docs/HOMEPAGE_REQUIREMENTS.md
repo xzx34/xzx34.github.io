@@ -1,6 +1,6 @@
 # 主页与 CV 维护要求
 
-最后整理：2026-12-13
+最后整理：2026-12-17
 
 ## 1. 本文档的用途与更新方式
 
@@ -100,10 +100,10 @@
 
 | 展示位置 | 当前相对顺序 |
 | --- | --- |
-| Latest Preprints：6 篇 | Grid-Bench → agent-risk → JevOut → AlgoWorlds → Inside the Unfair Judge → GTA |
-| Selected Work：4 篇 | SocialMaze → Cross-Lingual Pitfalls → Adaptive Distraction → DyFlow |
-| 完整论文页：23 篇 | 保持 `_data/publications.yml` 的完整序列 |
-| 本轮新增、仅完整论文页 | Crucible → ProbeAgent → What a Calibrated Probability Hides |
+| Latest Preprints：5 篇 | Grid-Bench → agent-risk → JevOut → Inside the Unfair Judge → GTA |
+| Selected Work：6 篇 | AlgoWorlds → Understanding State Tracking in Multimodal LLMs → SocialMaze → Cross-Lingual Pitfalls → Adaptive Distraction → DyFlow |
+| 完整论文页：26 篇 | 保持 `_data/publications.yml` 的完整序列 |
+| 2026 年 12 月新增、仅完整论文页 | VisualDecision → Foundation Modeling for Payment Intelligence |
 | 仅完整论文页中的 2025 预印本 | Evaluate Bias without Manual Test Sets |
 | Beyond Survival | EMNLP 2026 主会；仅完整论文页，保留原有位置 |
 
@@ -259,7 +259,7 @@ CV 维护属于本任务的长期职责，工作目录为 `/Users/zixiang/Amadeu
 - 三份 CV 共用 `career/resume/meta-experience.tex`。Meta AI 的身份使用 **Research Collaboration**，不能改写为实习或雇佣身份；更新该经历时维护共享文件，避免版本之间产生事实分歧。
 - 三份 CV 的 Education 包含 USC CS Ph.D.、Prof. Yue Zhao、FORTIS Lab 和预计 2029 年 6 月毕业，以及四川大学本科。当前本科条目为 `Sichuan University`、`B.Eng. in Computer Science and Technology`、`Sep. 2022 -- Jun. 2026`，不沿用社交简介中的 B.S. 简称，也不添加未经要求的 GPA。
 - 研究经历明确说明主导项目，并在项目名称上提供对应链接：Meta AI—Grid-Bench、JevOut；WeChat AI—AlgoWorlds；Alibaba—Inside the Unfair Judge；MBZUAI—SocialMaze、GTA、DyFlow；MINE Lab / Notre Dame—Cross-Lingual Pitfalls、Adaptive Distraction；MIT CTL—Temporal-IRL。有项目页时优先链接项目页，否则使用已核实的正式论文页或 arXiv 摘要页。Microsoft 保留主导 LLM/VLM 评测的描述，不虚构项目名或链接；论文作者与共同贡献标记不因经历中的 Led 表述而改变。
-- 2026-12-12 版论文顺序见 `TEMPLATE_SOURCE.md` 和各版本源文件。完整版依次为 Grid-Bench、SocialMaze、Cross-Lingual Pitfalls、Adaptive Distraction、JevOut、DyFlow、agent-risk、AlgoWorlds、Inside the Unfair Judge、GTA、Temporal-IRL，再列其余合作论文。两份短版从中选取并保持相对顺序。该顺序不自动改变主页的分组与排序。
+- 2026-12-17 版论文顺序见 `TEMPLATE_SOURCE.md` 和各版本源文件。完整版依次为 Grid-Bench、AlgoWorlds、Understanding State Tracking in Multimodal LLMs、SocialMaze、Cross-Lingual Pitfalls、Adaptive Distraction、JevOut、DyFlow、agent-risk、VisualDecision、Inside the Unfair Judge、GTA、Temporal-IRL，再列 Foundation Modeling for Payment Intelligence 等合作论文。两页版和单页版分别选取其中 12 和 8 篇，保持相对顺序。该顺序不自动改变主页的分组与排序。
 - Research Experience 更明确呈现后训练关联：AlgoWorlds 的可验证环境与轨迹生成、SocialMaze 的推理轨迹后训练、Cross-Lingual Pitfalls 的失败样例驱动后训练与迁移评测，以及 Inside the Unfair Judge 对训练反馈可靠性的启示。区分实际训练实验、训练数据/环境和评测方法；不得写成 Unfair Judge 已开展端到端 RLHF/RLAIF，也不得将 GTA/DyFlow 泛称为后训练成果。
 - 经历文案以主导贡献为中心，不用“evaluated seven LLMs”这类单纯实验规模信息填充内容，也不为控制断行添加这类句子。
 - CV 中的 Paper 链接沿用第 6 节的权威入口优先级；SocialMaze Data 必须指向维护版 `xzx34/SocialMaze`，不恢复 `MBZUAI/SocialMaze`。保留 CV 的紧凑 `Project` 标签与资源顺序。
@@ -291,6 +291,13 @@ CV 维护属于本任务的长期职责，工作目录为 `/Users/zixiang/Amadeu
 | 排版检查与临时产物 | `tmp/pdfs/`；历史截图及临时文件 |
 
 ## 11. 待同步事项与变更记录
+
+### 2026-12-17 两篇 ICLR 2027 一作与十二月论文
+
+- [AlgoWorlds](https://openreview.net/forum?id=3zoF8U8kJ8) 和 [Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning](https://openreview.net/forum?id=Dz5eZ0Kjjg) 的主会决定均为 Accept。首页 Selected Work 前两项及各版 CV 同步标注 ICLR 2027。Paper 指向各自的 OpenReview 记录，AlgoWorlds 的 arXiv 保留为补充按钮。主会报告形式待官方公布。
+- 用户确认图推理论文现在即可展示，题名使用 Overleaf 终稿。OpenReview 暂用投稿题名 `Testing Final-State Sufficiency in Multimodal Graph Reasoning`，系同一项工作，后续禁止重复收录。保留 GSR-VLM Workshop at AAAI 2027 标识。另一篇此前暂缓的棋盘论文继续等待公开版本。
+- [VisualDecision](https://arxiv.org/abs/2612.14465) 和 [Foundation Modeling for Payment Intelligence](https://arxiv.org/abs/2612.06555) 只加入完整论文页、长版 CV 及其公开副本。VisualDecision 前三位作者共同贡献。审稿服务补充 COLING 2027 System Demo。
+- 长版 4 页、两页版 2 页、单页版 1 页。公开版只移除电话和拨号链接，网站 CV 版本为 `5baea7e61cec`。仅论文标题和作者行启用自动换行优化，避免末行只剩一个词。News、研究介绍、Meta AI 的展示边界和独立项目仓库保持不变。
 
 ### 2026-12-13 依据 12 月 12 日新版 CV 更新主页及公开简历
 

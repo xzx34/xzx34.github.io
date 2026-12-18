@@ -1,6 +1,33 @@
 # Resource buttons: Project Page -> Paper -> Code & Data, then supplementary links.
 # Paper: verified official record -> arXiv abstract -> null (non-navigating placeholder).
 # Never use a direct PDF URL. See docs/HOMEPAGE_REQUIREMENTS.md, section 6.
+- title: "AlgoWorlds: Benchmarking Tool Use for Global Optimization in Algorithmic Worlds"
+  selected: true
+  preprint: false
+  venue:
+    - "ICLR 2027"
+  authors: "<strong>Zixiang Xu</strong>, Jiaan Wang, Fandong Meng"
+  links:
+    - label: "Project Page"
+      url: "https://xzx34.github.io/AlgoWorlds/"
+    - label: "Paper"
+      url: "https://openreview.net/forum?id=3zoF8U8kJ8"
+    - label: "Code & Data"
+      url: "https://github.com/xzx34/AlgoWorlds"
+    - label: "arXiv"
+      url: "https://arxiv.org/abs/2608.29397"
+
+- title: "Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning"
+  selected: true
+  preprint: false
+  venue:
+    - "ICLR 2027"
+    - "GSR-VLM Workshop at AAAI 2027"
+  authors: "<strong>Zixiang Xu</strong>, Yuyang Peng, Chenxiao Yu, Jiate Li, Yue Zhao"
+  links:
+    - label: "Paper"
+      url: "https://openreview.net/forum?id=Dz5eZ0Kjjg"
+
 - title: "Grid-Bench: Can LLMs Predict How Discrete Worlds Change?"
   selected: true
   preprint: true
@@ -46,20 +73,6 @@
       url: "https://arxiv.org/abs/2609.30243"
     - label: "Code & Data"
       url: "https://github.com/xzx34/JevOut"
-
-- title: "AlgoWorlds: Benchmarking Tool Use for Global Optimization in Algorithmic Worlds"
-  selected: true
-  preprint: true
-  venue:
-    - "Preprint 2026"
-  authors: "<strong>Zixiang Xu</strong>, Jiaan Wang, Fandong Meng"
-  links:
-    - label: "Project Page"
-      url: "https://xzx34.github.io/AlgoWorlds/"
-    - label: "Paper"
-      url: "https://arxiv.org/abs/2608.29397"
-    - label: "Code & Data"
-      url: "https://github.com/xzx34/AlgoWorlds"
 
 - title: "SocialMaze: A Benchmark for Evaluating and Enhancing Social Reasoning in Large Language Models in Complex Social Environments"
   selected: true
@@ -137,6 +150,30 @@
       url: "https://arxiv.org/abs/2609.12265"
     - label: "Code & Data"
       url: "https://github.com/xzx34/GTA"
+
+- title: "VisualDecision: Stability of Visual Decision Models"
+  preprint: true
+  venue:
+    - "Preprint 2026"
+  authors: "Jingqi Tian*, <strong>Zixiang Xu*</strong>, Yiheng Du*, Xu Jiang, Junyuan Xiao, Xingming Shui, Qingqian Yang, Zhihuan Jiang, Deyi Zhu, Wenhao Zhang, Jiayu Ding, Kuanwei Lin, Hongbo Jin <span class='equal-contribution'>(* Equal contribution)</span>"
+  links:
+    - label: "Project Page"
+      url: "https://trilarflagz.github.io/VisualDecision/"
+    - label: "Paper"
+      url: "https://arxiv.org/abs/2612.14465"
+    - label: "Code & Data"
+      url: "https://github.com/Trilarflagz/VisualDecision"
+
+- title: "Foundation Modeling for Payment Intelligence"
+  preprint: true
+  venue:
+    - "Preprint 2026"
+  authors: "Yuehan Qin, Yingtong Dou, Chenxiao Yu, Jiate Li, Wei Yang, <strong>Zixiang Xu</strong>, Yue Zhao, Yuzhong Chen, Yiwei Cai"
+  links:
+    - label: "Project Page"
+      url: "https://github.com/Visa-Payment-Foundation-Modeling/visa-payment-fm"
+    - label: "Paper"
+      url: "https://arxiv.org/abs/2612.06555"
 
 - title: "Crucible: Evaluating LLM Agents in Executable Chemistry Research Environments"
   preprint: true
