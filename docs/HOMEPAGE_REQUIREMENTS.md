@@ -172,7 +172,9 @@ SocialMaze 同时保留 **Findings of EMNLP 2026** 和 **SocialSim @ COLM 2025 �
 
 - **Research Software & Platforms**（保留锚点 `#tools-platforms`）：在 All publications 按钮之后、Honors and Awards 之前独立展示非论文工具与平台；数据维护于 `_data/projects.yml`，由 `_includes/project-list.html` 渲染，复用现有单列条目、按钮和动画。展示项目名、本人职责、可验证成果和可用入口，不虚构论文、会议或 Paper 按钮，不计入论文数量。
 - 未公开工具通常使用禁用的 Coming soon 按钮；用户明确要求提前提供已知仓库链接时可按其要求启用，但不因主页更新自动公开私有仓库，也不虚构已经开源的状态。RewardAudit 已公开，Code 指向官方仓库。其审计覆盖 185 个开源 checker，其中 81 个至少有一项已确认的高严重性缺陷。Arena 的展示名称及开放范围以正式网站与用户确认的标题为准。
-- 三个项目按此顺序展示，完整标题为 `RewardAudit: Automated Testing of Rule-Based Verifiers for LLM Evaluation and RLVR`、`Open Conjecture Platform: Lean-Verified Collaborative Mathematics with AI Agents` 和 `MathInsight Arena: Expert Evaluation of LLMs on Posing, Judging, and Developing Mathematical Research Problems`；主页与三份标准 CV 使用相同标题。
+- 主页和 CV 在此栏目开头使用 “My open-source projects have received **1,000+ stars on GitHub**.”。按本人主导的开源项目统计，包括由团队托管或基于 fork 独立发展的项目。只计各项目仓库实际收到的 stars，不累加上游的 stars，不重复计入同一仓库。总数采用已核实的里程碑。
+- 项目展示顺序为 `PaperDraw: Multi-Agent Generation of Scientific Figures and Tables`、`Open Conjecture Platform: Lean-Verified Collaborative Mathematics with AI Agents`、`RewardAudit: Automated Testing of Rule-Based Verifiers for LLM Evaluation and RLVR` 和 `MathInsight Arena: Expert Evaluation of LLMs on Posing, Judging, and Developing Mathematical Research Problems`。主页与 CV 均保留四项。
+- PaperDraw 的首日成绩与当前总数分别展示。首日成绩是发布后 24 小时内获得 600 GitHub stars。主页在标有 `show_stars: true` 的 Code 按钮上通过 `assets/js/project-stars.js` 从 GitHub 公开接口获取当前数值，接口不可用时仍显示普通按钮。Open Conjecture Platform 同时链接研究台和 Goldbach Proofs 仓库。
 - **Honors and Awards**：每项奖项提供简短、易理解的解释，以最新 CV 为依据；不能只列奖名，也不能编造获奖比例或含金量。
 - 当前主要奖项：USC Annenberg Fellowship（2026）、CCF Elite Collegiate Award（2024）、ICPC Asia Jinan Regional Gold Medal（2022）、NOI Silver Medal（2020）。
 - **Internships**：保留清晰的时间、团队和身份；WeChat AI 不加 Tencent 前缀，Notre Dame 经历明确为 MINE Lab。
@@ -265,7 +267,7 @@ CV 维护属于本任务的长期职责，工作目录为 `/Users/zixiang/Amadeu
 - CV 中的 Paper 链接沿用第 6 节的权威入口优先级；SocialMaze Data 必须指向维护版 `xzx34/SocialMaze`，不恢复 `MBZUAI/SocialMaze`。保留 CV 的紧凑 `Project` 标签与资源顺序。
 - 教育、经历、论文作者与状态、奖项等事实在三份版本之间保持一致；允许单页版合理压缩和选择内容，不要求逐字相同。用户最新确认的事实优先，不从旧申请快照恢复过时信息。
 - 更新后检查编译、链接、PDF 文档元数据及全部页面的视觉效果，单页版保持一页、两页版保持两页。使用当前 res.cls 模板的侧栏栏目名、Computer Modern / Latin Modern 字体、深红强调、蓝色链接和日期/页码页脚。完整版按内容自然分页，不为保持旧三页版而压缩研究介绍；当前为四页。
-- 各栏依次为 Contact Information、Research Summary、Education、Research Experience、Honors and Awards、Research Software & Platforms、Publications、Academic Service。当前三项平台按 RewardAudit、Open Conjecture Platform、MathInsight Arena 排列，保留完整标题与直接链接。完整版和两页版列出前两项的成果，单页版保留紧凑写法。
+- 各栏依次为 Contact Information、Research Summary、Education、Research Experience、Honors and Awards、Research Software & Platforms、Publications、Academic Service。软件与平台的顺序和里程碑见第 8 节。完整版和两页版保留 PaperDraw、Open Conjecture Platform 和 RewardAudit 的量化成果。单页版保留四项标题、链接和 PaperDraw 的首日成绩。两份短版将各奖项说明与奖名同排。
 - 页首保留 Yue 模板的左对齐姓名和横线。当前 `cv-contact.tex` 将联系入口和右侧 USC 身份信息排成对齐的四行，依次为 Email 与可拨号的国际格式电话、Homepage 与 Google Scholar、GitHub 与 LinkedIn、X。不恢复旧的六行或三列两行布局。
 - 排版以阅读与空间分配为先，不以“保持页数、无溢出”代替视觉验收。新模板使用 res.cls 的侧栏结构；完整版论文采用作者在前、标题在后、随后列发表状态与链接的参考格式，完整记录位于 `publications-full.tex`，不改变作者、标题、状态或既定排序。两页版和单页版从 `publications-selected.tex` 选取标题优先的紧凑条目。论文条目、贡献说明和链接组不得跨页散落。
 - 尽量消除正文段落只有 1–2 个单词的尾行：优先准确地精简或补足内容，不为凑行添加空话。正式论文标题、作者与贡献标记不能为排版而改写，可通过合理断行和短语不拆分来控制尾行；避免强制两端对齐产生异常字间距。独立栏目标签、年份、机构名等不是需要凑字的正文尾行。
@@ -291,6 +293,11 @@ CV 维护属于本任务的长期职责，工作目录为 `/Users/zixiang/Amadeu
 | 排版检查与临时产物 | `tmp/pdfs/`；历史截图及临时文件 |
 
 ## 11. 待同步事项与变更记录
+
+### 2026-12-17 PaperDraw 和开源项目 star 里程碑
+
+- [PaperDraw](https://github.com/xzx34/PaperDraw) 和 [Goldbach Proofs](https://github.com/CGandGameEngineLearner/goldbach-proofs) 的仓库独立累计已超过 1,000 stars。根据 GitHub 公开记录，PaperDraw 于 UTC 2026-12-16 21:50:17 创建，核对时第 600 条 star 时间为次日 21:47:39。
+- 更新主页项目栏和 CV 共享源 `research-software.tex`。四份 PDF 保持 4 / 2 / 1 / 4 页，保留原有 26 / 12 / 8 / 26 篇论文，网站 CV 版本为 `df5d92e160a0`。公开版与日常完整版的差异仅为电话和拨号链接。
 
 ### 2026-12-17 两篇 ICLR 2027 一作与十二月论文
 
