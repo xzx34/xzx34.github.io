@@ -1,6 +1,6 @@
 # 主页与 CV 维护要求
 
-最后整理：2026-12-17
+最后整理：2026-12-18
 
 ## 1. 本文档的用途与更新方式
 
@@ -211,6 +211,7 @@ SocialMaze 同时保留 **Findings of EMNLP 2026** 和 **SocialSim @ COLM 2025 �
 - Cross-Lingual Pitfalls 的正式论文标题、可见 H1、`citation_title`、JSON-LD `name/headline`、BibTeX 和 ACL Anthology 记录保持一致；搜索标题单独使用 `Cross-Lingual Pitfalls: Discovering Multilingual LLM Failures`，正式 Abstract 不为 SEO 改写。Paper 的权威入口是 ACL Anthology，arXiv 为补充入口。
 - Cross-Lingual Pitfalls 的搜索定位是 search-based multilingual LLM evaluation / active cross-lingual failure discovery：主动寻找英文正确、目标语言错误的双语问题，连接 fixed multilingual benchmarks 与 cross-lingual consistency 文献。必须区分可重新运行的生成方法与固定发布的 6,713 对、16 目标语言数据集；在所选失败样本上的准确率降幅不得写成语言总体或用户总体的平均表现。
 - Cross-Lingual Pitfalls 的 GitHub README、About/topics 与 Hugging Face 数据卡须保持上述定位一致。Post-training 仅陈述论文实际测试的中文/法文数据、四个模型与所测迁移；不得将论文说成文化知识、code-switching、翻译质量、安全或 agent/tool-use benchmark。不得改动论文、arXiv、正式引用或数据文件来扩大搜索召回。
+- Understanding State Tracking in Multimodal LLMs 的正式标题、可见 H1、`citation_title`、JSON-LD `name` 与 BibTeX 使用 ICLR 2027 终稿全名；搜索标题单独使用 `State Tracking in Multimodal LLMs: Final-State Sufficiency | ICLR 2027`。正式摘要逐字保持终稿，页面数字均取自终稿；不把它称为 benchmark，代码仓库也不按 benchmark 或论文复现包宣传。
 - 机器可读的学术身份在 `_config.yml` 的 `academic_identity` 中维护。当前稳定标识为 ORCID `0009-0008-6672-004X` 和 OpenAlex `A5148855372`；它们不自动加入可见侧栏。
 - 首页 `ProfilePage → Person` 使用稳定 `https://xzx34.github.io/#person`，项目页中 Zixiang Xu 的作者实体引用相同 `@id` 并关联 ORCID。DBLP 与 Semantic Scholar 在独立作者页面稳定前不加入 `sameAs`。
 - Previous affiliations 的七个行内 logo 是装饰性图片，继续保留 `alt=""` 和 `aria-hidden="true"`。这是正确的无障碍实现；不要为了消除 Bing 的低级告警而重复朗读相邻机构名称。
@@ -232,7 +233,7 @@ SocialMaze 同时保留 **Findings of EMNLP 2026** 和 **SocialSim @ COLM 2025 �
 | 桌面/窄屏侧栏联系人 | `_includes/author-profile.html` |
 | 导航及旧锚点入口 | `_data/navigation.yml`、`_pages/about.md` |
 | 公共样式 | `assets/css/main.scss`、相关 `_sass/` 文件 |
-| 当前仓库内的研究项目页 | `jevout/`、`gta/`、`socialmaze/`、`cross-lingual-pitfalls/`、`unfair-judge/` |
+| 当前仓库内的研究项目页 | `state-tracking-mllm/`、`jevout/`、`gta/`、`socialmaze/`、`cross-lingual-pitfalls/`、`unfair-judge/` |
 
 ### 10.1 CV 的权威文件与维护规则
 
@@ -293,6 +294,13 @@ CV 维护属于本任务的长期职责，工作目录为 `/Users/zixiang/Amadeu
 | 排版检查与临时产物 | `tmp/pdfs/`；历史截图及临时文件 |
 
 ## 11. 待同步事项与变更记录
+
+### 2026-12-18 图推理论文项目页与代码公开
+
+- 用户确认与代码一起发布 [Understanding State Tracking in Multimodal LLMs](https://openreview.net/forum?id=Dz5eZ0Kjjg) 的项目页 `/state-tracking-mllm/`。页面沿用 JevOut 的窄版正文、蓝色按钮、暗色模式和动画，内容为终稿摘要、方法、五张终稿原图和 Table 1；按钮为 Paper → Code & Data，不提供 PDF。
+- 首页与完整论文页的条目增加 Project Page 和 Code & Data，按钮顺序为 Project Page → Paper → Code & Data；Paper 继续指向 OpenReview 记录。代码仓库 [`xzx34/State-Tracking-MLLM`](https://github.com/xzx34/State-Tracking-MLLM) 由用户确认公开，About 的网站填项目页。sitemap 由模板自动收录静态页面，未手动修改。
+- 论文终稿作者栏下已列出项目页和代码地址。12-17 核对时 OpenReview 仍显示投稿题名 `Testing Final-State Sufficiency in Multimodal Graph Reasoning`，主会报告形式仍待官方公布。CV 的论文条目暂未增加 Project 与 Code 链接，待下次 CV 同步时处理。
+- 本地缺完整 Jekyll bundle，使用 `outputs/cv-homepage-update-2026-11-11/gems` 中的 Liquid 4.0.4 以 UTF-8 运行原链接检查：26 篇、5+6 分组和六个仓库内项目页通过。
 
 ### 2026-12-17 PaperDraw 和开源项目 star 里程碑
 

@@ -25,8 +25,12 @@
     - "GSR-VLM Workshop at AAAI 2027"
   authors: "<strong>Zixiang Xu</strong>, Yuyang Peng, Chenxiao Yu, Jiate Li, Yue Zhao"
   links:
+    - label: "Project Page"
+      url: "/state-tracking-mllm/"
     - label: "Paper"
       url: "https://openreview.net/forum?id=Dz5eZ0Kjjg"
+    - label: "Code & Data"
+      url: "https://github.com/xzx34/State-Tracking-MLLM"
 
 - title: "Grid-Bench: Can LLMs Predict How Discrete Worlds Change?"
   selected: true
