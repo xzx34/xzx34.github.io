@@ -332,6 +332,15 @@ body {
     line-height: 1.55;
 }
 
+/* Keep long paper headings and bylines from ending in a lone word. */
+.publication-item:not(.project-item) .publication-title {
+    text-wrap: balance;
+}
+
+.publication-item:not(.project-item) .publication-authors {
+    text-wrap: pretty;
+}
+
 .equal-contribution {
     color: #6a737d;
     font-size: .92em;
