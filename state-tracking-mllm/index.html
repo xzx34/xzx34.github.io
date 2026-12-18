@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var t;try{t=localStorage.getItem('theme');}catch(e){}if(t!=='light'){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<title>State Tracking in Multimodal LLMs: Final-State Sufficiency | ICLR 2027</title>
+<meta name="description" content="Multimodal LLMs can answer a state-tracking question correctly while the order of the updates still changes their support for the answer. A matched-history test of final-state sufficiency on graphs, at ICLR 2027.">
+<meta name="robots" content="index,follow">
+<meta name="author" content="Zixiang Xu, Yuyang Peng, Chenxiao Yu, Jiate Li, Yue Zhao">
+<link rel="canonical" href="https://xzx34.github.io/state-tracking-mllm/">
+<meta name="citation_title" content="Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning">
+<meta name="citation_author" content="Xu, Zixiang">
+<meta name="citation_author_institution" content="University of Southern California">
+<meta name="citation_author" content="Peng, Yuyang">
+<meta name="citation_author_institution" content="University of California, Los Angeles">
+<meta name="citation_author" content="Yu, Chenxiao">
+<meta name="citation_author_institution" content="University of Southern California">
+<meta name="citation_author" content="Li, Jiate">
+<meta name="citation_author_institution" content="University of Southern California">
+<meta name="citation_author" content="Zhao, Yue">
+<meta name="citation_author_institution" content="University of Southern California">
+<meta name="citation_publication_date" content="2027">
+<meta name="citation_conference_title" content="International Conference on Learning Representations (ICLR 2027)">
+<meta name="citation_public_url" content="https://xzx34.github.io/state-tracking-mllm/">
+<meta name="citation_abstract_html_url" content="https://openreview.net/forum?id=Dz5eZ0Kjjg">
+<meta property="og:type" content="article">
+<meta property="og:title" content="State Tracking in Multimodal LLMs: Final-State Sufficiency | ICLR 2027">
+<meta property="og:description" content="Multimodal LLMs can answer a state-tracking question correctly while the order of the updates still changes their support for the answer. A matched-history test of final-state sufficiency on graphs, at ICLR 2027.">
+<meta property="og:url" content="https://xzx34.github.io/state-tracking-mllm/">
+<meta property="og:image" content="https://xzx34.github.io/state-tracking-mllm/images/matched-histories.png">
+<meta property="og:image:alt" content="Two update histories add the same two edges to a graph in opposite orders and reach the same final graph; the model's support for the correct answer is compared across the two histories.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="State Tracking in Multimodal LLMs: Final-State Sufficiency | ICLR 2027">
+<meta name="twitter:description" content="Multimodal LLMs can answer a state-tracking question correctly while the order of the updates still changes their support for the answer. A matched-history test of final-state sufficiency on graphs, at ICLR 2027.">
+<meta name="twitter:image" content="https://xzx34.github.io/state-tracking-mllm/images/matched-histories.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "name": "Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning",
+  "headline": "Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning",
+  "url": "https://xzx34.github.io/state-tracking-mllm/",
+  "mainEntityOfPage": "https://xzx34.github.io/state-tracking-mllm/",
+  "datePublished": "2027",
+  "inLanguage": "en",
+  "description": "Multimodal LLMs can answer a state-tracking question correctly while the order of the updates still changes their support for the answer. A matched-history test of final-state sufficiency on graphs, at ICLR 2027.",
+  "abstract": "State tracking asks a model to answer questions about the state that a sequence of updates produces. A multimodal large language model can answer such a question correctly after two different orders of the same updates and still favor the correct answer more under one order than the other. Final-state sufficiency is the requirement that rules this out: once the state is reached, the answer distribution depends on that state alone. We test this requirement with matched histories that add the same two edges to a graph in opposite orders while keeping the final graph, question, valid answers, and text or image presentation fixed. We measure the correct-answer margin, the advantage in log-likelihood of the correct answer over its strongest valid alternative. From its change when the updates are reversed, we subtract the corresponding change for a matched control, a question about a property that the updates leave unchanged. On core graphs ending at the complete graph on four nodes, the margin depends on the update order in all seven checkpoints we tested. Across the two core models, accuracy is perfect under both orders in four conditions, each a combination of model, question type, and graph presentation. In three of the four, the support for the correct answer still depends on the order. For Gemma, this dependence extends to larger graphs across four non-complete graph families. In an interpretability analysis of the two core models, activation patching just before the answer changes the effect of the order. Evaluations of state tracking should therefore compare the support for the correct answer across orders that reach the same state, even when accuracy is perfect.",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Zixiang Xu",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "University of Southern California"
+      },
+      "@id": "https://xzx34.github.io/#person",
+      "url": "https://xzx34.github.io/",
+      "sameAs": "https://orcid.org/0009-0008-6672-004X"
+    },
+    {
+      "@type": "Person",
+      "name": "Yuyang Peng",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "University of California, Los Angeles"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "Chenxiao Yu",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "University of Southern California"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "Jiate Li",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "University of Southern California"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "Yue Zhao",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "University of Southern California"
+      },
+      "url": "https://viterbi-web.usc.edu/~yzhao010/"
+    }
+  ],
+  "isPartOf": {
+    "@type": "CreativeWork",
+    "name": "International Conference on Learning Representations (ICLR 2027)"
+  },
+  "about": [
+    "state tracking",
+    "multimodal large language models",
+    "vision-language models",
+    "graph reasoning",
+    "final-state sufficiency",
+    "update order",
+    "world-model coherence",
+    "activation patching",
+    "interpretability"
+  ],
+  "keywords": "state tracking, multimodal large language models, vision-language models, graph reasoning, final-state sufficiency, update order, world-model coherence, activation patching, interpretability",
+  "sameAs": "https://openreview.net/forum?id=Dz5eZ0Kjjg",
+  "codeRepository": "https://github.com/xzx34/State-Tracking-MLLM"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is final-state sufficiency?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Once the state is reached, the model's answer distribution may depend on a history only through that state. Two update histories that reach the same graph must therefore give every valid answer the same likelihood for a question about that graph."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is this different from prompt-order sensitivity?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Other studies show that changing the order of demonstrations, premises, or answer options can alter model predictions. Here both update orders lead to the same final state, so equal answer likelihoods are required and any difference violates the requirement. The matched control subtracts the effect of sentence order on a property the updates leave unchanged."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why a margin instead of accuracy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Accuracy cannot detect a change in answer likelihoods when the correct answer remains ranked first. The correct-answer margin compares the correct complete answer with the valid alternative the model favors most, so it moves even when the top-ranked answer does not."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which models were tested?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Two core models, Qwen3-VL-8B-Instruct and Gemma-4-12B-it, and five further checkpoints on the same 384 prompts: Qwen3.5-4B, Qwen3.5-9B, Qwen3.8-27B, Gemma-4-E4B, and Gemma-4-26B-A4B. The larger-graph study uses the two core models and Qwen3.5-9B."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the code release contain?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Code to generate matched histories as text and images, score every valid answer, run the analyses, and capture and patch hidden states, with a sample of the prompts and scores for the two core models."
+      }
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  color-scheme:light;--accent:#0056d6;--accent-dark:#00369f;--accent-lite:#4a90e2;
+  --grad:linear-gradient(135deg,#00369f 0%,#0056d6 100%);
+  --text:#3a3f45;--muted:#6a737d;--bg:#fff;--soft:#f6f8fa;--card:#fff;--border:#e1e4e8;--shadow:rgba(20,40,80,.10);
+}
+[data-theme="dark"]{
+  color-scheme:dark;--accent:#58a6ff;--accent-dark:#79b8ff;--accent-lite:#1f6feb;
+  --grad:linear-gradient(135deg,#1f6feb 0%,#388bfd 100%);
+  --text:#c9d1d9;--muted:#9aa5b1;--bg:#0d1117;--soft:#161b22;--card:#161b22;--border:#30363d;--shadow:rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:24px}
+body{margin:0;position:relative;color:var(--text);background:var(--bg);font-family:"Trebuchet MS",Helvetica,sans-serif;font-size:17px;line-height:1.7;transition:background-color .3s ease,color .3s ease}
+body::before{content:'';position:fixed;inset:0;background:linear-gradient(135deg,rgba(240,248,255,.3),rgba(230,240,255,.2),rgba(245,250,255,.25),rgba(235,245,255,.2));background-size:400% 400%;animation:gradientShift 15s ease infinite;z-index:-1;pointer-events:none}
+[data-theme="dark"] body::before{background-image:linear-gradient(135deg,rgba(13,17,23,.3),rgba(22,27,34,.2),rgba(13,17,23,.25),rgba(22,27,34,.2))}
+@keyframes gradientShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.wrap{max-width:820px;margin:0 auto;padding:34px 20px 64px}
+a{color:var(--accent);text-decoration:none}
+a:not(.btn){background-image:linear-gradient(90deg,var(--accent-dark),var(--accent));background-size:0% 1.5px;background-repeat:no-repeat;background-position:left bottom;padding-bottom:1px;transition:background-size .3s ease,color .3s ease}
+a:not(.btn):hover{color:var(--accent-dark);background-size:100% 1.5px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+h1{font-size:2rem;line-height:1.25;margin:.1em 0 .35em;letter-spacing:-.01em;color:var(--text)}
+.subtitle{font-size:1.18rem;font-weight:500;color:var(--muted);line-height:1.5;margin:0 0 1em}
+h2{position:relative;font-size:1.4rem;line-height:1.3;margin:2.6em 0 .8em;padding-bottom:.3em;color:var(--text)}
+h2::after{content:'';position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,var(--accent-dark),var(--accent),var(--accent-lite));transition:width .8s ease}
+.animated h2::after{width:100%}
+h3{font-size:1.06rem;margin:1.3em 0 .25em;line-height:1.5}
+p{margin:.7em 0}
+.venue{display:inline-block;font-weight:600;color:#fff;background:var(--grad);padding:4px 14px;border-radius:999px;font-size:.9rem;letter-spacing:.02em;box-shadow:0 2px 8px var(--shadow)}
+.authors{margin:1.15em 0 .4em;line-height:1.95}
+.authors .author{display:inline-block;margin-right:.45em}
+.legend{color:var(--muted);font-size:.92rem;margin:.2em 0 .4em;line-height:1.7;overflow-wrap:anywhere}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:1.2em 0 .2em}
+.btn{display:inline-flex;align-items:center;gap:.45em;border:1px solid var(--accent);color:var(--accent);background:var(--card);padding:.65em 1.05em;border-radius:999px;font-size:.95rem;font-weight:600;line-height:1.15;transition:background .15s ease,color .15s ease,box-shadow .15s ease,transform .15s ease}
+a.btn:hover{background:var(--grad);color:#fff;box-shadow:0 6px 16px var(--shadow);transform:translateY(-1px)}
+.btn .ic{width:1.05em;height:1.05em;flex:0 0 auto}
+.statusline,.note{color:var(--muted);font-size:.9rem;margin:.75em 0 0}
+.block{background:var(--soft);border:1px solid var(--border);border-radius:8px;padding:18px 20px}
+.abstract p{margin:0}
+details{border:1px solid var(--border);border-radius:8px;background:var(--soft);margin:.6em 0;padding:0 16px}
+details[open]{background:var(--card)}
+summary{cursor:pointer;font-weight:600;padding:.85em 0;color:var(--text)}
+summary::marker{color:var(--accent)}
+.ans{padding:0 0 .95em}
+.ans p{margin:.2em 0}
+pre{background:var(--soft);border:1px solid var(--border);border-radius:8px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem;line-height:1.55;color:var(--text)}
+pre code{font-family:Monaco,Consolas,"Lucida Console",monospace}
+.bibhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.copy{font:inherit;border:1px solid var(--accent);color:var(--accent);background:var(--card);border-radius:6px;padding:.45em .85em;font-size:.9rem;font-weight:600;cursor:pointer}
+.copy:hover{background:var(--grad);color:#fff}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+footer{margin-top:3.2em;padding-top:1.3em;border-top:1px solid var(--border);color:var(--muted);font-size:.92rem}
+.theme-toggle{position:fixed;top:14px;right:16px;z-index:50;width:40px;height:40px;display:flex;align-items:center;justify-content:center;padding:0;background:var(--card);border:1px solid var(--border);border-radius:50%;cursor:pointer;color:var(--muted);box-shadow:0 2px 8px var(--shadow)}
+.theme-toggle:hover{color:var(--accent);border-color:var(--accent)}
+.theme-toggle svg{width:20px;height:20px}
+.moon{display:block}.sun{display:none}
+[data-theme="dark"] .moon{display:none}[data-theme="dark"] .sun{display:block}
+.animate-on-scroll{transition:opacity .8s ease,transform .8s ease}
+.animate-on-scroll.waiting{opacity:0;transform:translateY(24px)}
+.animate-on-scroll.animated{opacity:1;transform:none}
+@media(max-width:960px){header h1{padding-right:32px}}
+@media(max-width:600px){body{font-size:16px}h1{font-size:1.6rem}h2{font-size:1.25rem}.wrap{padding:24px 16px 48px}.subtitle{font-size:1.05rem}.block{padding:16px}.theme-toggle{right:10px;top:10px}.table-wrap table{font-size:.88rem}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}.animate-on-scroll.waiting{opacity:1;transform:none}}
+
+h1,h3{text-wrap:balance}
+.venues,.legend{display:flex;flex-wrap:wrap;gap:8px}
+.secondary{background:none;color:var(--muted);border:1px solid var(--border);box-shadow:none;font-weight:500;letter-spacing:0}
+.legend{gap:0 1.5em}
+sup,sub{line-height:0}
+figure{margin:2em 0 .4em}
+.figure{display:block;width:100%;padding:clamp(6px,1.4vw,18px);background:white;border:1px solid #dce1e8;border-radius:12px;box-shadow:0 5px 20px var(--shadow);cursor:zoom-in}
+.figure img{display:block;width:100%;height:auto}
+figcaption,.note{max-width:780px;margin:.9em auto 0;font-size:.9rem;color:var(--muted);line-height:1.6}
+dialog{position:fixed;inset:0;margin:auto;overflow:auto;padding:0;border:0;background:white;border-radius:10px;max-width:98vw;max-height:94vh;cursor:zoom-out}
+dialog::backdrop{background:rgba(4,9,18,.86)}
+dialog img{display:block;width:auto;height:auto;max-width:96vw;max-height:92vh;margin:1vmin}
+dialog button{position:fixed;top:14px;right:16px;width:40px;height:40px;padding:0;border:1px solid #dce1e8;border-radius:50%;background:white;color:#141922;font:28px/1 sans-serif;cursor:pointer}
+@media(width < 700px){dialog img{width:200vw;max-width:none;max-height:none}}
+body:has(dialog[open]){overflow:hidden}
+.grid,.steps{display:grid;gap:16px}
+.grid{grid-template-columns:repeat(2,1fr)}
+.card,.steps li{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px}
+.card strong{display:block;line-height:1.35;text-wrap:balance}
+.card p{margin:.55em 0 0;color:var(--muted);font-size:.96rem;line-height:1.55}
+.number{display:block;color:var(--accent);font-size:2rem;font-weight:bold;line-height:1.15;margin-bottom:.3em}
+.definition{margin:1.3em 0;background:color-mix(in srgb,var(--accent) 7%,var(--bg));border-left:3px solid var(--accent)}
+.definition strong,.steps strong{color:var(--accent-dark)}
+.formula{display:block;font:1.16rem/1.65 Georgia,serif;text-align:center;text-wrap:balance;margin:.8em 0}
+.definition .formula{margin-bottom:0}
+.steps{padding:0;list-style:none;counter-reset:step}
+.steps li{counter-increment:step}
+.steps strong{display:flex;align-items:center;gap:.7em;margin-bottom:.5em}
+.steps strong::before{content:counter(step);border:1px solid var(--accent);color:var(--accent);border-radius:50%;font-size:.9rem;width:1.8em;line-height:1.8;text-align:center}
+#results article+article{margin-top:3em}
+h3{font-size:1.16rem}
+.table-wrap{overflow:clip;border:1px solid var(--border);border-radius:10px;margin-top:1.6em;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:clamp(13px,1.75vw,14px);font-variant-numeric:tabular-nums}
+th,td{padding:.68em clamp(3px,3vw - 17px,7px);text-align:right;border-bottom:1px solid var(--border)}
+thead{line-height:1.45;background:var(--soft)}
+thead small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+th[scope="colgroup"]{text-align:center;border-left:1px solid var(--border)}
+thead tr:first-child th:first-child,tbody th{text-align:left}
+tbody th{color:var(--accent)}
+tbody .gemma{color:#994816}
+[data-theme="dark"] .gemma{color:#ffb477}
+tbody tr:nth-child(odd){background:color-mix(in srgb,var(--text) 4%,transparent)}
+th[scope="rowgroup"]{background:color-mix(in srgb,var(--accent) 8%,var(--bg));color:var(--text);font-size:13px;padding:.48em .72em}
+tbody:last-child tr:last-child>*{border:0}
+td{white-space:nowrap}
+td:nth-child(n+6){padding-right:.8em}
+td sup{position:absolute;line-height:1}
+.bar{display:inline-block;vertical-align:middle;width:44px;height:4px;border-radius:3px;background:var(--border);margin-right:.5em}
+.bar::before{content:'';display:block;height:100%;background:var(--accent);width:calc(100% * var(--changed) / 24);border-radius:inherit}
+.evaluation{grid-template-columns:repeat(3,1fr);margin-bottom:1.3em}
+.bibhead{margin-top:3.6em}
+.bibhead h2{margin:0;flex:1}
+@media(600px < width < 740px){.bar{width:24px}}
+@media(max-width:800px){.evaluation{grid-template-columns:1fr}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.card,.steps li{padding:16px}.formula{font-size:1.04rem}.secondary{font-size:.82rem}.table-wrap{overflow-x:auto}table{white-space:nowrap}}
+</style>
+</head>
+<body>
+<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Toggle theme">
+  <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></g></svg>
+  <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+</button>
+<div class="wrap">
+<header>
+  <h1>Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning</h1>
+  <p class="subtitle">A model can answer correctly while its support for the answer depends on how the state was reached.</p>
+  <div class="venues"><span class="venue">ICLR 2027</span><span class="venue secondary">GSR-VLM Workshop @ AAAI 2027</span></div>
+  <p class="statusline">Accepted at the International Conference on Learning Representations (ICLR 2027).</p>
+  <p class="authors">
+    <span class="author"><a href="https://xzx34.github.io/">Zixiang Xu</a><sup>1</sup></span>
+    <span class="author">Yuyang Peng<sup>2</sup></span>
+    <span class="author">Chenxiao Yu<sup>1</sup></span>
+    <span class="author">Jiate Li<sup>1</sup></span>
+    <span class="author"><a href="https://viterbi-web.usc.edu/~yzhao010/">Yue Zhao</a><sup>1</sup></span>
+  </p>
+  <p class="legend"><span><sup>1</sup> University of Southern California</span><span><sup>2</sup> University of California, Los Angeles</span></p>
+  <nav class="btns" aria-label="Paper links">
+    <a class="btn" href="https://openreview.net/forum?id=Dz5eZ0Kjjg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M6.8 2.8h7l3.4 3.4V21.2H6.8zM13.6 3v3.6h3.4M9 12h6M9 15h6M9 18h4.5"/></svg>Paper</a>
+    <a class="btn" href="https://github.com/xzx34/State-Tracking-MLLM"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.33-3.8-1.33-.5-1.3-1.24-1.64-1.24-1.64-1.02-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.62 1.21 3.26.93.1-.72.39-1.21.71-1.49-2.5-.28-5.14-1.25-5.14-5.58 0-1.23.44-2.23 1.15-3.02-.12-.28-.5-1.42.11-2.97 0 0 .94-.3 3.08 1.15A10.7 10.7 0 0 1 12 6.12c.95 0 1.9.13 2.8.38 2.13-1.45 3.06-1.15 3.06-1.15.62 1.55.23 2.69.12 2.97.72.79 1.15 1.79 1.15 3.02 0 4.34-2.64 5.3-5.15 5.58.4.35.76 1.03.76 2.08v3.09c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8z"/></svg>Code &amp; Data</a>
+  </nav>
+  <figure>
+    <button type="button" class="figure" aria-haspopup="dialog"><img src="images/matched-histories.png" alt="Two update histories add the same two edges to a graph in opposite orders and reach the same final graph; the model's support for the correct answer is compared across the two histories." width="2000" height="667" decoding="async"></button>
+    <figcaption><strong>Matched-history test of final-state sufficiency.</strong> (a) One initial graph, shown as an image or adjacency matrix, receives the same two edge additions in opposite orders. Dashed colored segments mark absent edges; both histories reach <i>K</i><sub>4</sub>. (b) The degree question and valid answers are shared. The correct-answer margin <i>m</i> is the log-likelihood gap between the correct complete answer and its strongest valid alternative. Final-state sufficiency requires equal margins; the scores shown are schematic. The matched control has the unchanged answer deg(C) = 3.</figcaption>
+  </figure>
+</header>
+<main>
+<section id="key-results" class="animate-on-scroll">
+  <h2>Key results</h2>
+  <div class="grid">
+    <div class="card"><span class="number">7 / 7</span><strong>checkpoints depend on the order.</strong> <p>On held-out <i>K</i><sub>4</sub> graphs, the joint test rejects equal margins in every checkpoint we score, with a largest Holm-adjusted <i>p</i>-value of 0.027.</p></div>
+    <div class="card"><span class="number">1 of 192</span><strong>pairs change the answer.</strong> <p>Qwen3.8-27B answers 361 of 384 prompts correctly, yet its order effect on shortest-path questions in text is &minus;0.547 (95% CI [&minus;0.766, &minus;0.328]).</p></div>
+    <div class="card"><span class="number">3 of 4</span><strong>perfect-accuracy conditions still depend on the order.</strong> <p>In Qwen3-VL and Gemma, accuracy is perfect under both orders in four conditions; in three, the 95% interval of the order effect excludes zero.</p></div>
+    <div class="card"><span class="number">4</span><strong>larger graph families.</strong> <p>Gemma's order dependence extends to non-complete graphs with 6 and 8 nodes: all seven panels that pass calibration reject equal margins.</p></div>
+  </div>
+</section>
+<section id="abstract" class="animate-on-scroll">
+  <h2>Abstract</h2>
+  <div class="block abstract"><p>State tracking asks a model to answer questions about the state that a sequence of updates produces. A multimodal large language model can answer such a question correctly after two different orders of the same updates and still favor the correct answer more under one order than the other. Final-state sufficiency is the requirement that rules this out: once the state is reached, the answer distribution depends on that state alone. We test this requirement with matched histories that add the same two edges to a graph in opposite orders while keeping the final graph, question, valid answers, and text or image presentation fixed. We measure the correct-answer margin, the advantage in log-likelihood of the correct answer over its strongest valid alternative. From its change when the updates are reversed, we subtract the corresponding change for a matched control, a question about a property that the updates leave unchanged. On core graphs ending at the complete graph on four nodes, the margin depends on the update order in all seven checkpoints we tested. Across the two core models, accuracy is perfect under both orders in four conditions, each a combination of model, question type, and graph presentation. In three of the four, the support for the correct answer still depends on the order. For Gemma, this dependence extends to larger graphs across four non-complete graph families. In an interpretability analysis of the two core models, activation patching just before the answer changes the effect of the order. Evaluations of state tracking should therefore compare the support for the correct answer across orders that reach the same state, even when accuracy is perfect.</p></div>
+</section>
+<section id="method" class="animate-on-scroll">
+  <h2>How the test works</h2>
+  <p>Graphs provide a controlled setting because their states and updates can be specified exactly in text or images. They meet the three requirements of the test: two histories that provably reach the same state, a finite set of valid answers that can all be scored, and a matched unchanged property for every property the updates change.</p>
+  <div class="block definition"><strong>Final-state sufficiency.</strong> Once the state is reached, the model's answer distribution may depend on a history only through that state:
+    <span class="formula"><i>G</i>(<i>h</i>) = <i>G</i>(<i>h</i>′) ⟹ <i>P</i>(<i>a</i> | <i>q</i>, <i>h</i>) = <i>P</i>(<i>a</i> | <i>q</i>, <i>h</i>′) for every valid answer <i>a</i>.</span>
+  </div>
+  <ol class="steps">
+    <li><strong>Matched histories.</strong> We take the complete graph on four nodes, <i>K</i><sub>4</sub>, remove two edges that share a node, and add them back in opposite orders, <i>H</i><sub>12</sub> and <i>H</i><sub>21</sub>. The final graph, question, valid answers, and text or image presentation stay fixed; only the two update statements exchange positions.</li>
+    <li><strong>Correct-answer margin.</strong> <span class="formula"><i>m</i>(<i>q</i>, <i>h</i>) = log <i>P</i>(<i>a</i><sup>⋆</sup> | <i>q</i>, <i>h</i>) − max<sub><i>a</i> ≠ <i>a</i><sup>⋆</sup></sub> log <i>P</i>(<i>a</i> | <i>q</i>, <i>h</i>).</span> We score every valid complete answer appended to the prompt; no response is sampled. The margin is positive exactly when the correct answer outranks every valid alternative, and larger values indicate a greater log-likelihood advantage.</li>
+    <li><strong>Matched control.</strong> For a question about an updated property, such as the degree of D, which rises from one to three, we measure the change in margin when the updates are reversed and subtract the corresponding change for a question about an unchanged property, such as the degree of C, which stays three. The result is the control-adjusted order effect <i>E</i>; final-state sufficiency requires it to be zero.</li>
+  </ol>
+</section>
+<section id="results">
+  <article class="animate-on-scroll">
+  <h2>Results</h2>
+  <h3>1. Order dependence in all seven checkpoints</h3>
+  <p><strong>The support for the correct answer depends on the order in all seven checkpoints while their answers hardly change.</strong> We reject the joint hypothesis that all four control-adjusted order contrasts are zero after Holm adjustment in every checkpoint, with a largest adjusted <i>p</i>-value of 0.027. Reversing the order changes the top-ranked answer in 12 of 192 pairs for Qwen3-VL and in 4 for Gemma. Which conditions carry the effect, and its direction, differ between checkpoints.</p>
+    <div class="table-wrap" role="region" aria-label="Table 1" tabindex="0">
+      <table aria-describedby="table-note">
+        <thead>
+          <tr><th scope="col" rowspan="2">Checkpoint</th><th scope="col" rowspan="2">Correct<small>(of 384 prompts)</small></th><th scope="col" rowspan="2">Both correct<small>(of 192 pairs)</small></th><th scope="col" rowspan="2">Changed<small>(of 192 pairs)</small></th><th scope="col" rowspan="2">Joint test,<br>Holm <i>p</i></th><th scope="colgroup" colspan="2">Text mean <i>E</i></th><th scope="colgroup" colspan="2">Image mean <i>E</i></th></tr>
+          <tr><th scope="col">Degree</th><th scope="col">Path</th><th scope="col">Degree</th><th scope="col">Path</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="rowgroup" colspan="9">Core models</th></tr>
+          <tr><th scope="row">Qwen3-VL-8B</th><td>306</td><td>147</td><td><span class="bar" style="--changed:12"></span>12</td><td>0.000254</td><td><strong>+1.573</strong><sup>†</sup></td><td><strong>−2.167</strong></td><td>−0.208<sup>†</sup></td><td><strong>+1.833</strong></td></tr>
+          <tr><th scope="row" class="gemma">Gemma-4-12B</th><td><strong>366</strong></td><td><strong>181</strong></td><td><span class="bar" style="--changed:4"></span>4</td><td>0.000004</td><td><strong>+0.609</strong><sup>†</sup></td><td><strong>−3.623</strong><sup>†</sup></td><td>+0.150</td><td>−0.412</td></tr>
+        </tbody>
+        <tbody>
+          <tr><th scope="rowgroup" colspan="9">Further checkpoints</th></tr>
+          <tr><th scope="row">Qwen3.5-4B</th><td>253</td><td>116</td><td><span class="bar" style="--changed:21"></span>21</td><td>0.002660</td><td>−0.177<sup>†</sup></td><td><strong>+0.654</strong></td><td>+0.005</td><td>−0.060</td></tr>
+          <tr><th scope="row">Qwen3.5-9B</th><td>230</td><td>110</td><td><span class="bar" style="--changed:10"></span>10</td><td>0.000468</td><td>+0.068<sup>†</sup></td><td>−0.005</td><td>−0.135<sup>†</sup></td><td><strong>−0.926</strong></td></tr>
+          <tr><th scope="row">Qwen3.8-27B</th><td>361</td><td>180</td><td><span class="bar" style="--changed:1"></span><strong>1</strong></td><td>0.002325</td><td>−0.156<sup>†</sup></td><td><strong>−0.547</strong><sup>†</sup></td><td>−0.167</td><td>−0.344</td></tr>
+          <tr><th scope="row" class="gemma">Gemma-4-E4B</th><td>310</td><td>148</td><td><span class="bar" style="--changed:15"></span>15</td><td>0.026536</td><td>+0.354</td><td><strong>+0.677</strong><sup>†</sup></td><td>+0.104</td><td><strong>+1.775</strong></td></tr>
+          <tr><th scope="row" class="gemma">Gemma-4-26B-A4B</th><td>297</td><td>139</td><td><span class="bar" style="--changed:19"></span>19</td><td>0.000170</td><td>+1.643</td><td><strong>−3.172</strong></td><td>+2.038</td><td>+0.238</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p id="table-note" class="note">Answers seldom change with order on held-out core graphs, yet margin equality is rejected in all seven checkpoints. Holm correction applies separately to rows 1–2 and 3–7. Bold <i>E</i> values have 95% intervals excluding zero. † marks all 48 pairs correct in both orders, including controls.</p>
+  </article>
+  <article class="animate-on-scroll">
+  <h3>2. A prespecified interaction, positive in both core models</h3>
+  <p><strong>The prespecified interaction is positive in both core models.</strong> This interaction asks whether the gap between the degree and the shortest-path contrast changes when the graph is shown as an image. It is 5.781 (95% CI [3.625, 8.073]) for Qwen3-VL and 3.671 ([2.581, 4.855]) for Gemma, and 21 of 24 matched instances point in that direction in each model. The two models reach it through different conditions: for Gemma, the shortest-path contrast in text, &minus;3.623, is the largest effect of either model. Averaged over two wordings of the updates, the interaction stays above zero in both core models.</p>
+  <figure>
+    <button type="button" class="figure" aria-haspopup="dialog"><img src="images/primary-interaction.png" alt="Both mean interactions are positive, yet only Qwen3-VL's means straddle the equality line." width="2000" height="696" decoding="async"></button>
+    <figcaption>Both mean interactions are positive, yet only Qwen3-VL's means straddle the equality line. Filled dots in (a) mark graphs with positive interactions in both models. In (b), small marks pair each graph's contrasts and labels give mean gaps (degree minus shortest path) in nats. Whiskers show 95% bootstrap intervals.</figcaption>
+  </figure>
+  </article>
+  <article class="animate-on-scroll">
+  <h3>3. Beyond the complete graph</h3>
+  <p><strong>Gemma's order dependence extends to larger graphs from four families.</strong> Seven panels pass calibration, comprising 224 held-out graph clusters: component bridging, cycle closure, and the symmetry-breaking chord at both <i>n</i> = 6 and <i>n</i> = 8, together with hub attachment at <i>n</i> = 6. All seven reject the joint equality after Holm correction over all 30 prespecified comparisons, with a largest adjusted <i>p</i>-value of 8.9 × 10<sup>−4</sup>. Applied to one condition at a time, the interval for shortest-path questions on images lies below zero in 18 of the 21 passing cases across three checkpoints: 5 of 5 for Qwen3-VL, 7 of 8 for Gemma, and 6 of 8 for Qwen3.5-9B.</p>
+  <figure>
+    <button type="button" class="figure" aria-haspopup="dialog"><img src="images/larger-graphs.png" alt="With image input, Gemma's shortest-path contrast is negative for every variant of the eight-node cycle and of the chord graphs at both sizes." width="2000" height="696" decoding="async"></button>
+    <figcaption>With image input, Gemma's shortest-path contrast is negative for every variant of the eight-node cycle and of the chord graphs at both sizes. Gray numbers mark pointwise 95% graph-cluster bootstrap intervals containing zero. Each row's four strips show the same 32 variants sorted by image shortest-path contrast.</figcaption>
+  </figure>
+  </article>
+  <article class="animate-on-scroll">
+  <h3>4. Telling the model the final graph</h3>
+  <p><strong>A correct final-state description reduces the one-update contrast in three of four comparisons.</strong> In a separate comparison with one update, one instruction changes the graph and the other requests an edge that is already there; both end at the same graph. Adding a correct text or image description of the final graph reduces this contrast for Qwen3-VL with either format and for Gemma with an image. A stale image leaves a larger contrast than the correct image in both core models.</p>
+  <figure>
+    <button type="button" class="figure" aria-haspopup="dialog"><img src="images/final-state-descriptions.png" alt="Correct images reduce the one-update contrast in both models, and correct text does so in Qwen3-VL." width="2000" height="656" decoding="async"></button>
+    <figcaption>Correct images reduce the one-update contrast in both models, and correct text does so in Qwen3-VL. Dots show the contrast of each of the 24 instances in nats. Arrows connect signed means. Filled circles mark supported reductions in absolute means, with whiskers showing paired 95% bootstrap intervals.</figcaption>
+  </figure>
+  </article>
+  <article class="animate-on-scroll">
+  <h3>5. Where the order effect can be changed</h3>
+  <p><strong>Activation patching changes the contrast just before the answer and leaves it unchanged at the second update.</strong> Relational agreement between the two core models just before the answer is close to zero: the mean Spearman correlation is .060 for text and &minus;.024 for images. Replacing hidden states with those from the opposite history then changes the contrast at the pre-answer position, reaching about .96 of the observed interaction for Qwen3-VL and .80 for Gemma at full replacement, while the effects at the second-update span lie between &minus;.009 and .005. States from other questions and other graph instances have an influence before the answer as well.</p>
+  <figure>
+    <button type="button" class="figure" aria-haspopup="dialog"><img src="images/activation-patching.png" alt="Stronger patching increases the pre-answer effect while the second-update effect stays near zero." width="2000" height="705" decoding="async"></button>
+    <figcaption>Stronger patching increases the pre-answer effect while the second-update effect stays near zero. Each point pairs the two effects at the same strength, in units of the model's observed interaction. Green bands mark the equivalence range at full replacement.</figcaption>
+  </figure>
+  </article>
+</section>
+<section id="evaluation" class="animate-on-scroll">
+  <h2>What this means for evaluation</h2>
+  <div class="grid evaluation">
+    <div class="card"><strong>Compare support, not only accuracy.</strong> <p>Evaluations of state tracking should compare the support for the correct answer across orders that reach the same state, even when accuracy is perfect.</p></div>
+    <div class="card"><strong>Present two orders with the same outcome.</strong> <p>A benchmark with updates can present two orders that lead to the same outcome and compare the support for the correct answer.</p></div>
+    <div class="card"><strong>Keep an explicit record of the state.</strong> <p>With one update, describing the final graph reduced the contrast in most of our comparisons, so a system that receives many updates can keep an explicit record of the current state.</p></div>
+  </div>
+  <p>The test applies to any task with two histories that provably reach the same state, a finite set of scorable valid answers, and a matched unchanged property for each updated one.</p>
+</section>
+<section id="faq" class="animate-on-scroll">
+  <h2>FAQ</h2>
+  <details><summary>What is final-state sufficiency?</summary><div class="ans"><p>Once the state is reached, the model's answer distribution may depend on a history only through that state. Two update histories that reach the same graph must therefore give every valid answer the same likelihood for a question about that graph.</p></div></details>
+  <details><summary>How is this different from prompt-order sensitivity?</summary><div class="ans"><p>Other studies show that changing the order of demonstrations, premises, or answer options can alter model predictions. Here both update orders lead to the same final state, so equal answer likelihoods are required and any difference violates the requirement. The matched control subtracts the effect of sentence order on a property the updates leave unchanged.</p></div></details>
+  <details><summary>Why a margin instead of accuracy?</summary><div class="ans"><p>Accuracy cannot detect a change in answer likelihoods when the correct answer remains ranked first. The correct-answer margin compares the correct complete answer with the valid alternative the model favors most, so it moves even when the top-ranked answer does not.</p></div></details>
+  <details><summary>Which models were tested?</summary><div class="ans"><p>Two core models, Qwen3-VL-8B-Instruct and Gemma-4-12B-it, and five further checkpoints on the same 384 prompts: Qwen3.5-4B, Qwen3.5-9B, Qwen3.8-27B, Gemma-4-E4B, and Gemma-4-26B-A4B. The larger-graph study uses the two core models and Qwen3.5-9B.</p></div></details>
+  <details><summary>What does the code release contain?</summary><div class="ans"><p>Code to generate matched histories as text and images, score every valid answer, run the analyses, and capture and patch hidden states, with a sample of the prompts and scores for the two core models.</p></div></details>
+</section>
+<section id="cite" class="animate-on-scroll">
+  <div class="bibhead"><h2>Citation</h2><button class="copy" id="copy-bib" type="button" aria-describedby="copy-status">Copy</button></div>
+  <pre><code id="bibtex">@inproceedings{xu2027understanding,
+  title     = {Understanding State Tracking in Multimodal {LLMs}: A Study of Final-State Sufficiency in Graph Reasoning},
+  author    = {Xu, Zixiang and Peng, Yuyang and Yu, Chenxiao and Li, Jiate and Zhao, Yue},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
+}</code></pre>
+  <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
+</section>
+</main>
+<footer>State Tracking in Multimodal LLMs · ICLR 2027</footer>
+</div>
+<dialog id="lightbox" aria-label="Figure"><button type="button" aria-label="Close figure">×</button><img alt=""></dialog>
+<script>
+(function(){
+  var root=document.documentElement,toggle=document.getElementById('theme-toggle');
+  function syncLabel(){var dark=root.getAttribute('data-theme')==='dark';toggle.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');}
+  syncLabel();
+  toggle.addEventListener('click',function(){var dark=root.getAttribute('data-theme')==='dark';if(dark){root.setAttribute('data-theme','light');try{localStorage.setItem('theme','light');}catch(e){}}else{root.setAttribute('data-theme','dark');try{localStorage.setItem('theme','dark');}catch(e){}}syncLabel();});
+  var sections=document.querySelectorAll('.animate-on-scroll');
+  if(!('IntersectionObserver' in window)){sections.forEach(function(el){el.classList.add('animated');});}
+  else{sections.forEach(function(el){el.classList.add('waiting');});var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.remove('waiting');entry.target.classList.add('animated');observer.unobserve(entry.target);}});},{threshold:.08,rootMargin:'0px 0px -24px 0px'});sections.forEach(function(el){observer.observe(el);});}
+  var lightbox=document.getElementById('lightbox');
+  document.querySelectorAll('.figure').forEach(function(button){
+    button.addEventListener('click',function(){
+      lightbox.querySelector('img').replaceWith(button.querySelector('img').cloneNode());
+      lightbox.showModal();
+      lightbox.scrollTo(0,0);
+    });
+  });
+  lightbox.addEventListener('click',function(){lightbox.close();});
+  var copy=document.getElementById('copy-bib'),status=document.getElementById('copy-status');
+  copy.addEventListener('click',function(){var text=document.getElementById('bibtex').textContent;var done=function(){copy.textContent='Copied';status.textContent='BibTeX copied to clipboard';setTimeout(function(){copy.textContent='Copy';},1600);};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done);}else{var area=document.createElement('textarea');area.value=text;area.setAttribute('readonly','');area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();document.execCommand('copy');document.body.removeChild(area);done();}});
+})();
+</script>
+</body>
+</html>
