@@ -301,6 +301,7 @@ CV 维护属于本任务的长期职责，工作目录为 `/Users/zixiang/Amadeu
 - 首页与完整论文页的条目增加 Project Page 和 Code & Data，按钮顺序为 Project Page → Paper → Code & Data；Paper 继续指向 OpenReview 记录。代码仓库 [`xzx34/State-Tracking-MLLM`](https://github.com/xzx34/State-Tracking-MLLM) 由用户确认公开，About 的网站填项目页。sitemap 由模板自动收录静态页面，未手动修改。
 - 论文终稿作者栏下已列出项目页和代码地址。12-17 核对时 OpenReview 仍显示投稿题名 `Testing Final-State Sufficiency in Multimodal Graph Reasoning`，主会报告形式仍待官方公布。CV 的论文条目暂未增加 Project 与 Code 链接，待下次 CV 同步时处理。
 - 本地缺完整 Jekyll bundle，使用 `outputs/cv-homepage-update-2026-11-11/gems` 中的 Liquid 4.0.4 以 UTF-8 运行原链接检查：26 篇、5+6 分组和六个仓库内项目页通过。
+- 发布提交 `0fe2699` 的 [GitHub Pages 构建与部署](https://github.com/xzx34/xzx34.github.io/actions/runs/50323039126) 已成功。线上项目页的标题、两个按钮、canonical 与五张图（均 200/image/png）已核对；首页与完整论文页的条目按 Project Page → Paper → Code & Data 显示，`/sitemap.xml` 已收录该页。公开后的 GitHub 仓库只有一次提交，README 徽章正常显示。
 
 ### 2026-12-17 PaperDraw 和开源项目 star 里程碑
 
