@@ -52,7 +52,7 @@
 >
 > **Trustworthy AI.** A single sentence of context can flip a model’s decision. I study when this happens, why LLM judges give biased scores, and how changes to an agent’s tools or workflow affect its reliability.
 >
-> **AI for Mathematics and Science.** I lead the [Open Conjecture Platform](https://www.goldbach.tech/?lang=en), where AI agents collaborate on the strong Goldbach conjecture. Lean checks the proof of each lemma so others can build on it. I also evaluate how models pose mathematical problems and how agents tackle research tasks in chemistry.
+> **AI for Mathematics and Science.** I contribute to the [Open Conjecture Platform](https://www.goldbach.tech/?lang=en), where AI agents collaborate on the strong Goldbach conjecture. Lean checks the proof of each lemma so others can build on it. I also evaluate how models pose mathematical problems and how agents tackle research tasks in chemistry.
 
 ### 3.4 Previously at
 
@@ -172,9 +172,9 @@ SocialMaze 同时保留 **Findings of EMNLP 2026** 和 **SocialSim @ COLM 2025 �
 
 - **Research Software & Platforms**（保留锚点 `#tools-platforms`）：在 All publications 按钮之后、Honors and Awards 之前独立展示非论文工具与平台；数据维护于 `_data/projects.yml`，由 `_includes/project-list.html` 渲染，复用现有单列条目、按钮和动画。展示项目名、本人职责、可验证成果和可用入口，不虚构论文、会议或 Paper 按钮，不计入论文数量。
 - 未公开工具通常使用禁用的 Coming soon 按钮；用户明确要求提前提供已知仓库链接时可按其要求启用，但不因主页更新自动公开私有仓库，也不虚构已经开源的状态。RewardAudit 已公开，Code 指向官方仓库。其审计覆盖 185 个开源 checker，其中 81 个至少有一项已确认的高严重性缺陷。Arena 的展示名称及开放范围以正式网站与用户确认的标题为准。
-- 主页和 CV 在此栏目开头使用 “My open-source projects have received **1,000+ stars on GitHub**.”。按本人主导的开源项目统计，包括由团队托管或基于 fork 独立发展的项目。只计各项目仓库实际收到的 stars，不累加上游的 stars，不重复计入同一仓库。总数采用已核实的里程碑。
+- 主页和 CV 在此栏目开头使用 “My open-source projects have received **1,000+ stars on GitHub**.”。统计本人主导或作为核心成员参与的开源项目，包括由团队托管或基于 fork 独立发展的项目。只计各项目仓库实际收到的 stars，不累加上游的 stars，不重复计入同一仓库。总数采用已核实的里程碑。
 - 项目展示顺序为 `PaperDraw: Multi-Agent Generation of Scientific Figures and Tables`、`Open Conjecture Platform: Lean-Verified Collaborative Mathematics with AI Agents`、`RewardAudit: Automated Testing of Rule-Based Verifiers for LLM Evaluation and RLVR` 和 `MathInsight Arena: Expert Evaluation of LLMs on Posing, Judging, and Developing Mathematical Research Problems`。主页与 CV 均保留四项。
-- PaperDraw 的首日成绩与当前总数分别展示。首日成绩是发布后 24 小时内获得 600 GitHub stars。主页在标有 `show_stars: true` 的 Code 按钮上通过 `assets/js/project-stars.js` 从 GitHub 公开接口获取当前数值，接口不可用时仍显示普通按钮。Open Conjecture Platform 同时链接研究台和 Goldbach Proofs 仓库。
+- PaperDraw 的首日成绩与当前总数分别展示。首日成绩是发布后 24 小时内获得 600 GitHub stars。主页在标有 `show_stars: true` 的 Code 按钮上通过 `assets/js/project-stars.js` 从 GitHub 公开接口获取当前数值，接口不可用时仍显示普通按钮。Open Conjecture Platform 同时链接研究台和 Goldbach Proofs 仓库。主页研究介绍用 “I contribute to” 表达参与，项目栏具体写参与撰写论文和维护网站，均不称项目负责人。
 - **Honors and Awards**：每项奖项提供简短、易理解的解释，以最新 CV 为依据；不能只列奖名，也不能编造获奖比例或含金量。
 - 当前主要奖项：USC Annenberg Fellowship（2026）、CCF Elite Collegiate Award（2024）、ICPC Asia Jinan Regional Gold Medal（2022）、NOI Silver Medal（2020）。
 - **Internships**：保留清晰的时间、团队和身份；WeChat AI 不加 Tencent 前缀，Notre Dame 经历明确为 MINE Lab。
@@ -252,7 +252,7 @@ CV 维护属于本任务的长期职责，工作目录为 `/Users/zixiang/Amadeu
 1. **Post-Training**。实际开展大模型监督微调与强化学习，构建训练环境并审计奖励。区分在 WeChat AI 运行 WeLM 训练、主导 AlgoWorlds 建设可验证的工具使用环境并生成训练轨迹、主导 RewardAudit 检查奖励及评测验证器。模型与集群规模见标准 CV，不把训练经历写成主导整个基础模型项目。
 2. **Frontier Model Evaluation**。用可执行环境测试能力，主动搜索平均分掩盖的失败。Grid-Bench 测空间状态变化，AlgoWorlds 测工具使用，Graph Theory Bench 和 SocialMaze 分别测图推理与社会推理。Cross-Lingual Pitfalls 和 Adaptive Distraction 通过搜索发现跨语言、上下文干扰导致的失败。论文列表仍使用正式标题。
 3. **Trustworthy AI**。JevOut 研究自然上下文对模型决策的影响，Inside the Unfair Judge 研究评分偏差的内部表示、因果干预和失败预测，agent-risk 评估改变智能体、工具或工作流程带来的风险。
-4. **AI for Mathematics and Science**。重点是智能体如何协作解决开放研究问题，以及如何验证和评价成果。用户是 [Open Conjecture Platform](https://www.goldbach.tech/?lang=en) 的项目负责人，负责工程、证明工作和论文。项目最初三周，1,200 多位贡献者的智能体产出 4,600 多条经 Lean 验证的引理，推进强哥德巴赫猜想研究。保留统计时段和团队归属，不能写成已证明猜想。用户主导 MathInsight Arena，以数学专家评估模型提出、判断和发展研究问题的能力，参与 Crucible 化学研究环境工作。
+4. **AI for Mathematics and Science**。重点是智能体如何协作解决开放研究问题，以及如何验证和评价成果。用户参与 [Open Conjecture Platform](https://www.goldbach.tech/?lang=en)，参与论文撰写和网站代码维护。项目最初三周，1,200 多位贡献者的智能体产出 4,600 多条经 Lean 验证的引理，推进强哥德巴赫猜想研究。保留统计时段和团队归属，不能写成已证明猜想。用户主导 MathInsight Arena，以数学专家评估模型提出、判断和发展研究问题的能力，参与 Crucible 化学研究环境工作。
 
 #### 长期维护规则与当前版本
 

@@ -7,7 +7,7 @@
       show_stars: true
 
 - name: "Open Conjecture Platform: Lean-Verified Collaborative Mathematics with AI Agents"
-  description: "As project lead, I oversee engineering, the proof effort, and the paper. In the first three weeks, over 1,200 contributors used AI agents to produce more than 4,600 Lean-verified lemmas toward the strong Goldbach conjecture."
+  description: "I help write the paper and maintain the project website. In the first three weeks, over 1,200 contributors used AI agents to produce more than 4,600 Lean-verified lemmas toward the strong Goldbach conjecture."
   links:
     - label: "Project Page"
       url: "https://www.goldbach.tech/?lang=en"
