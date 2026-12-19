@@ -252,7 +252,7 @@ CV 维护属于本任务的长期职责，工作目录为 `/Users/zixiang/Amadeu
 1. **Post-Training**。实际开展大模型监督微调与强化学习，构建训练环境并审计奖励。区分在 WeChat AI 运行 WeLM 训练、主导 AlgoWorlds 建设可验证的工具使用环境并生成训练轨迹、主导 RewardAudit 检查奖励及评测验证器。模型与集群规模见标准 CV，不把训练经历写成主导整个基础模型项目。
 2. **Frontier Model Evaluation**。用可执行环境测试能力，主动搜索平均分掩盖的失败。Grid-Bench 测空间状态变化，AlgoWorlds 测工具使用，Graph Theory Bench 和 SocialMaze 分别测图推理与社会推理。Cross-Lingual Pitfalls 和 Adaptive Distraction 通过搜索发现跨语言、上下文干扰导致的失败。论文列表仍使用正式标题。
 3. **Trustworthy AI**。JevOut 研究自然上下文对模型决策的影响，Inside the Unfair Judge 研究评分偏差的内部表示、因果干预和失败预测，agent-risk 评估改变智能体、工具或工作流程带来的风险。
-4. **AI for Mathematics and Science**。重点是智能体如何协作解决开放研究问题，以及如何验证和评价成果。用户参与 [Open Conjecture Platform](https://www.goldbach.tech/?lang=en)，参与论文撰写和网站代码维护。项目最初三周，1,200 多位贡献者的智能体产出 4,600 多条经 Lean 验证的引理，推进强哥德巴赫猜想研究。保留统计时段和团队归属，不能写成已证明猜想。用户主导 MathInsight Arena，以数学专家评估模型提出、判断和发展研究问题的能力，参与 Crucible 化学研究环境工作。
+4. **AI for Mathematics and Science**。重点是智能体如何协作解决开放研究问题，以及如何验证和评价成果。用户于 2026-12-18 确认 [Open Conjecture Platform](https://www.goldbach.tech/?lang=en) 的角色表述按载体区分。主页研究介绍及项目栏按第 3、8 节写参与贡献，日常各版 CV 及其公开副本保留原有项目负责人表述。同步时不得互相覆盖。项目最初三周，1,200 多位贡献者的智能体产出 4,600 多条经 Lean 验证的引理，推进强哥德巴赫猜想研究。保留统计时段和团队归属，不能写成已证明猜想。用户主导 MathInsight Arena，以数学专家评估模型提出、判断和发展研究问题的能力，参与 Crucible 化学研究环境工作。
 
 #### 长期维护规则与当前版本
 
