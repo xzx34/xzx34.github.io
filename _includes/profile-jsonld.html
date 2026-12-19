@@ -1,0 +1,54 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "mainEntity": {
+    "@id": "{{ site.url }}/#person",
+    "@type": "Person",
+    "name": "Zixiang Xu",
+    "alternateName": "徐子翔",
+    "url": "{{ site.url }}/",
+    "image": {{ site.author.avatar | absolute_url | jsonify }},
+    "jobTitle": "Computer Science PhD Student",
+    "description": {{ page.description | default: site.description | jsonify }},
+    "email": "mailto:{{ site.author.email }}",
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "University of Southern California",
+      "url": "https://www.usc.edu/"
+    },
+    "memberOf": {
+      "@type": "ResearchOrganization",
+      "name": "FORTIS Lab",
+      "url": "https://viterbi-web.usc.edu/~yzhao010/lab.html"
+    },
+    "identifier": [
+      {"@type": "PropertyValue", "propertyID": "ORCID", "value": "{{ site.academic_identity.orcid | split: '/' | last }}"},
+      {"@type": "PropertyValue", "propertyID": "OpenAlex", "value": "{{ site.academic_identity.openalex | split: '/' | last }}"}
+    ],
+    "knowsAbout": [
+      "Post-Training",
+      "Frontier Model Evaluation",
+      "Trustworthy AI",
+      "AI for Mathematics and Science",
+      "Reinforcement Learning with Verifiable Rewards",
+      "Automated Failure Discovery",
+      "LLM-as-a-Judge",
+      "Agent Risk Assessment",
+      "Formal Verification in Lean",
+      "Multi-Agent Collaboration"
+    ],
+    "sameAs": [
+      "{{ site.academic_identity.orcid }}",
+      "{{ site.academic_identity.openalex }}",
+      "https://scholar.google.com/citations?user=lPLP6H8AAAAJ",
+      "{{ site.author.openreview }}",
+      "https://github.com/{{ site.author.github }}",
+      "{{ site.author.huggingface }}",
+      "https://www.linkedin.com/in/{{ site.author.linkedin }}/",
+      "https://x.com/{{ site.author.twitter }}",
+      "https://aclanthology.org/people/zixiang-xu/"
+    ]
+  }
+}
+</script>

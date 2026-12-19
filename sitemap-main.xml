@@ -1,6 +1,5 @@
 ---
-# Adapted from jekyll-sitemap v1.4.0; source and MIT notice:
-# docs/SITEMAP_DIAGNOSTICS.md
+# Adapted from jekyll-sitemap v1.4.0. See LICENSE.
 layout: null
 sitemap: false
 permalink: /sitemap-main.xml
