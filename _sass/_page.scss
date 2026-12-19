@@ -1,415 +1,206 @@
-/* ==========================================================================
-   SINGLE PAGE/POST
-   ========================================================================== */
-
 #main {
-  @include container;
-  @include clearfix;
   margin-top: 1em;
-  padding-left: 1em;
-  padding-right: 1em;
-  animation: intro 0.3s both;
-  animation-delay: 0.35s;
-
-  @include breakpoint($x-large) {
-    max-width: $x-large;
-  }
+  padding-inline: 1em;
+  animation: intro .3s .35s both;
 }
 
-.page {
-  @include breakpoint($large) {
-    @include span(10 of 12 last);
-    @include prefix(0.5 of 12);
-    @include suffix(0 of 12);
-  }
-
-  .page__inner-wrap {
-    @include full();
-
-    .page__content,
-    .page__meta,
-    .page__share {
-      @include full();
-    }
-  }
-}
-
-.page__title {
-  margin-top: 0;
-  line-height: 1;
-
-  & + .page__meta {
-    margin-top: -0.5em;
-  }
-}
-
-.page__lead {
-  font-family: $global-font-family;
-  font-size: $type-size-4;
+.page__inner-wrap, .page__content {
+  clear: both;
+  width: 100%;
+  float: left;
 }
 
 .page__content {
-  #about-me{
+  #about-me {
     margin-top: -10em;
-      &:before {
-        content: '';
-        display: block;
-        position: relative;
-        width: 0;
-        height: 10em;
-        margin-top: -10em;
-        pointer-events: none;
+    &::before {
+      content: "";
+      display: block;
+      position: relative;
+      width: 0;
+      height: 10em;
+      margin-top: -10em;
+      pointer-events: none;
     }
   }
-  h1,
-  .section-heading {
-    font-size: $type-size-3;
+
+  h1, .section-heading {
+    font-size: 1.4em;
     margin-top: 1em;
-    padding-bottom: 0.5em;
+    padding-bottom: .5em;
     border-bottom: 1px solid $border-color;
   }
-
-  p, li, dl {
-    font-size: 1em;
-  }
-
-  /* paragraph indents */
-  p {
-    margin: 0 0 $indent-var;
-
-    /* sibling indentation*/
-    @if $paragraph-indent == true {
-      & + p {
-        text-indent: $indent-var;
-        margin-top: -($indent-var);
-      }
-    }
-  }
-
-  a {
-    text-decoration: underline;
-
-    &:hover {
-      text-decoration: underline;
-
-      img {
-        box-shadow: 0 0 10px rgba(#000, 0.25);
-      }
-    }
-  }
-
-  dt {
-    margin-top: 1em;
-    font-family: $sans-serif;
-    font-weight: bold;
-  }
-
-  dd {
-    margin-left: 1em;
-    font-family: $sans-serif;
-    font-size: $type-size-6;
-  }
-
-  .small {
-    font-size: $type-size-6;
-  }
-
-  /* blockquote citations */
-  blockquote + .small {
-    margin-top: -1.5em;
-    padding-left: 1.25rem;
-  }
+  p { margin: 0 0 .5em; }
+  p, li { font-size: 1em; }
+  a:hover img { box-shadow: 0 0 10px rgba(#000, .25); }
 }
 
-.page__hero {
+$scroll_offset : 2em;
+h1:before, .section-heading:before, .anchor:before {
+  content: '';
+  display: block;
   position: relative;
-  margin-bottom: 2em;
-  @include clearfix;
-  animation: intro 0.3s both;
-  animation-delay: 0.25s;
-
-  &--overlay {
-    position: relative;
-    margin-bottom: 2em;
-    padding: 3em 0;
-    @include clearfix;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    animation: intro 0.3s both;
-    animation-delay: 0.25s;
-
-    a {
-      color: #fff;
-    }
-
-    .wrapper {
-      padding-left: 1em;
-      padding-right: 1em;
-
-      @include breakpoint($x-large) {
-        max-width: $x-large;
-      }
-    }
-
-    .page__title,
-    .page__meta,
-    .page__lead,
-    .btn {
-      color: #fff;
-      text-shadow: 1px 1px 4px rgba(#000, 0.5);
-    }
-
-    .page__lead {
-      max-width: $medium;
-    }
-
-    .page__title {
-      font-size: $type-size-2;
-
-      @include breakpoint($small) {
-        font-size: $type-size-1;
-      }
-    }
-  }
+  width: 0;
+  height: $scroll_offset;
+  margin-top: -$scroll_offset;
+  pointer-events: none;
 }
 
-.page__hero-image {
-  width: 100%;
-  height: auto;
-  -ms-interpolation-mode: bicubic;
-}
-
-.page__hero-caption {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  margin: 0 auto;
-  padding: 2px 5px;
-  color: #fff;
-  font-family: $caption-font-family;
-  font-size: $type-size-7;
-  background: #000;
-  text-align: right;
-  z-index: 5;
-  opacity: 0.5;
-  border-radius: $border-radius 0 $border-radius 0;
-
-  @include breakpoint($large) {
-    padding: 5px 10px;
-  }
-
-  a {
-    color: #fff;
-    text-decoration: none;
-  }
-}
-
-/*
-   Social sharing
-   ========================================================================== */
-
-.page__share {
-  margin-top: 2em;
-  padding-top: 1em;
-  border-top: 1px solid $border-color;
-
-  @include breakpoint(max-width $small) {
-    .btn span {
-      border: 0;
-      clip: rect(0 0 0 0);
-      height: 1px;
-      margin: -1px;
-      overflow: hidden;
-      padding: 0;
-      position: absolute;
-      width: 1px;
-    }
-  }
-}
-
-.page__share-title {
-  margin-bottom: 10px;
-  font-size: $type-size-6;
-  text-transform: uppercase;
-}
-
-
-/*
-   Page meta
-   ========================================================================== */
-
-.page__meta {
-  margin-top: 2em;
-  color: mix(#fff, $gray, 25%);
-  font-family: $sans-serif;
-  font-size: $type-size-6;
-
-  p {
-    margin: 0;
-  }
-
-  a {
-    color: inherit;
-  }
-}
-
-.page__meta-title {
-  margin-bottom: 10px;
-  font-size: $type-size-6;
-  text-transform: uppercase;
-}
-
-
-/*
-   Page taxonomy
-   ========================================================================== */
-
-.page__taxonomy {
-  .sep {
-    display: none;
-  }
-
-  strong {
-    margin-right: 10px;
-  }
-}
-
-.page__taxonomy-item {
-  display: inline-block;
-  margin-right: 5px;
-  margin-bottom: 8px;
-  padding: 5px 10px;
+/* Enhanced link hover effects — background-based underline for proper inline rendering */
+.page__content a {
   text-decoration: none;
-  border: 1px solid $light-gray;
-  border-radius: $border-radius;
+  background-image: linear-gradient(90deg, #00369f, #0056d6);
+  background-size: 0% 1.5px;
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  padding-bottom: 1px;
+  transition: background-size 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s ease;
 
   &:hover {
     text-decoration: none;
-    color: $link-color-hover;
+    background-size: 100% 1.5px;
   }
 }
 
-
-/*
-   Comments
-   ========================================================================== */
-
-.page__comments {
-  @include full();
+/* Bio section fade-in */
+.bio-section {
+  animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both;
 }
 
-.page__comments-title {
-  margin-top: 2rem;
-  margin-bottom: 10px;
-  padding-top: 2rem;
-  font-size: $type-size-6;
-  border-top: 1px solid $border-color;
-  text-transform: uppercase;
+/* Inline past affiliations, following the prose instead of a logo wall */
+.about-affiliations {
+  margin: .55em 0 0;
+  color: #4f5862;
+  line-height: 1.85;
 }
 
-.page__comments-form {
-  padding: 1em;
-  background: $lighter-gray;
-  transition: $global-transition;
-
-  &.disabled {
-    input,
-    button,
-    textarea,
-    label {
-      pointer-events: none;
-      cursor: not-allowed;
-      filter: alpha(opacity=65);
-      box-shadow: none;
-      opacity: 0.65;
-    }
-  }
+.page__content a.about-affiliation {
+  display: inline-block;
+  color: inherit;
+  white-space: nowrap;
 }
 
-.comment {
-  @include clearfix();
-  margin: 1em 0;
-
-  &:not(:last-child) {
-    border-bottom: 1px solid $border-color;
-  }
+.about-logo,
+.about-logo-crop {
+  display: inline-block;
+  height: 1em;
+  margin: 0 .32em 0 .08em;
+  vertical-align: -.16em;
 }
 
-.comment__avatar-wrapper {
-  float: left;
-  width: 60px;
-  height: 60px;
-
-  @include breakpoint($large) {
-    width: 100px;
-    height: 100px;
-  }
+.about-logo {
+  width: auto;
+  max-width: 1.35em;
+  object-fit: contain;
 }
 
-.comment__avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-
-  @include breakpoint($large) {
-    width: 80px;
-    height: 80px;
-    padding: 5px;
-    border: 1px solid $border-color;
-  }
+.about-logo--mit {
+  width: 1.89em;
+  max-width: 1.89em;
 }
 
-.comment__content-wrapper {
-  float: right;
-  width: calc(100% - 60px);
-
-  @include breakpoint($large) {
-    width: calc(100% - 100px);
-  }
+.about-logo-crop {
+  position: relative;
+  overflow: hidden;
+  width: 1.35em;
 }
 
-.comment__author {
+.about-logo-crop img {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: auto;
+  max-width: none;
+  height: 1em;
   margin: 0;
+  transform: translateY(-50%);
+}
 
-  a {
-    text-decoration: none;
+.about-logo-crop--alibaba {
+  width: 1.55em;
+}
+
+.about-logo-crop--mbzuai {
+  width: 1.15em;
+}
+
+.bio-section p,
+.project-item p,
+.experience-item p {
+  text-wrap: pretty;
+}
+
+/* Section heading animations */
+.page__content .section-heading {
+  position: relative;
+  border-bottom: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, #00369f, #0056d6, #4a90e2);
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
   }
 }
 
-.comment__date {
-  @extend .page__meta;
-  margin: 0;
+:where(.scroll-animations) .page__content .section-heading::after {
+  width: 0;
+}
 
-  a {
-    text-decoration: none;
+:where(.scroll-animations) .page__content .section-heading.animated::after {
+  width: 100%;
+}
+
+/* Bilingual quote card */
+.quote-card {
+  margin: 1.5em 0;
+  padding: 1.5em 2em 1.5em 2.5em;
+  border-left: 3px solid #00369f;
+  background: linear-gradient(135deg, rgba(240, 248, 255, 0.5) 0%, rgba(230, 240, 255, 0.3) 100%);
+  border-radius: 0 12px 12px 0;
+  position: relative;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  opacity: 0;
+  transform: translateX(-20px);
+  animation: slideInQuote 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.5s forwards;
+
+  &::before {
+    content: '\201C';
+    position: absolute;
+    top: -5px;
+    left: 8px;
+    font-size: 3.5em;
+    color: #00369f;
+    opacity: 0.15;
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1;
+  }
+
+  .quote-en {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    color: #333;
+    margin: 0 0 0.5em 0;
+    font-size: 1.05em;
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+  }
+
+  .quote-zh {
+    color: #666;
+    margin: 0;
+    font-size: 0.9em;
+    letter-spacing: 0.05em;
   }
 }
 
-
-/*
-   Related
-   ========================================================================== */
-
-.page__related {
-  margin-top: 2em;
-  padding-top: 1em;
-  border-top: 1px solid $border-color;
-  @include clearfix();
-  float: left;
-
-  @include breakpoint($large) {
-    @include pre(2.5 of 12);
+@keyframes slideInQuote {
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
-
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
-}
-
-.page__related-title {
-  margin-bottom: 10px;
-  font-size: $type-size-6;
-  text-transform: uppercase;
 }

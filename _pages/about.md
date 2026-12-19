@@ -2,20 +2,12 @@
 permalink: /
 title: ""
 seo_title: "Zixiang Xu | CS Ph.D. Student at USC"
-description: "Zixiang Xu is a CS Ph.D. student at USC researching post-training, frontier model evaluation, trustworthy AI, and AI for mathematics and science."
 excerpt: ""
-author_profile: true
-redirect_from: 
+layout: default
+redirect_from:
   - /about/
   - /about.html
 ---
-
-{% if site.google_scholar_stats_use_cdn %}
-{% assign gsDataBaseUrl = "https://cdn.jsdelivr.net/gh/" | append: site.repository | append: "@" %}
-{% else %}
-{% assign gsDataBaseUrl = "https://raw.githubusercontent.com/" | append: site.repository | append: "/" %}
-{% endif %}
-{% assign url = gsDataBaseUrl | append: "google-scholar-stats/gs_data_shieldsio.json" %}
 
 <span class='anchor' id='about-me'></span>
 
@@ -41,7 +33,6 @@ I am a Ph.D. student in [Computer Science](https://www.cs.usc.edu/) at the [Univ
 
 ## News
 {: .section-heading}
-<!-- Keep News focused on major career and academic-stage milestones; do not add routine paper acceptances. -->
 <div class="news-list">
   <div class="news-item animate-on-scroll">
     <time datetime="2026-08">Aug 2026</time>
@@ -148,30 +139,6 @@ Beyond research and competitive programming, I am a passionate enthusiast of fil
 <li>WHITE ALBUM2</li>
 <li>STEINS;GATE</li>
 <li>Danganronpa 2</li>
-<!--
-<li>Yes, Minister</li>
-<li>Yes, Prime Minister</li>
-<li>Fire Punch</li>
-<li>さよなら絵梨</li>
-<li>Look Back</li>
-<li>素晴らしき日々～不連続存在～</li>
-<li>CLANNAD</li>
-<li>Kanon</li>
-<li>Ever17</li>
-<li>キラ☆キラ</li>
-<li>潜伏之赤途</li>
-<li>魔法使いの夜</li>
-<li>narcissu</li>
-<li>うみねこのなく頃に</li>
-<li>ひぐらしのなく頃に</li>
-<li>Slay the Spire</li>
-<li>Balatro</li>
-<li>乙女理論とその周辺</li>
-<li>ISLAND</li>
-<li>鋼の錬金術師</li>
-<li>進撃の巨人</li>
-<li>葬送のフリーレン</li>
--->
 </ul>
 
 </div>

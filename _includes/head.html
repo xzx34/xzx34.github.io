@@ -1,17 +1,23 @@
 <meta charset="utf-8">
-
-{% include seo.html %}
-
-<meta name="HandheldFriendly" content="True">
-<meta name="MobileOptimized" content="320">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% include seo.html %}
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+<base target="_blank">
+<link rel="icon" href="{{ '/images/favicon.ico' | relative_url }}">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&amp;display=swap" rel="stylesheet">
 
+<!-- Dark mode FOUC prevention - must run before render -->
 <script>
-  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  (function() {
+    var theme;
+    try { theme = localStorage.getItem('theme'); } catch (_) {}
+    if (theme !== 'light') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  })();
 </script>
 
-<!-- For all browsers -->
-<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
-
-<meta http-equiv="cleartype" content="on">
-<base target="_blank">
+{% if page.url == '/' %}{% include profile-jsonld.html %}{% endif %}

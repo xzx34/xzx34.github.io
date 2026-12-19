@@ -1,179 +1,54 @@
-# Welcome to Jekyll!
-#
-# This config file is meant for settings that affect your entire site, values
-# which you are expected to set up once and rarely need to edit after that.
-# For technical reasons, this file is *NOT* reloaded automatically when you use
-# `jekyll serve`. If you change this file, please restart the server process.
+title: "Zixiang Xu's Website"
+description: "Zixiang Xu is a CS Ph.D. student at USC researching post-training, frontier model evaluation, trustworthy AI, and AI for mathematics and science."
+url: "https://xzx34.github.io"
+baseurl: ""
+repository: "xzx34/xzx34.github.io"
 
-# Site Settings
-title                    : "Zixiang Xu's Website"
-description              : "Zixiang Xu is a CS Ph.D. student at USC researching post-training, frontier model evaluation, trustworthy AI, and AI for mathematics and science."
-url                      : "https://xzx34.github.io"
-baseurl                  : ""
-repository               : "xzx34/xzx34.github.io"
-google_scholar_stats_use_cdn : true
-
-# google analytics
-google_analytics_id      :  # get google_analytics_id from https://analytics.google.com/analytics/
-
-# SEO Related
-google_site_verification :  # get google_site_verification from https://search.google.com/search-console/about
-bing_site_verification   :  # get bing_site_verification from https://www.bing.com/webmasters/about
-baidu_site_verification  :  # get baidu_site_verification from https://ziyuan.baidu.com/login/index?u=/site/index
-
-# Machine-readable academic identity. Keep these separate from the visible
-# sidebar so metadata updates do not change the approved contact-link order.
 academic_identity:
-  orcid                  : "https://orcid.org/0009-0008-6672-004X"
-  openalex               : "https://openalex.org/A5148855372"
+  orcid: "https://orcid.org/0009-0008-6672-004X"
+  openalex: "https://openalex.org/A5148855372"
 
-# Site Author
 author:
-  name             : "Zixiang Xu（徐子翔）"
+  name: "Zixiang Xu（徐子翔）"
   pronunciation:
-    given_name     : "zuh-shyahng"
-    family_name    : "shoe"
-  avatar           : "images/zp.jpg"
-  bio              : "CS Ph.D. Student at USC"
-  location         : "Los Angeles"
-  employer         : "University of Southern California"
-  pubmed           :
-  googlescholar    : "https://scholar.google.com/citations?user=lPLP6H8AAAAJ&hl=zh-CN"
-  openreview       : "https://openreview.net/profile?id=~Zixiang_Xu1"
-  huggingface      : "https://huggingface.co/xzx34"
-  email            : "zixiangx@usc.edu"
-  cv               : "/files/Zixiang_Xu_Full_CV.pdf?v=df5d92e160a0"
-  researchgate     :  # e.g., "https://www.researchgate.net/profile/yourprofile"
-  uri              :
-  bitbucket        :
-  codepen          :
-  dribbble         :
-  flickr           :
-  facebook         :
-  foursquare       :
-  github           : "xzx34"
-  google_plus      :
-  keybase          :
-  instagram        :
-  impactstory      : # e.g., "https://profiles.impactstory.org/u/xxxx-xxxx-xxxx-xxxx"
-  lastfm           :
-  linkedin         : "zixiangx34"
-  dblp             : # e.g., "https://dblp.org/pid/xx/xxxx.html"
-  orcid            : # e.g., "https://orcid.org/xxxx"
-  pinterest        :
-  soundcloud       :
-  stackoverflow    : # http://stackoverflow.com/users/123456/username
-  steam            :
-  tumblr           :
-  twitter          : "xzx_34"
-  vine             :
-  weibo            :
-  xiaohongshu      : "https://www.xiaohongshu.com/user/profile/6127c45b00000000010034ed"
-  xing             :
-  youtube          :
-  wikipedia        :
+    given_name: "zuh-shyahng"
+    family_name: "shoe"
+  avatar: "images/zp.jpg"
+  bio: "CS Ph.D. Student at USC"
+  location: "Los Angeles"
+  employer: "University of Southern California"
+  googlescholar: "https://scholar.google.com/citations?user=lPLP6H8AAAAJ&hl=zh-CN"
+  openreview: "https://openreview.net/profile?id=~Zixiang_Xu1"
+  huggingface: "https://huggingface.co/xzx34"
+  email: "zixiangx@usc.edu"
+  cv: "/files/Zixiang_Xu_Full_CV.pdf?v=df5d92e160a0"
+  github: "xzx34"
+  linkedin: "zixiangx34"
+  twitter: "xzx_34"
+  xiaohongshu: "https://www.xiaohongshu.com/user/profile/6127c45b00000000010034ed"
 
-
-# Reading Files
-include:
-  - .htaccess
-  - _pages
-  - files
+include: [_pages]
 exclude:
-  - docs
   - AGENTS.md
-  - google_scholar_crawler
-  - "*.sublime-project"
-  - "*.sublime-workspace"
-  - .asset-cache
+  - docs
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
+  - tmp
   - .bundle
-  - .jekyll-assets-cache
   - .sass-cache
   - .github
-  - CHANGELOG
-  - Capfile
-  - Gemfile
-  - Gruntfile.js
-  - LICENSE
-  - README
-  - Rakefile
-  - assets/js/_main.js
-  - assets/js/plugins
-  - assets/js/vendor
-  - config
-  - gulpfile.js
-  - log
-  - node_modules
-  - package.json
-  - tmp
-  - vendor
-keep_files:
-  - .git
-  - .svn
-encoding: "utf-8"
-markdown_ext: "markdown,mkdown,mkdn,mkd,md"
 
-
-# Conversion
-markdown: kramdown
-highlighter: rouge
-lsi: false
-excerpt_separator: "\n\n"
-incremental: false
-
-
-# Markdown Processing
+timezone: America/Los_Angeles
 kramdown:
   input: GFM
-  hard_wrap: false
-  auto_ids: true
-  footnote_nr: 1
   entity_output: as_char
-  toc_levels: 1..6
-  smart_quotes: lsquo,rsquo,ldquo,rdquo
-  enable_coderay: false
-
-# Defaults
-defaults:
-  # _pages
-  - scope:
-      path: ""
-      type: pages
-    values:
-      layout: default
-      author_profile: true
-
-
-# Sass/SCSS
 sass:
-  sass_dir: _sass
-  style: compressed # http://sass-lang.com/documentation/file.SASS_REFERENCE.html#output_style
-
-
-# Outputting
-permalink: /:categories/:title/
-timezone: America/Los_Angeles # http://en.wikipedia.org/wiki/List_of_tz_database_time_zones
-
-
-# Plugins
+  style: compressed
 plugins:
-  - jekyll-paginate
-  - jekyll-sitemap
-  - jekyll-gist
   - jekyll-feed
   - jekyll-redirect-from
-# mimic GitHub Pages with --safe
-whitelist:
-  - jekyll-paginate
   - jekyll-sitemap
-  - jekyll-gist
-  - jekyll-feed
-  - jemoji
-
-
-# HTML Compression
-# - http://jch.penibelst.de/
-compress_html:
-  clippings: all
-  ignore:
-    envs: development
