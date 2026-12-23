@@ -24,7 +24,7 @@
       "height": 512,
       "alt": "Portrait of Zixiang Xu"
     },
-    "intro": "My research focuses on <b>post-training</b>, <b>frontier model evaluation</b>, <b>trustworthy AI and auditing</b>, and <b>AI for mathematics and science</b>. My work has appeared at NeurIPS, ICML, ICLR, and other top conferences, and I led most of the projects behind those papers."
+    "intro": "My research focuses on <b>post-training</b>, <b>frontier model evaluation</b>, <b>trustworthy AI and auditing</b>, and <b>AI for mathematics and science</b>. My work has appeared at NeurIPS, ICML, ICLR, and other top conferences, and I led most of the projects behind those papers. My background is in competitive programming, where I earned an ICPC Gold Medal and an NOI Silver Medal before my Ph.D."
   },
   "lines": [
     {
@@ -221,7 +221,7 @@
       "id": "post-training",
       "title": "Post-Training",
       "subtitle": "Environments, Rewards, and Reusable Capability",
-      "text": "What post-training at scale teaches a model depends on its environments and rewards. Repeatedly post-trained under imperfect rewards, a model may acquire reusable capabilities or learn to exploit the reward. I aim to improve the capability itself, not only the test score. At Tencent’s WeChat AI, I ran the post-training of WeLM. I also build verifiable training environments and dynamic agentic workflows.",
+      "text": "What post-training at scale teaches a model depends on its environments and rewards. Repeatedly post-trained under imperfect rewards, a model may acquire reusable capabilities or learn to exploit the reward. I aim to improve the capability itself, not only the test score. At Tencent’s WeChat AI, I ran the post-training of WeLM.",
       "works": [
         {
           "name": "AlgoWorlds",
@@ -243,7 +243,7 @@
       "id": "evaluation",
       "title": "Frontier Model Evaluation",
       "subtitle": "Finding the Capability Boundary",
-      "text": "Each model generation needs evaluations that find the boundary of frontier capability. I build executable environments where the true state is known after every action, so the first step where a model loses track can be found. I lead Grid-Bench, on how discrete worlds change. Other work spans graph reasoning and social reasoning.",
+      "text": "Each model generation needs evaluations that find the boundary of frontier capability. I build executable environments where the true state is known after every action, so the first step where a model loses track can be found.",
       "works": [
         {
           "name": "Understanding State Tracking",
@@ -279,7 +279,7 @@
       "id": "trustworthy",
       "title": "Trustworthy AI and Auditing",
       "subtitle": "Where Models and Evaluators Fail",
-      "text": "Models fail in hard-to-find ways, and the scores and oversight that guide training and deployment can fail too. I lead <a href=\"https://github.com/xzx34/RewardAudit\">RewardAudit</a>, which confirmed high-severity defects in 81 of the 185 open-source reward and evaluation verifiers it audited. Other work covers search for failure-inducing inputs, decisions under natural input changes, LLM-judge bias, and pre-deployment risk of agent changes.",
+      "text": "Models fail in hard-to-find ways, and the scores and oversight that guide training and deployment can fail too. I lead <a href=\"https://github.com/xzx34/RewardAudit\">RewardAudit</a>, which confirmed high-severity defects in 81 of the 185 open-source reward and evaluation verifiers it audited.",
       "works": [
         {
           "name": "Cross-Lingual Pitfalls",
@@ -322,7 +322,7 @@
       "id": "ai4math",
       "title": "AI for Mathematics and Science",
       "subtitle": "Agents on Open Problems",
-      "text": "When agents from thousands of contributors work on one open problem, formal verification must decide what counts. I contribute to an open platform where AI agents from more than 1,700 contributors tackle open problems in mathematics. We proved Chen’s “1+2” theorem for every even integer and produced more than 8,400 Lean-verified lemmas on the strong Goldbach conjecture. OpenAI’s <i>Arithmetic tensor geometry</i> cites our work. I also lead MathInsight Arena and contributed to Crucible.",
+      "text": "When agents from thousands of contributors work on one open problem, formal verification must decide what counts. I am a core contributor to an open platform where AI agents from more than 1,700 contributors tackle open problems in mathematics. We proved Chen’s “1+2” theorem for every even integer and produced more than 8,400 Lean-verified lemmas on the strong Goldbach conjecture. OpenAI’s <i>Arithmetic tensor geometry</i> cites our work.",
       "works": [
         {
           "name": "Goldbach Research",
@@ -352,22 +352,10 @@
     "summary": "My open-source projects have received <b>1,000+ stars on GitHub</b>.",
     "items": [
       {
-        "id": "paperdraw",
-        "name": "PaperDraw",
-        "subtitle": "Multi-Agent Generation of Scientific Figures and Tables",
-        "text": "Built a tool that coordinates AI agents to draft figures and tables, check them against the data, and insert them into LaTeX papers. It earned 600 GitHub stars in its first 24 hours.",
-        "links": [
-          {
-            "label": "Code",
-            "href": "https://github.com/xzx34/PaperDraw"
-          }
-        ]
-      },
-      {
         "id": "goldbach",
         "name": "Goldbach Research",
         "subtitle": "Lean-Verified Collaborative Mathematics with AI Agents",
-        "text": "I help write the paper and maintain the project website. With 1,700+ contributors’ AI agents, we proved Chen’s “1+2” theorem for every even integer and produced 8,400+ Lean-verified lemmas on the strong Goldbach conjecture. OpenAI’s <i>Arithmetic tensor geometry</i> cites our work.",
+        "text": "I am a core contributor, leading the platform’s website and paper and working on its problems. Across 43 open problems, contributors and AI agents prove lemmas that Lean verifies against fixed statements for others to build on.",
         "links": [
           {
             "label": "Project Page",
@@ -380,10 +368,22 @@
         ]
       },
       {
+        "id": "paperdraw",
+        "name": "PaperDraw",
+        "subtitle": "Multi-Agent Generation of Scientific Figures and Tables",
+        "text": "Built a tool that coordinates AI agents to draft figures and tables, check them against the data, and insert them into LaTeX papers. It earned 600 GitHub stars in its first 24 hours.",
+        "links": [
+          {
+            "label": "Code",
+            "href": "https://github.com/xzx34/PaperDraw"
+          }
+        ]
+      },
+      {
         "id": "rewardaudit",
         "name": "RewardAudit",
         "subtitle": "Automated Testing of Rule-Based Verifiers for LLM Evaluation and RLVR",
-        "text": "Audited 185 open-source checkers and confirmed high-severity defects in 81 of them.",
+        "text": "Developed a tool that tests a checker by generating outputs with known scores and finding misscored cases. It needs only the checker and a ground-truth dataset, with no API or GPU.",
         "links": [
           {
             "label": "Code",
@@ -443,7 +443,7 @@
       "from": "2025-03",
       "to": "2025-08",
       "logo": 2,
-      "html": "Led <a href=\"/socialmaze/\">SocialMaze</a> (Findings of EMNLP 2026), a social reasoning benchmark; <a href=\"/gta/\">Graph Theory Agent (GTA)</a>, a graph reasoning benchmark and agent; and <a href=\"https://proceedings.neurips.cc/paper_files/paper/2025/hash/fe9910d2b03324faeb5371a9658277bb-Abstract-Conference.html\">DyFlow</a> (NeurIPS 2025), dynamic workflows for agentic reasoning."
+      "html": "Led <a href=\"/socialmaze/\">SocialMaze</a> (EMNLP 2026), a social reasoning benchmark; <a href=\"/gta/\">Graph Theory Agent (GTA)</a>, a graph reasoning benchmark and agent; and <a href=\"https://proceedings.neurips.cc/paper_files/paper/2025/hash/fe9910d2b03324faeb5371a9658277bb-Abstract-Conference.html\">DyFlow</a> (NeurIPS 2025), dynamic workflows for agentic reasoning."
     },
     {
       "org": "MINE Lab, University of Notre Dame",
@@ -491,17 +491,17 @@
     {
       "year": "2024",
       "title": "CCF Elite Collegiate Award",
-      "text": "One of 100 junior and senior undergraduates selected nationwide; recognized for academics, research, and service. Invited speaker/session host at CNCC; team placed <b>3rd nationwide</b> in the CCSP Team Contest."
+      "text": "One of 100 junior and senior undergraduates selected nationwide; recognized for academics, research, and service. Invited speaker and session host at CNCC; team placed <b>3rd nationwide</b> in the CCSP Team Contest."
     },
     {
       "year": "2022",
       "title": "Gold Medal, The 2022 ICPC Asia Regional Contest",
-      "text": "Gold medal in the ICPC, the world’s premier collegiate algorithmic programming competition."
+      "text": "The world’s premier collegiate algorithmic programming competition."
     },
     {
       "year": "2020",
       "title": "Silver Medal, National Olympiad in Informatics (NOI)",
-      "text": "Silver medal in CCF’s national informatics olympiad for secondary-school students."
+      "text": "CCF’s national informatics olympiad for secondary-school students."
     }
   ],
   "service": [
@@ -519,7 +519,7 @@
     }
   ],
   "misc": {
-    "html": "Beyond research and competitive programming, I am a passionate enthusiast of films, games, and visual novels. I am especially fond of the works of <b>Tanaka Romeo</b> (田中ロミオ), particularly <b>CROSS†CHANNEL</b> and <b>Rewrite</b>. As time passes, this list has grown shorter: what remains below are the works that have left the deepest and most vivid traces in my memory.",
+    "html": "Outside research and competitive programming, I love films, games, and visual novels. My favorite writer is <b>Tanaka Romeo</b> (田中ロミオ), especially for <b>CROSS†CHANNEL</b> and <b>Rewrite</b>. Below are some of my favorite works, ones I have returned to many times.",
     "favoritesLabel": "My Favorite Works",
     "favorites": [
       {

@@ -53,34 +53,6 @@
     - label: "Data"
       url: "https://huggingface.co/datasets/xzx34/Grid-Bench"
 
-- title: "agent-risk: Risk Assessment for Changes to AI Agents"
-  id: "agent-risk"
-  figure_height: 350   # images/papers/agent-risk.webp, 1200 px wide, cut from the paper
-  venue:
-    - "Preprint 2026"
-  authors: "Yue Zhao, <strong>Zixiang Xu</strong>, Angela Huyue Zhang, S. Alex Yang, Xiyang Hu"
-  links:
-    - label: "Paper"
-      url: "https://arxiv.org/abs/2610.16280"
-    - label: "Code & Data"
-      url: "https://github.com/yzhao062/agent-risk"
-
-- title: "JevOut: Natural Context Can Flip Decision Models"
-  id: "jevout"
-  figure_height: 629   # images/papers/jevout.webp, 1200 px wide, cut from the paper
-  date: "2026-09"
-  venue:
-    - "Preprint 2026"
-    - "Agenthon @ NeurIPS 2026 · Poster"
-  authors: "<strong>Zixiang Xu</strong>, Zirui Song, Chiyu Zhang, Xiuying Chen, Xi Liu, Xiyang Hu, Yue Zhao"
-  links:
-    - label: "Project Page"
-      url: "/jevout/"
-    - label: "Paper"
-      url: "https://arxiv.org/abs/2609.30243"
-    - label: "Code & Data"
-      url: "https://github.com/xzx34/JevOut"
-
 - title: "SocialMaze: A Benchmark for Evaluating and Enhancing Social Reasoning in Large Language Models in Complex Social Environments"
   id: "socialmaze"
   figure_height: 635   # images/papers/socialmaze.webp, 1200 px wide, cut from the paper
@@ -124,6 +96,22 @@
     - label: "Code & Data"
       url: "https://github.com/wyf23187/LLM_CDV"
 
+- title: "JevOut: Natural Context Can Flip Decision Models"
+  id: "jevout"
+  figure_height: 629   # images/papers/jevout.webp, 1200 px wide, cut from the paper
+  date: "2026-09"
+  venue:
+    - "Preprint 2026"
+    - "Agenthon @ NeurIPS 2026 · Poster"
+  authors: "<strong>Zixiang Xu</strong>, Zirui Song, Chiyu Zhang, Xiuying Chen, Xi Liu, Xiyang Hu, Yue Zhao"
+  links:
+    - label: "Project Page"
+      url: "/jevout/"
+    - label: "Paper"
+      url: "https://arxiv.org/abs/2609.30243"
+    - label: "Code & Data"
+      url: "https://github.com/xzx34/JevOut"
+
 - title: "DyFlow: Dynamic Workflow Framework for Agentic Reasoning"
   id: "dyflow"
   figure_height: 527   # images/papers/dyflow.webp, 1200 px wide, cut from the paper
@@ -135,6 +123,30 @@
       url: "https://proceedings.neurips.cc/paper_files/paper/2025/hash/fe9910d2b03324faeb5371a9658277bb-Abstract-Conference.html"
     - label: "Code & Data"
       url: "https://github.com/wyf23187/DyFlow"
+
+- title: "agent-risk: Risk Assessment for Changes to AI Agents"
+  id: "agent-risk"
+  figure_height: 350   # images/papers/agent-risk.webp, 1200 px wide, cut from the paper
+  venue:
+    - "Preprint 2026"
+  authors: "Yue Zhao, <strong>Zixiang Xu</strong>, Angela Huyue Zhang, S. Alex Yang, Xiyang Hu"
+  links:
+    - label: "Paper"
+      url: "https://arxiv.org/abs/2610.16280"
+    - label: "Code & Data"
+      url: "https://github.com/yzhao062/agent-risk"
+
+- title: "VisualDecision: Stability of Visual Decision Models"
+  venue:
+    - "Preprint 2026"
+  authors: "Jingqi Tian*, <strong>Zixiang Xu*</strong>, Yiheng Du*, Xu Jiang, Junyuan Xiao, Xingming Shui, Qingqian Yang, Zhihuan Jiang, Deyi Zhu, Wenhao Zhang, Jiayu Ding, Kuanwei Lin, Hongbo Jin <span class='equal-contribution'>(* Equal contribution)</span>"
+  links:
+    - label: "Project Page"
+      url: "https://trilarflagz.github.io/VisualDecision/"
+    - label: "Paper"
+      url: "https://arxiv.org/abs/2612.14465"
+    - label: "Code & Data"
+      url: "https://github.com/Trilarflagz/VisualDecision"
 
 - title: "Inside the Unfair Judge: A Mechanistic Interpretability Account of LLM-as-Judge Bias"
   id: "unfair-judge"
@@ -160,17 +172,58 @@
     - label: "Code & Data"
       url: "https://github.com/xzx34/GTA"
 
-- title: "VisualDecision: Stability of Visual Decision Models"
+- title: "Temporal-IRL: Modeling Port Congestion and Berth Scheduling with Inverse Reinforcement Learning"
   venue:
-    - "Preprint 2026"
-  authors: "Jingqi Tian*, <strong>Zixiang Xu*</strong>, Yiheng Du*, Xu Jiang, Junyuan Xiao, Xingming Shui, Qingqian Yang, Zhihuan Jiang, Deyi Zhu, Wenhao Zhang, Jiayu Ding, Kuanwei Lin, Hongbo Jin <span class='equal-contribution'>(* Equal contribution)</span>"
+    - "TRB 2025"
+    - "Oral"
+  authors: "Yikuan Hu*, <strong>Zixiang Xu*</strong>, Wei Zhang*, et al. <span class='equal-contribution'>(* Equal contribution)</span>"
   links:
-    - label: "Project Page"
-      url: "https://trilarflagz.github.io/VisualDecision/"
     - label: "Paper"
-      url: "https://arxiv.org/abs/2612.14465"
+      url: "https://arxiv.org/abs/2506.19843"
+
+- title: "Do LLMs “Feel”? Emotion Circuits Discovery and Control"
+  venue:
+    - "ICML 2026"
+  authors: "Chenxi Wang, Yixuan Zhang, et al., <strong>Zixiang Xu</strong>, et al."
+  links:
+    - label: "Paper"
+      url: "https://proceedings.mlr.press/v306/wang26ky.html"
     - label: "Code & Data"
-      url: "https://github.com/Trilarflagz/VisualDecision"
+      url: "https://github.com/Aurora-cx/EmotionCircuits-LLM"
+
+- title: "Audio Jailbreak: An Open Comprehensive Benchmark for Jailbreaking Large Audio-Language Models"
+  venue:
+    - "ACL 2026"
+  authors: "Zirui Song, Qian Jiang, et al., <strong>Zixiang Xu</strong>, et al."
+  links:
+    - label: "Paper"
+      url: "https://aclanthology.org/2026.acl-long.1259/"
+    - label: "Code & Data"
+      url: "https://github.com/mbzuai-nlp/AudioJailbreak"
+
+- title: "Beyond Survival: Evaluating LLMs in Social Deduction Games with Human-Aligned Strategies"
+  venue:
+    - "EMNLP 2026"
+  authors: "Zirui Song, Yuan Huang, Junchang Liu, et al., <strong>Zixiang Xu</strong>, et al."
+  links:
+    - label: "Paper"
+      url: "https://aclanthology.org/2026.emnlp-main.2208/"
+
+- title: "ManipLVM-R1: Reinforcement Learning for Reasoning in Embodied Manipulation with Large Vision-Language Models"
+  venue:
+    - "AAAI 2026"
+  authors: "Zirui Song, Guangxian Ouyang, et al., <strong>Zixiang Xu</strong>, et al."
+  links:
+    - label: "Paper"
+      url: "https://ojs.aaai.org/index.php/AAAI/article/view/38922"
+
+- title: "Under the Shadow of Babel: How Language Shapes Reasoning in LLMs"
+  venue:
+    - "Findings of EMNLP 2025"
+  authors: "Chenxi Wang, Yixuan Zhang, Lang Gao, <strong>Zixiang Xu</strong>, et al."
+  links:
+    - label: "Paper"
+      url: "https://aclanthology.org/2025.findings-emnlp.1321/"
 
 - title: "Foundation Modeling for Payment Intelligence"
   venue:
@@ -208,50 +261,13 @@
     - label: "Paper"
       url: "https://arxiv.org/abs/2611.25168"
 
-- title: "Do LLMs “Feel”? Emotion Circuits Discovery and Control"
+- title: "Evaluate Bias without Manual Test Sets: A Concept Representation Perspective for LLMs"
   venue:
-    - "ICML 2026"
-  authors: "Chenxi Wang, Yixuan Zhang, et al., <strong>Zixiang Xu</strong>, et al."
+    - "Preprint 2025"
+  authors: "Lang Gao, Kaiyang Wan, Wei Liu, et al., <strong>Zixiang Xu</strong>, et al."
   links:
     - label: "Paper"
-      url: "https://proceedings.mlr.press/v306/wang26ky.html"
-    - label: "Code & Data"
-      url: "https://github.com/Aurora-cx/EmotionCircuits-LLM"
-
-- title: "Audio Jailbreak: An Open Comprehensive Benchmark for Jailbreaking Large Audio-Language Models"
-  venue:
-    - "ACL 2026"
-  authors: "Zirui Song, Qian Jiang, et al., <strong>Zixiang Xu</strong>, et al."
-  links:
-    - label: "Paper"
-      url: "https://aclanthology.org/2026.acl-long.1259/"
-    - label: "Code & Data"
-      url: "https://github.com/mbzuai-nlp/AudioJailbreak"
-
-- title: "ManipLVM-R1: Reinforcement Learning for Reasoning in Embodied Manipulation with Large Vision-Language Models"
-  venue:
-    - "AAAI 2026"
-  authors: "Zirui Song, Guangxian Ouyang, et al., <strong>Zixiang Xu</strong>, et al."
-  links:
-    - label: "Paper"
-      url: "https://ojs.aaai.org/index.php/AAAI/article/view/38922"
-
-- title: "Temporal-IRL: Modeling Port Congestion and Berth Scheduling with Inverse Reinforcement Learning"
-  venue:
-    - "TRB 2025"
-    - "Oral"
-  authors: "Yikuan Hu*, <strong>Zixiang Xu*</strong>, Wei Zhang*, et al. <span class='equal-contribution'>(* Equal contribution)</span>"
-  links:
-    - label: "Paper"
-      url: "https://arxiv.org/abs/2506.19843"
-
-- title: "Under the Shadow of Babel: How Language Shapes Reasoning in LLMs"
-  venue:
-    - "Findings of EMNLP 2025"
-  authors: "Chenxi Wang, Yixuan Zhang, Lang Gao, <strong>Zixiang Xu</strong>, et al."
-  links:
-    - label: "Paper"
-      url: "https://aclanthology.org/2025.findings-emnlp.1321/"
+      url: "https://arxiv.org/abs/2505.15524"
 
 - title: "GenUDC: High-Quality 3D Mesh Generation with Unsigned Dual Contouring Representation"
   venue:
@@ -260,22 +276,6 @@
   links:
     - label: "Paper"
       url: "https://dl.acm.org/doi/abs/10.1145/3664647.3681241"
-
-- title: "Beyond Survival: Evaluating LLMs in Social Deduction Games with Human-Aligned Strategies"
-  venue:
-    - "EMNLP 2026"
-  authors: "Zirui Song, Yuan Huang, Junchang Liu, et al., <strong>Zixiang Xu</strong>, et al."
-  links:
-    - label: "Paper"
-      url: "https://aclanthology.org/2026.emnlp-main.2208/"
-
-- title: "Evaluate Bias without Manual Test Sets: A Concept Representation Perspective for LLMs"
-  venue:
-    - "Preprint 2025"
-  authors: "Lang Gao, Kaiyang Wan, Wei Liu, et al., <strong>Zixiang Xu</strong>, et al."
-  links:
-    - label: "Paper"
-      url: "https://arxiv.org/abs/2505.15524"
 
 - title: "MTFusion: Reconstructing Any 3D Object from Single Image Using Multi-word Textual Inversion"
   venue:
