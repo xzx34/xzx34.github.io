@@ -1,9 +1,11 @@
 _site/
 .bundle/
-.sass-cache/
 .jekyll-cache/
 .jekyll-metadata
 vendor/
 tmp/
 push.sh
 .DS_Store
+
+# painted originals and the scripts that put them together, kept on the author's computer only
+/_design/
