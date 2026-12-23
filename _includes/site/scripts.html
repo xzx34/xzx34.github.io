@@ -1,0 +1,3 @@
+{% comment %} js = the page's own script in assets/site/ {% endcomment %}{% assign ver = site.time | date: '%s' %}<script src="/assets/site/site.js?v={{ ver }}" defer></script>
+{% assign files = include.js | split: ' ' %}{% for f in files %}<script src="/assets/site/{{ f }}?v={{ ver }}" defer></script>
+{% endfor %}

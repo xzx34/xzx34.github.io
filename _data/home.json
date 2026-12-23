@@ -1,0 +1,615 @@
+{
+  "profile": {
+    "name": "Zixiang Xu",
+    "cjk": "徐子翔",
+    "role": "Ph.D. Student in Computer Science",
+    "org": "University of Southern California",
+    "orgUrl": "https://www.usc.edu/",
+    "advisor": {
+      "name": "Prof. Yue Zhao",
+      "url": "https://viterbi-web.usc.edu/~yzhao010/"
+    },
+    "lab": {
+      "name": "FORTIS Lab",
+      "url": "https://viterbi-web.usc.edu/~yzhao010/lab.html"
+    },
+    "pronunciation": {
+      "given": "zuh-shyahng",
+      "family": "shoe",
+      "note": "English approximation. Xu is my family name."
+    },
+    "avatar": {
+      "src": "/images/avatar.webp",
+      "width": 512,
+      "height": 512,
+      "alt": "Portrait of Zixiang Xu"
+    },
+    "intro": "My research focuses on <b>post-training</b>, <b>frontier model evaluation</b>, <b>trustworthy AI and auditing</b>, and <b>AI for mathematics and science</b>. My work has appeared at NeurIPS, ICML, ICLR, and other top conferences, and I led most of the projects behind those papers."
+  },
+  "lines": [
+    {
+      "when": "day",
+      "text": [
+        "書き換えることが出来るだろうか。",
+        "彼女の、その運命を。"
+      ],
+      "source": "https://key.visualarts.gr.jp/rewrite/story.html"
+    },
+    {
+      "when": "night",
+      "text": [
+        "良い旅を、人類"
+      ],
+      "source": "https://www.heartofthecards.com/code/cardlist.html?card=WS_RW/W15-084"
+    }
+  ],
+  "voices": {
+    "kotori": [
+      {
+        "text": "…ゆうべはよく眠れた？",
+        "source": "https://www.heartofthecards.com/code/cardlist.html?card=WS_RW/W15-076"
+      },
+      {
+        "text": "ほむ",
+        "source": "https://www.heartofthecards.com/code/cardlist.html?card=WS_RW/W15-016"
+      },
+      {
+        "text": "いいチョイスだねぇ。さすがわかってるねぇ",
+        "source": "https://www.heartofthecards.com/code/cardlist.html?card=WS_RW/W15-007"
+      },
+      {
+        "text": "ふしだらＮＧ！",
+        "look": true,
+        "source": "https://w.atwiki.jp/niconicomugen/pages/8120.html"
+      },
+      {
+        "text": "栄養も愛情も、与えすぎはだめ",
+        "source": "https://www.heartofthecards.com/code/cardlist.html?card=WS_RW/W15-001"
+      },
+      {
+        "text": "よく見てごらんよ、ハロゲンヒーターがなななーんと３９０円也。チョーふしぎ",
+        "look": true,
+        "source": "https://www.heartofthecards.com/code/cardlist.html?card=WS_RW/W15-006"
+      },
+      {
+        "text": "ねえ、瑚太朗君。いろんなもの…見てね",
+        "source": "https://w.atwiki.jp/niconicomugen/pages/8120.html"
+      },
+      {
+        "text": "手伝う！",
+        "source": "https://www.heartofthecards.com/code/cardlist.html?card=WS_RW/W15-086"
+      }
+    ],
+    "kagari": [
+      {
+        "text": "………",
+        "source": "https://www.heartofthecards.com/code/cardlist.html?card=WS_RW/W15-077"
+      },
+      {
+        "text": "我が名は篝ちゃんです",
+        "source": "https://soraclair.hatenablog.com/entry/2016/08/27/154223"
+      },
+      {
+        "text": "より良い記憶を…",
+        "source": "https://www.heartofthecards.com/code/cardlist.html?card=WS_RW/W15-081"
+      },
+      {
+        "text": "ホモ・サピエンスの一個体風情が、自然現象に倫理を問うな",
+        "look": true,
+        "source": "https://whiteeternity.hatenablog.com/entry/2019/09/08/215812"
+      },
+      {
+        "text": "気付きませんでした",
+        "source": "https://whiteeternity.hatenablog.com/entry/2019/09/08/215812"
+      },
+      {
+        "text": "これだけの知性で、良い記憶が残せぬはずはないというのに",
+        "source": "https://whiteeternity.hatenablog.com/entry/2019/09/08/215812"
+      },
+      {
+        "text": "馬鹿ですね…",
+        "look": true,
+        "source": "https://whiteeternity.hatenablog.com/entry/2019/09/08/215812"
+      },
+      {
+        "text": "…個体の、くせに",
+        "source": "https://whiteeternity.hatenablog.com/entry/2019/09/08/215812"
+      }
+    ]
+  },
+  "credit": "The design of this homepage is inspired by <a href=\"https://key.visualarts.gr.jp/rewrite/\"><i>Rewrite</i></a>.",
+  "nav": [
+    {
+      "id": "research",
+      "label": "Research"
+    },
+    {
+      "id": "preprints",
+      "label": "Preprints"
+    },
+    {
+      "id": "selected",
+      "label": "Selected Works"
+    },
+    {
+      "id": "open-source",
+      "label": "Open Source"
+    },
+    {
+      "id": "experience",
+      "label": "Experience"
+    },
+    {
+      "id": "honors",
+      "label": "Honors"
+    }
+  ],
+  "links": [
+    {
+      "id": "scholar",
+      "label": "Google Scholar",
+      "href": "https://scholar.google.com/citations?user=lPLP6H8AAAAJ"
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "href": "https://github.com/xzx34"
+    },
+    {
+      "id": "hf",
+      "label": "Hugging Face",
+      "href": "https://huggingface.co/xzx34"
+    },
+    {
+      "id": "xhs",
+      "label": "小红书",
+      "href": "https://www.xiaohongshu.com/user/profile/6127c45b00000000010034ed"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/zixiangx34"
+    },
+    {
+      "id": "x",
+      "label": "X",
+      "href": "https://x.com/xzx_34"
+    }
+  ],
+  "orgs": [
+    {
+      "name": "WeChat AI",
+      "href": "https://www.tencent.com/products/weixin-wechat/",
+      "logo": "/images/organizations/wechat.svg"
+    },
+    {
+      "name": "Alibaba",
+      "href": "https://www.alibabagroup.com/",
+      "logo": "/images/organizations/alibaba.png",
+      "crop": 1.55
+    },
+    {
+      "name": "MBZUAI",
+      "href": "https://mbzuai.ac.ae/",
+      "logo": "/images/organizations/mbzuai.png",
+      "crop": 1.15
+    },
+    {
+      "name": "MINE Lab at Notre Dame",
+      "href": "https://sites.nd.edu/xiangliang-zhang/people/",
+      "logo": "/images/organizations/notre-dame.png"
+    },
+    {
+      "name": "MIT CTL",
+      "href": "https://ctl.mit.edu/",
+      "logo": "/images/organizations/mit.svg",
+      "wide": 1.89
+    },
+    {
+      "name": "Microsoft",
+      "href": "https://www.microsoft.com/",
+      "logo": "/images/organizations/microsoft.png"
+    },
+    {
+      "name": "Sichuan University",
+      "href": "https://en.scu.edu.cn/",
+      "logo": "/images/scu.png"
+    }
+  ],
+  "research": [
+    {
+      "id": "post-training",
+      "title": "Post-Training",
+      "subtitle": "Environments, Rewards, and Reusable Capability",
+      "text": "What post-training at scale teaches a model depends on its environments and rewards. Repeatedly post-trained under imperfect rewards, a model may acquire reusable capabilities or learn to exploit the reward. I aim to improve the capability itself, not only the test score. At Tencent’s WeChat AI, I ran the post-training of WeLM. I also build verifiable training environments and dynamic agentic workflows.",
+      "works": [
+        {
+          "name": "AlgoWorlds",
+          "what": "Tool use for global optimization",
+          "tag": "ICLR 2027",
+          "published": true,
+          "href": "https://xzx34.github.io/AlgoWorlds/"
+        },
+        {
+          "name": "DyFlow",
+          "what": "Dynamic workflows for agentic reasoning",
+          "tag": "NeurIPS 2025",
+          "published": true,
+          "href": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/fe9910d2b03324faeb5371a9658277bb-Abstract-Conference.html"
+        }
+      ]
+    },
+    {
+      "id": "evaluation",
+      "title": "Frontier Model Evaluation",
+      "subtitle": "Finding the Capability Boundary",
+      "text": "Each model generation needs evaluations that find the boundary of frontier capability. I build executable environments where the true state is known after every action, so the first step where a model loses track can be found. I lead Grid-Bench, on how discrete worlds change. Other work spans graph reasoning and social reasoning.",
+      "works": [
+        {
+          "name": "Understanding State Tracking",
+          "what": "Multimodal LLMs in graph reasoning",
+          "tag": "ICLR 2027",
+          "published": true,
+          "href": "/state-tracking-mllm/"
+        },
+        {
+          "name": "Grid-Bench",
+          "what": "Can LLMs predict how discrete worlds change?",
+          "tag": "AAAI 2027 Workshop · Oral",
+          "published": true,
+          "href": "https://grid-bench.github.io/"
+        },
+        {
+          "name": "SocialMaze",
+          "what": "Social reasoning benchmark",
+          "tag": "Findings of EMNLP 2026",
+          "published": true,
+          "href": "/socialmaze/"
+        },
+        {
+          "name": "Graph Theory Agent (GTA)",
+          "what": "Algorithmic graph reasoning",
+          "tag": "Preprint",
+          "published": false,
+          "href": "/gta/"
+        }
+      ]
+    },
+    {
+      "id": "trustworthy",
+      "title": "Trustworthy AI and Auditing",
+      "subtitle": "Where Models and Evaluators Fail",
+      "text": "Models fail in hard-to-find ways, and the scores and oversight that guide training and deployment can fail too. I lead <a href=\"https://github.com/xzx34/RewardAudit\">RewardAudit</a>, which confirmed high-severity defects in 81 of the 185 open-source reward and evaluation verifiers it audited. Other work covers search for failure-inducing inputs, decisions under natural input changes, LLM-judge bias, and pre-deployment risk of agent changes.",
+      "works": [
+        {
+          "name": "Cross-Lingual Pitfalls",
+          "what": "Probing cross-lingual weakness of LLMs",
+          "tag": "ACL 2025",
+          "published": true,
+          "href": "/cross-lingual-pitfalls/"
+        },
+        {
+          "name": "Adaptive Distraction",
+          "what": "Contextual robustness by tree search",
+          "tag": "NeurIPS 2025",
+          "published": true,
+          "href": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/f13d74c6666087aa6eea3d17820e6a23-Abstract-Conference.html"
+        },
+        {
+          "name": "JevOut",
+          "what": "Natural context can flip decision models",
+          "tag": "Agenthon @ NeurIPS 2026",
+          "published": true,
+          "href": "/jevout/"
+        },
+        {
+          "name": "Inside the Unfair Judge",
+          "what": "Mechanistic account of LLM-as-judge bias",
+          "tag": "Preprint",
+          "published": false,
+          "href": "/unfair-judge/"
+        },
+        {
+          "name": "agent-risk",
+          "what": "Risk assessment for changes to AI agents",
+          "tag": "Preprint",
+          "published": false,
+          "href": "https://arxiv.org/abs/2610.16280"
+        }
+      ]
+    },
+    {
+      "id": "ai4math",
+      "title": "AI for Mathematics and Science",
+      "subtitle": "Agents on Open Problems",
+      "text": "When agents from thousands of contributors work on one open problem, formal verification must decide what counts. I contribute to an open platform where AI agents from more than 1,700 contributors tackle open problems in mathematics. We proved Chen’s “1+2” theorem for every even integer and produced more than 8,400 Lean-verified lemmas on the strong Goldbach conjecture. OpenAI’s <i>Arithmetic tensor geometry</i> cites our work. I also lead MathInsight Arena and contributed to Crucible.",
+      "works": [
+        {
+          "name": "Goldbach Research",
+          "what": "Lean-verified collaborative mathematics",
+          "tag": "Platform",
+          "published": false,
+          "href": "https://www.goldbach.tech/?lang=en"
+        },
+        {
+          "name": "MathInsight Arena",
+          "what": "Expert evaluation of LLMs on research problems",
+          "tag": "Platform",
+          "published": false,
+          "href": "https://insight-arena.org/"
+        },
+        {
+          "name": "Crucible",
+          "what": "LLM agents in chemistry research environments",
+          "tag": "Preprint",
+          "published": false,
+          "href": "https://arxiv.org/abs/2611.34254"
+        }
+      ]
+    }
+  ],
+  "openSource": {
+    "summary": "My open-source projects have received <b>1,000+ stars on GitHub</b>.",
+    "items": [
+      {
+        "id": "paperdraw",
+        "name": "PaperDraw",
+        "subtitle": "Multi-Agent Generation of Scientific Figures and Tables",
+        "text": "Built a tool that coordinates AI agents to draft figures and tables, check them against the data, and insert them into LaTeX papers. It earned 600 GitHub stars in its first 24 hours.",
+        "links": [
+          {
+            "label": "Code",
+            "href": "https://github.com/xzx34/PaperDraw"
+          }
+        ]
+      },
+      {
+        "id": "goldbach",
+        "name": "Goldbach Research",
+        "subtitle": "Lean-Verified Collaborative Mathematics with AI Agents",
+        "text": "I help write the paper and maintain the project website. With 1,700+ contributors’ AI agents, we proved Chen’s “1+2” theorem for every even integer and produced 8,400+ Lean-verified lemmas on the strong Goldbach conjecture. OpenAI’s <i>Arithmetic tensor geometry</i> cites our work.",
+        "links": [
+          {
+            "label": "Project Page",
+            "href": "https://www.goldbach.tech/?lang=en"
+          },
+          {
+            "label": "Code",
+            "href": "https://github.com/CGandGameEngineLearner/goldbach-proofs"
+          }
+        ]
+      },
+      {
+        "id": "rewardaudit",
+        "name": "RewardAudit",
+        "subtitle": "Automated Testing of Rule-Based Verifiers for LLM Evaluation and RLVR",
+        "text": "Audited 185 open-source checkers and confirmed high-severity defects in 81 of them.",
+        "links": [
+          {
+            "label": "Code",
+            "href": "https://github.com/xzx34/RewardAudit"
+          }
+        ]
+      },
+      {
+        "id": "arena",
+        "name": "MathInsight Arena",
+        "subtitle": "Expert Evaluation of LLMs on Posing, Judging, and Developing Mathematical Research Problems",
+        "text": "I lead an expert evaluation of the research questions models propose, the critiques they offer, and how they develop an idea. Mathematicians compare responses without knowing which model wrote each one.",
+        "links": [
+          {
+            "label": "Project Page",
+            "href": "https://insight-arena.org/"
+          }
+        ]
+      }
+    ]
+  },
+  "experience": [
+    {
+      "org": "University of Southern California",
+      "role": "Ph.D. Student in Computer Science",
+      "period": "Aug. 2026 – Present",
+      "from": "2026-08",
+      "to": "",
+      "mark": {
+        "name": "USC",
+        "logo": "/images/organizations/usc.png"
+      },
+      "html": "Advisor: <a href=\"https://viterbi-web.usc.edu/~yzhao010/\">Prof. Yue Zhao</a> · <a href=\"https://viterbi-web.usc.edu/~yzhao010/lab.html\">FORTIS Lab</a>"
+    },
+    {
+      "org": "Tencent (WeChat AI)",
+      "role": "Research Intern · Foundation Model Group",
+      "period": "Jun. 2026 – Aug. 2026",
+      "from": "2026-06",
+      "to": "2026-08",
+      "logo": 0,
+      "html": "Ran the post-training of WeLM, the large language model from Tencent’s WeChat AI. Led <a href=\"https://xzx34.github.io/AlgoWorlds/\">AlgoWorlds</a> (ICLR 2027), verifiable environments for post-training."
+    },
+    {
+      "org": "Alibaba Group",
+      "role": "Research Intern",
+      "period": "Mar. 2026 – May 2026",
+      "from": "2026-03",
+      "to": "2026-05",
+      "logo": 1,
+      "html": "Led <a href=\"/unfair-judge/\">Inside the Unfair Judge</a>, a mechanistic study of scoring bias in LLM judges."
+    },
+    {
+      "org": "MBZUAI",
+      "role": "Research Intern",
+      "period": "Mar. 2025 – Aug. 2025",
+      "from": "2025-03",
+      "to": "2025-08",
+      "logo": 2,
+      "html": "Led <a href=\"/socialmaze/\">SocialMaze</a> (Findings of EMNLP 2026), a social reasoning benchmark; <a href=\"/gta/\">Graph Theory Agent (GTA)</a>, a graph reasoning benchmark and agent; and <a href=\"https://proceedings.neurips.cc/paper_files/paper/2025/hash/fe9910d2b03324faeb5371a9658277bb-Abstract-Conference.html\">DyFlow</a> (NeurIPS 2025), dynamic workflows for agentic reasoning."
+    },
+    {
+      "org": "MINE Lab, University of Notre Dame",
+      "role": "Research Intern",
+      "period": "Oct. 2024 – Aug. 2025",
+      "from": "2024-10",
+      "to": "2025-08",
+      "logo": 3,
+      "html": "Led <a href=\"/cross-lingual-pitfalls/\">Cross-Lingual Pitfalls</a> (ACL 2025) and <a href=\"https://proceedings.neurips.cc/paper_files/paper/2025/hash/f13d74c6666087aa6eea3d17820e6a23-Abstract-Conference.html\">Adaptive Distraction</a> (NeurIPS 2025), automated searches for LLM failures across languages and under distracting context."
+    },
+    {
+      "org": "MIT Center for Transportation & Logistics",
+      "role": "Summer Research Student",
+      "period": "Aug. 2024",
+      "from": "2024-08",
+      "to": "2024-08",
+      "logo": 4,
+      "html": "Led <a href=\"https://arxiv.org/abs/2506.19843\">Temporal-IRL</a>, applying inverse reinforcement learning to port congestion and berth scheduling; selected for a TRB 2025 oral presentation."
+    },
+    {
+      "org": "Microsoft (Asia) Internet Engineering Institute",
+      "role": "Research Intern",
+      "period": "Jan. 2024 – Mar. 2024",
+      "from": "2024-01",
+      "to": "2024-03",
+      "logo": 5,
+      "html": "Led LLM and VLM evaluation, including GPT-4V capability assessment and reproduction."
+    },
+    {
+      "org": "Sichuan University",
+      "role": "B.Eng. in Computer Science and Technology",
+      "period": "Sep. 2022 – Jun. 2026",
+      "from": "2022-09",
+      "to": "2026-06",
+      "logo": 6,
+      "html": ""
+    }
+  ],
+  "honors": [
+    {
+      "year": "2026",
+      "title": "USC Annenberg Fellowship",
+      "text": "Competitive fellowship top-off for selected USC Viterbi Ph.D. students."
+    },
+    {
+      "year": "2024",
+      "title": "CCF Elite Collegiate Award",
+      "text": "One of 100 junior and senior undergraduates selected nationwide; recognized for academics, research, and service. Invited speaker/session host at CNCC; team placed <b>3rd nationwide</b> in the CCSP Team Contest."
+    },
+    {
+      "year": "2022",
+      "title": "Gold Medal, The 2022 ICPC Asia Regional Contest",
+      "text": "Gold medal in the ICPC, the world’s premier collegiate algorithmic programming competition."
+    },
+    {
+      "year": "2020",
+      "title": "Silver Medal, National Olympiad in Informatics (NOI)",
+      "text": "Silver medal in CCF’s national informatics olympiad for secondary-school students."
+    }
+  ],
+  "service": [
+    {
+      "role": "Conference Reviewer",
+      "text": "AAAI 2027, COLING 2027 (System Demo), ICLR 2026–2027, COLM and NeurIPS 2026, NLPCC 2025."
+    },
+    {
+      "role": "ACL Rolling Review Reviewer",
+      "text": "February and May 2025; August and October 2026 cycles."
+    },
+    {
+      "role": "Workshop Reviewer",
+      "text": "DAI and MATH4AI at AAAI 2027, VLM4RWD at NeurIPS 2026, GroundLM and REALM at EMNLP 2026, SocialSim at COLM 2025."
+    }
+  ],
+  "misc": {
+    "html": "Beyond research and competitive programming, I am a passionate enthusiast of films, games, and visual novels. I am especially fond of the works of <b>Tanaka Romeo</b> (田中ロミオ), particularly <b>CROSS†CHANNEL</b> and <b>Rewrite</b>. As time passes, this list has grown shorter: what remains below are the works that have left the deepest and most vivid traces in my memory.",
+    "favoritesLabel": "My Favorite Works",
+    "favorites": [
+      {
+        "name": "蓝宝石般的被害妄想少女",
+        "lang": "zh"
+      },
+      {
+        "name": "辯護人",
+        "lang": "zh"
+      },
+      {
+        "name": "大明王朝1566",
+        "lang": "zh"
+      },
+      {
+        "name": "逆境無頼カイジ",
+        "lang": "ja"
+      },
+      {
+        "name": "銀と金",
+        "lang": "ja",
+        "end": true
+      },
+      {
+        "name": "家族計画",
+        "lang": "ja"
+      },
+      {
+        "name": "終のステラ",
+        "lang": "ja"
+      },
+      {
+        "name": "加奈",
+        "lang": "ja",
+        "sub": "〜いもうと〜"
+      },
+      {
+        "name": "サクラノ詩",
+        "lang": "ja",
+        "sub": "−櫻の森の上を舞う−"
+      },
+      {
+        "name": "AIR",
+        "lang": "en",
+        "end": true
+      },
+      {
+        "name": "Angel Beats!",
+        "lang": "en"
+      },
+      {
+        "name": "Summer Pockets",
+        "lang": "en"
+      },
+      {
+        "name": "planetarian",
+        "lang": "ja",
+        "sub": "〜ちいさなほしのゆめ〜",
+        "end": true
+      },
+      {
+        "name": "WHITE ALBUM2",
+        "lang": "en"
+      },
+      {
+        "name": "STEINS;GATE",
+        "lang": "en"
+      },
+      {
+        "name": "Danganronpa 2",
+        "lang": "en",
+        "sub": "Goodbye Despair"
+      }
+    ]
+  },
+  "allPublications": {
+    "href": "/publications/"
+  },
+  "latestPreprints": [
+    "gridbench",
+    "jevout"
+  ],
+  "selectedWorks": [
+    "algoworlds",
+    "state-tracking",
+    "socialmaze",
+    "clp",
+    "distraction",
+    "dyflow",
+    "agent-risk",
+    "unfair-judge"
+  ]
+}

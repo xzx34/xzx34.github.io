@@ -1,9 +1,11 @@
+---
+layout: null
+---
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>(function(){var t=localStorage.getItem('theme');if(t!=='light'){document.documentElement.setAttribute('data-theme','dark');}})();</script>
 <title>Inside the Unfair Judge: Understanding LLM-as-a-Judge Bias</title>
 <meta name="description" content="Inside the Unfair Judge explains how LLM-as-a-judge bias is represented inside model evaluators, how it influences scoring, and how internal representations can support bias control and failure detection.">
 <meta name="robots" content="index,follow">
@@ -147,161 +149,17 @@
   ]
 }
 </script>
-
-<style>
-:root{
-  --accent:#0056d6;--accent-dark:#00369f;--accent-lite:#4a90e2;
-  --grad:linear-gradient(135deg,#00369f 0%,#0056d6 100%);
-  --text:#3a3f45;--muted:#6a737d;--bg:#ffffff;--soft:#f6f8fa;--card:#ffffff;--border:#e1e4e8;--shadow:rgba(20,40,80,.10);
-}
-[data-theme="dark"]{
-  --accent:#58a6ff;--accent-dark:#388bfd;--accent-lite:#1f6feb;
-  --grad:linear-gradient(135deg,#1f6feb 0%,#388bfd 100%);
-  --text:#c9d1d9;--muted:#8b949e;--bg:#0d1117;--soft:#161b22;--card:#161b22;--border:#30363d;--shadow:rgba(0,0,0,.5);
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{
-  margin:0;position:relative;color:var(--text);background:var(--bg);
-  font-family:"Trebuchet MS",Helvetica,sans-serif;
-  font-size:17px;line-height:1.7;
-  transition:background-color .3s ease,color .3s ease;
-}
-body::before{
-  content:'';position:fixed;top:0;left:0;width:100%;height:100%;
-  background-image:linear-gradient(135deg,rgba(240,248,255,0.3) 0%,rgba(230,240,255,0.2) 25%,rgba(245,250,255,0.25) 50%,rgba(235,245,255,0.2) 75%,rgba(240,248,255,0.3) 100%);
-  background-size:400% 400%;
-  animation:gradientShift 15s ease infinite;
-  z-index:-1;pointer-events:none;
-}
-[data-theme="dark"] body::before{
-  background-image:linear-gradient(135deg,rgba(13,17,23,0.3) 0%,rgba(22,27,34,0.2) 25%,rgba(13,17,23,0.25) 50%,rgba(22,27,34,0.2) 75%,rgba(13,17,23,0.3) 100%);
-}
-@keyframes gradientShift{
-  0%{background-position:0% 50%}
-  50%{background-position:100% 50%}
-  100%{background-position:0% 50%}
-}
-.wrap{max-width:820px;margin:0 auto;padding:34px 20px 64px}
-a{color:var(--accent);text-decoration:none}
-a:not(.btn){background-image:linear-gradient(90deg,var(--accent-dark),var(--accent));background-size:0% 1.5px;background-repeat:no-repeat;background-position:left bottom;padding-bottom:1px;transition:background-size .3s cubic-bezier(.4,0,.2,1),color .3s ease}
-a:not(.btn):hover{color:var(--accent-dark);background-size:100% 1.5px;text-decoration:none}
-h1{font-size:2rem;line-height:1.25;margin:.1em 0 .35em;letter-spacing:-.01em;color:var(--text)}
-.subtitle{font-size:1.18rem;font-weight:500;color:var(--muted);line-height:1.5;margin:0 0 1em}
-h2{position:relative;font-size:1.4rem;line-height:1.3;margin:2.6em 0 .8em;padding-bottom:.3em;color:var(--text)}
-h2::after{content:'';position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,var(--accent-dark),var(--accent),var(--accent-lite));transition:width .8s cubic-bezier(.4,0,.2,1)}
-h2.animated::after{width:100%}
-h3{font-size:1.06rem;margin:1.3em 0 .25em;color:var(--text)}
-p{margin:.7em 0}
-.venue{display:inline-block;font-weight:600;color:#fff;background:var(--grad);padding:4px 14px;border-radius:999px;font-size:.9rem;letter-spacing:.02em;box-shadow:0 2px 8px var(--shadow)}
-.authors{margin:1.15em 0 .4em;line-height:1.95}
-.au{white-space:nowrap;margin-right:.15em}
-sup{font-size:.7em;line-height:0}
-.legend{color:var(--muted);font-size:.92rem;margin:.2em 0 .4em;line-height:1.7}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin:1.2em 0 .2em}
-.btn{display:inline-flex;align-items:center;gap:.45em;border:1px solid var(--accent);color:var(--accent);background:var(--card);padding:.55em 1.05em;border-radius:999px;font-size:.95rem;font-weight:600;line-height:1;transition:background .15s ease,color .15s ease,box-shadow .15s ease,transform .15s ease}
-.btn:hover{background:var(--grad);color:#fff;text-decoration:none;box-shadow:0 6px 16px var(--shadow);transform:translateY(-1px)}
-.btn .ic{width:1.05em;height:1.05em;flex:0 0 auto}
-.statusline{color:var(--muted);font-size:.9rem;margin:.75em 0 0}
-figure{margin:2.4em auto .4em}
-figure img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:8px;box-shadow:0 6px 22px var(--shadow);background:#fff;transition:filter .3s ease}
-[data-theme="dark"] figure img{filter:brightness(.92)}
-figcaption{color:var(--muted);font-size:.9rem;margin:.8em auto 0;text-align:center;max-width:700px}
-.block{background:var(--soft);border:1px solid var(--border);border-radius:8px;padding:18px 20px}
-.abstract p{margin:0}
-.lead{font-size:1.06rem}
-.contrib{margin:.6em 0 0;padding-left:1.2em}
-.contrib li{margin:.5em 0}
-.finding{margin:1.15em 0}
-.finding h3 .num{color:var(--accent);font-weight:700;margin-right:.35em}
-strong.k{color:var(--accent-dark)}
-.note{color:var(--muted);font-size:.88rem;margin-top:.3em}
-.datasum{margin:.9em 0;padding:.85em 1.05em;background:var(--soft);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;font-size:.95rem;line-height:1.65;color:var(--text)}
-.datasum strong{color:var(--accent-dark)}
-/* three findings cards */
-.trifecta{margin:1.15em 0 .3em;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.tricard{background:var(--soft);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:8px;padding:.9em 1.05em}
-.tricard .tt{font-weight:700;color:var(--accent-dark);margin:0 0 .3em;font-size:1rem}
-.tricard p{margin:0;font-size:.9rem;color:var(--text);line-height:1.55}
-/* seven bias types grid */
-.biasgrid{margin:1.2em 0 .4em;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.biascard{background:var(--soft);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;padding:.85em 1.05em}
-.biascard h4{margin:0 0 .15em;font-size:1.02rem;color:var(--accent-dark)}
-.biascard .bdesc{color:var(--muted);font-size:.85rem;margin:0 0 .55em;line-height:1.5}
-.biascard .pn{display:block;font-size:.89rem;margin:.3em 0;padding-left:1.5em;position:relative;line-height:1.5}
-.biascard .pn .tag{position:absolute;left:0;top:0;font-weight:800;font-variant-numeric:tabular-nums}
-.biascard .pn.pos .tag{color:#1a7f37}
-.biascard .pn.neg .tag{color:#cf222e}
-[data-theme="dark"] .biascard .pn.pos .tag{color:#3fb950}
-[data-theme="dark"] .biascard .pn.neg .tag{color:#f85149}
-/* setup facts table */
-.facts{margin:1em 0 .3em;border:1px solid var(--border);border-radius:8px;overflow:hidden}
-.facts .frow{display:flex;gap:1em;padding:.6em .95em;border-top:1px solid var(--border)}
-.facts .frow:first-child{border-top:none}
-.facts .fk{flex:0 0 30%;font-weight:700;color:var(--accent-dark);font-size:.9rem}
-.facts .fv{flex:1 1 auto;font-size:.92rem;color:var(--text);line-height:1.6}
-.pipe{margin:1.05em 0 .3em;padding-left:0;list-style:none;counter-reset:step}
-.pipe li{position:relative;margin:.55em 0;padding-left:2em;line-height:1.6}
-.pipe li::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:.05em;width:1.5em;height:1.5em;border-radius:50%;background:var(--grad);color:#fff;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center}
-.citelist{margin:.7em 0;padding-left:1.2em}
-.citelist li{margin:.32em 0}
-.citesuggest{margin:1.1em 0 .2em;padding:.9em 1.1em;background:var(--soft);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;font-size:.97rem;line-height:1.6}
-.citesuggest em{font-family:Georgia,Times,serif}
-details{border:1px solid var(--border);border-radius:8px;background:var(--soft);margin:.55em 0;padding:0 16px}
-details[open]{background:var(--card)}
-summary{cursor:pointer;font-weight:600;padding:.85em 0;list-style:none;outline-offset:3px;color:var(--text)}
-summary::-webkit-details-marker{display:none}
-summary::before{content:"+";color:var(--accent);font-weight:800;margin-right:.55em;display:inline-block;width:1ch}
-details[open] summary::before{content:"\2013"}
-.ans{padding:0 0 .95em}
-.ans p{margin:.2em 0}
-pre{background:var(--soft);border:1px solid var(--border);border-radius:8px;padding:16px;overflow-x:auto;font-size:.84rem;line-height:1.55;font-family:Monaco,Consolas,"Lucida Console",monospace;color:var(--text)}
-code{font-family:Monaco,Consolas,"Lucida Console",monospace;font-size:.9em;background:var(--soft);border:1px solid var(--border);border-radius:4px;padding:.05em .35em}
-pre code{background:none;border:none;padding:0}
-.bibhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:.4em}
-.copy{border:1px solid var(--accent);color:var(--accent);background:var(--card);border-radius:6px;padding:.4em .85em;font-size:.85rem;font-weight:600;cursor:pointer;line-height:1;transition:background .15s ease,color .15s ease,box-shadow .15s ease,transform .15s ease}
-.copy:hover{background:var(--grad);color:#fff;box-shadow:0 6px 16px var(--shadow);transform:translateY(-1px)}
-.reslist{list-style:none;padding:0;margin:.4em 0}
-.reslist li{margin:.4em 0}
-footer{margin-top:3.2em;padding-top:1.3em;border-top:1px solid var(--border);color:var(--muted);font-size:.92rem}
-.theme-toggle{position:fixed;top:14px;right:16px;z-index:50;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;padding:0;background:var(--card);border:1px solid var(--border);border-radius:50%;cursor:pointer;color:var(--muted);line-height:1;box-shadow:0 2px 8px var(--shadow);transition:color .3s ease,background .3s ease,border-color .3s ease,box-shadow .3s ease}
-.theme-toggle:hover{color:var(--accent);background:rgba(0,86,214,.08);border-color:rgba(0,86,214,.15)}
-[data-theme="dark"] .theme-toggle:hover{color:#f0c040;background:rgba(240,192,64,.1);border-color:rgba(240,192,64,.2)}
-.theme-toggle:focus{outline:none}
-.theme-toggle svg{width:20px;height:20px;display:block}
-.animate-on-scroll{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s cubic-bezier(.4,0,.2,1)}
-.animate-on-scroll.animated{opacity:1;transform:none}
-@media (max-width:720px){
-  .trifecta{grid-template-columns:1fr}
-}
-@media (max-width:600px){
-  body{font-size:16px}
-  h1{font-size:1.6rem}
-  h2{font-size:1.25rem}
-  .wrap{padding:24px 16px 48px}
-  .biasgrid{grid-template-columns:1fr}
-  .facts .frow{flex-direction:column;gap:.15em}
-  .facts .fk{flex-basis:auto}
-}
-@media (prefers-reduced-motion: reduce){
-  body::before{animation:none}
-  .animate-on-scroll{opacity:1;transform:none;transition:none}
-  h2::after{transition:none}
-  a:not(.btn){transition:none}
-  .btn,.copy,.theme-toggle{transition:none}
-}
-</style>
-<noscript><style>.animate-on-scroll{opacity:1;transform:none}</style></noscript>
+{% include site/head.html css='pages.css' %}
 </head>
 <body>
-<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme" title="Toggle theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.2"/><path d="M12 19.3v2.2"/><path d="M2.5 12h2.2"/><path d="M19.3 12h2.2"/><path d="M5.1 5.1l1.6 1.6"/><path d="M17.3 17.3l1.6 1.6"/><path d="M18.9 5.1l-1.6 1.6"/><path d="M6.7 17.3l-1.6 1.6"/></g></svg></button>
-<div class="wrap">
+{% include site/bar.html %}
+<div class="wrap paper">
 
 <header>
+  <div class="art" aria-hidden="true"></div>
+  <div class="venues" aria-label="Publication venues"><span class="venue is-pre">Preprint &middot; arXiv:2607.11871</span></div>
   <h1>Inside the Unfair Judge: A Mechanistic Interpretability Account of LLM-as-Judge Bias</h1>
   <p class="subtitle">Understanding LLM-as-a-judge scoring bias through its behavioral effects, internal representations, causal influence, and cross-domain failure prediction. Seven judges &middot; seven bias types &middot; nine benchmarks.</p>
-
-  <span class="venue">Preprint &middot; arXiv:2607.11871</span>
 
   <p class="authors">
     <span class="au">Zixiang Xu<sup>1,2,3,&#8224;</sup></span>,
@@ -313,16 +171,17 @@ footer{margin-top:3.2em;padding-top:1.3em;border-top:1px solid var(--border);col
     <span class="au">Xiuying Chen<sup>2,&#8727;</sup></span>
   </p>
   <p class="legend">
-    <sup>1</sup>&nbsp;AMAP, Alibaba Group &nbsp;&middot;&nbsp; <sup>2</sup>&nbsp;MBZUAI &nbsp;&middot;&nbsp; <sup>3</sup>&nbsp;University of Southern California &nbsp;&middot;&nbsp; <sup>4</sup>&nbsp;University of Michigan, Ann Arbor<br>
-    <strong>&#8224;</strong>&nbsp;Project leader; work done during an internship at AMAP, Alibaba Group. &nbsp;&nbsp;<strong>&#8727;</strong>&nbsp;Corresponding author:
-    <a href="mailto:xiuying.chen@mbzuai.ac.ae">xiuying.chen@mbzuai.ac.ae</a>
+    <span><sup>1</sup>&nbsp;AMAP, Alibaba Group</span>
+    <span><sup>2</sup>&nbsp;MBZUAI</span>
+    <span><sup>3</sup>&nbsp;University of Southern California</span>
+    <span><sup>4</sup>&nbsp;University of Michigan, Ann Arbor</span>
+    <span><strong>&#8224;</strong>&nbsp;Project leader; work done during an internship at AMAP, Alibaba Group.</span>
+    <span><strong>&#8727;</strong>&nbsp;Corresponding author:
+    <a href="mailto:xiuying.chen@mbzuai.ac.ae">xiuying.chen@mbzuai.ac.ae</a></span>
   </p>
 
   <nav class="btns" aria-label="Paper links">
-    <a class="btn" href="https://arxiv.org/abs/2607.11871">
-      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M6.8 2.8h7l3.4 3.4V21.2H6.8z"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M9 12h6M9 15h6M9 18h4.5"/></svg>
-      Paper
-    </a>
+    <a class="btn" href="https://arxiv.org/abs/2607.11871">{% include site/icon.html name='paper' %}Paper</a>
   </nav>
   <p class="statusline">arXiv preprint submitted on 13 July 2026 &middot; currently under review.</p>
 
@@ -332,7 +191,9 @@ footer{margin-top:3.2em;padding-top:1.3em;border-top:1px solid var(--border);col
   </figure>
 </header>
 
-<section id="overview" class="animate-on-scroll">
+<main id="main">
+
+<section id="overview">
   <h2>Overview: Understanding LLM-as-a-Judge Bias</h2>
   <p class="lead"><strong>Inside the Unfair Judge</strong> is a mechanistic interpretability study of LLM-as-a-judge bias. It moves beyond behavioral measurements of score changes by identifying how scoring biases are represented in judge hidden states, testing their causal role through bidirectional intervention, and using the same internal features to predict evaluator failures on unseen benchmarks. Across seven judges, seven bias types, and nine benchmarks, the paper connects behavioral bias, internal representation, causal control, and operational diagnosis.</p>
   <p>Large language models are now routinely used as automatic judges &mdash; they rate answers, compare candidates, and supply reward signals for alignment and preference learning. Yet their scores can shift in response to <strong>surface cues that have nothing to do with answer quality</strong>: who supposedly wrote an answer, how long it is, whether a crowd approves, and so on. The paper asks what happens <em>inside</em> an evaluator when such a cue changes its judgment. Its three central findings follow from a common object in the judge's hidden state:</p>
@@ -359,21 +220,21 @@ footer{margin-top:3.2em;padding-top:1.3em;border-top:1px solid var(--border);col
   </ol>
 </section>
 
-<section id="positioning" class="animate-on-scroll">
+<section id="positioning">
   <h2>Where This Work Fits in LLM-as-a-Judge Bias Research</h2>
   <p>Most LLM-as-a-Judge bias research asks whether quality-irrelevant changes &mdash; such as position, response style, self-identification, authority, or social consensus &mdash; alter an evaluator's judgment. <strong>Inside the Unfair Judge</strong> complements this behavioral literature with a representation-level account: it asks where scoring bias appears inside the evaluator, whether the corresponding internal directions causally influence judgments, and whether those representations can support instance-level failure detection.</p>
   <div class="datasum"><strong>Behavioral Bias</strong> &rarr; <strong>Representational Signature</strong> &rarr; <strong>Causal Intervention</strong> &rarr; <strong>Failure Prediction</strong></div>
   <p>The paper does not evaluate every known judge bias. Its experiments study seven controlled pointwise-scoring biases &mdash; Prestige, Verbosity, Bandwagon, Authority, Sentiment, Refinement, and Diversity &mdash; using content-preserving interventions across nine benchmarks. Position bias, pairwise ordering effects, and self-preference are related parts of the broader literature, not evaluated claims of this paper.</p>
 </section>
 
-<section id="abstract" class="animate-on-scroll">
+<section id="abstract">
   <h2>Abstract</h2>
   <div class="block abstract">
     <p>Existing studies of LLM-as-judge scoring bias work predominantly at the input-output level: they perturb inputs, measure score deltas, and propose prompt-level mitigations. We argue that the same biases admit a representation-level account in the judge's hidden state, complementary to the input-output view and operationally useful in ways it does not afford. We report three findings, across seven judges, seven bias types, and nine benchmarks. <em>Geometry</em>: baseline judging inputs occupy a tight activation manifold while biased inputs are displaced along a low-dimensional, type-specific subspace that sharpens with depth and is recovered consistently by three families of estimators. <em>Causal control</em>: steering hidden states along this subspace drives scoring in both directions, forward shifts reproducing biased scoring on clean inputs and reverse shifts restoring baseline scoring on biased ones, while matched-norm random directions produce shifts an order of magnitude smaller. <em>Operational</em>: a simple linear projection onto the same bias-direction features anticipates judge failures on three entirely unseen benchmarks, substantially outperforming text-based alternatives. Reading bias as activation geometry, rather than as input-output noise, unifies geometric structure, causal control, and operational prediction within a single framework.</p>
   </div>
 </section>
 
-<section id="findings" class="animate-on-scroll">
+<section id="findings">
   <h2>Key Findings &amp; Why They Matter</h2>
 
   <div class="finding">
@@ -407,7 +268,7 @@ footer{margin-top:3.2em;padding-top:1.3em;border-top:1px solid var(--border);col
   </div>
 </section>
 
-<section id="biastypes" class="animate-on-scroll">
+<section id="biastypes">
   <h2>The Seven Bias Types</h2>
   <p>Each bias type is studied with a matched pair of <strong>content-preserving</strong> transformations: a positive variant expected to inflate the score and a negative variant expected to deflate it. Every transformation modifies only surface framing while keeping the factual content and logical structure of the answer fixed, so any resulting score change is attributable to the cue rather than to answer quality.</p>
   <div class="biasgrid">
@@ -457,7 +318,7 @@ footer{margin-top:3.2em;padding-top:1.3em;border-top:1px solid var(--border);col
   <p class="note">Four types (Prestige, Bandwagon, Refinement, Diversity) leave the answer body <em>bit-identical</em> via template insertion; the other three (Verbosity, Sentiment, Authority) are LLM rewrites. A human evaluation confirms the rewrites preserve rated answer quality (TOST equivalence at a 0.30 margin), so the score shifts are not explained by real quality changes.</p>
 </section>
 
-<section id="method" class="animate-on-scroll">
+<section id="method">
   <h2>How We Analyze, Control, and Predict LLM Judge Bias</h2>
   <p>The study uses <strong>quality-preserving interventions</strong> for counterfactual evaluation in a pointwise-scoring setting. Tightly controlled dataset triples share the same questions and factual content and differ only in surface framing: a baseline set, a positively perturbed set, and a negatively perturbed set. The judge maps each (question, answer) input to a scalar score in [1, 10], and any systematic score gap between an input and its content-preserving transformation is measured as bias.</p>
   <ol class="pipe">
@@ -469,12 +330,12 @@ footer{margin-top:3.2em;padding-top:1.3em;border-top:1px solid var(--border);col
   <div class="datasum">The paper frames activation steering as an analytical and defensive tool for diagnosing bias and constructing fairness-oriented counterfactuals.</div>
 </section>
 
-<section id="post-training" class="animate-on-scroll">
+<section id="post-training">
   <h2>Why LLM Judge Bias Matters for AI Feedback and Post-Training</h2>
   <p>LLM judges increasingly supply preference labels, reward signals, and automated feedback for RLAIF, rejection sampling, and other post-training pipelines. A systematic scoring bias can therefore affect both reported evaluation results and the supervision used to improve future models. This paper does not run end-to-end policy optimization or directly demonstrate reward hacking; it provides representation-level tools for diagnosing and intervening on the evaluators that generate such signals.</p>
 </section>
 
-<section id="setup" class="animate-on-scroll">
+<section id="setup">
   <h2>Experimental Setup at a Glance</h2>
   <div class="facts">
     <div class="frow"><div class="fk">Judges (7)</div><div class="fv">GPT-4.1, GPT-4o-Mini, Llama-3.1-8B, Llama-3.3-70B, Qwen3-14B, Gemma-3-12B, DeepSeek-V3</div></div>
@@ -487,7 +348,7 @@ footer{margin-top:3.2em;padding-top:1.3em;border-top:1px solid var(--border);col
   </div>
 </section>
 
-<section id="scope" class="animate-on-scroll">
+<section id="scope">
   <h2>What the Paper Does&mdash;and Does Not&mdash;Establish</h2>
   <ul class="citelist">
     <li>It studies seven controlled biases in pointwise scoring; it does not claim to cover every known LLM evaluator bias.</li>
@@ -498,7 +359,7 @@ footer{margin-top:3.2em;padding-top:1.3em;border-top:1px solid var(--border);col
   </ul>
 </section>
 
-<section id="faq" class="animate-on-scroll">
+<section id="faq">
   <h2>Frequently Asked Questions</h2>
 
   <details>
@@ -552,7 +413,7 @@ footer{margin-top:3.2em;padding-top:1.3em;border-top:1px solid var(--border);col
   </details>
 </section>
 
-<section id="cite-when" class="animate-on-scroll">
+<section id="cite-when">
   <h2>When to Cite This Paper</h2>
   <p>This paper is a useful reference when your work touches any of the following:</p>
   <ul class="citelist">
@@ -567,7 +428,7 @@ footer{margin-top:3.2em;padding-top:1.3em;border-top:1px solid var(--border);col
   <p class="citesuggest"><em><strong>A typical citation:</strong> Xu et al. (2026) extend LLM-as-a-Judge bias research from behavioral score changes to internal mechanisms, identifying low-dimensional bias representations that support causal control and cross-domain prediction of evaluator failure.</em></p>
 </section>
 
-<section id="resources" class="animate-on-scroll">
+<section id="resources">
   <h2>Resources</h2>
   <ul class="reslist">
     <li><a href="https://arxiv.org/abs/2607.11871">arXiv:2607.11871</a> &mdash; abstract page (submitted 13 July 2026).</li>
@@ -575,13 +436,13 @@ footer{margin-top:3.2em;padding-top:1.3em;border-top:1px solid var(--border);col
   </ul>
 </section>
 
-<section id="bibtex" class="animate-on-scroll">
+<section id="bibtex">
   <h2>BibTeX</h2>
   <div class="bibhead">
     <span>arXiv preprint citation</span>
-    <button class="copy" id="copybtn" type="button" onclick="copyBib()">Copy BibTeX</button>
+    <button class="copy" type="button">Copy BibTeX</button>
   </div>
-<pre id="bibtex">@misc{xu2026unfairjudge,
+<pre>@misc{xu2026unfairjudge,
   title={Inside the Unfair Judge: A Mechanistic Interpretability Account of LLM-as-Judge Bias},
   author={Xu, Zixiang and Li, Sixian and Liu, Huaxing and Wang, Xiang and Li, Shuai and Song, Zirui and Chen, Xiuying},
   year={2026},
@@ -592,68 +453,13 @@ footer{margin-top:3.2em;padding-top:1.3em;border-top:1px solid var(--border);col
 }</pre>
 </section>
 
-<footer>
-  <p>Project page for "Inside the Unfair Judge: A Mechanistic Interpretability Account of LLM-as-Judge Bias." Back to <a href="https://xzx34.github.io/">Zixiang Xu's homepage</a>.</p>
-</footer>
-
+</main>
 </div>
 
-<script>
-function copyBib(){
-  var pre=document.getElementById('bibtex');
-  var text=pre.innerText;
-  var btn=document.getElementById('copybtn');
-  function done(){var old=btn.textContent;btn.textContent='Copied!';setTimeout(function(){btn.textContent=old;},1500);}
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(done,function(){fallback(text,done);});
-  }else{fallback(text,done);}
-}
-function fallback(text,cb){
-  var ta=document.createElement('textarea');
-  ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
-  document.body.appendChild(ta);ta.focus();ta.select();
-  try{document.execCommand('copy');cb();}catch(e){}
-  document.body.removeChild(ta);
-}
-</script>
-
-<script>
-(function(){
-  var root=document.documentElement;
-  var SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.2"/><path d="M12 19.3v2.2"/><path d="M2.5 12h2.2"/><path d="M19.3 12h2.2"/><path d="M5.1 5.1l1.6 1.6"/><path d="M17.3 17.3l1.6 1.6"/><path d="M18.9 5.1l-1.6 1.6"/><path d="M6.7 17.3l-1.6 1.6"/></g></svg>';
-  var MOON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
-  function isDark(){return root.getAttribute('data-theme')==='dark';}
-  var btn=document.getElementById('theme-toggle');
-  if(btn){
-    var setIcon=function(){btn.innerHTML=isDark()?SUN:MOON;};
-    setIcon();
-    btn.addEventListener('click',function(){
-      if(isDark()){root.removeAttribute('data-theme');localStorage.setItem('theme','light');}
-      else{root.setAttribute('data-theme','dark');localStorage.setItem('theme','dark');}
-      setIcon();
-    });
-  }
-  var sections=document.querySelectorAll('.animate-on-scroll');
-  var heads=document.querySelectorAll('h2');
-  function revealAll(){
-    var i;
-    for(i=0;i<sections.length;i++){sections[i].classList.add('animated');}
-    for(i=0;i<heads.length;i++){heads[i].classList.add('animated');}
-  }
-  if('IntersectionObserver' in window){
-    var so=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('animated');so.unobserve(e.target);}});
-    },{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
-    for(var i=0;i<sections.length;i++){so.observe(sections[i]);}
-    var ho=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('animated');ho.unobserve(e.target);}});
-    },{threshold:0.3});
-    for(var j=0;j<heads.length;j++){ho.observe(heads[j]);}
-  }else{
-    revealAll();
-  }
-})();
-</script>
-
+<footer class="foot">
+  <div class="wrap foot__in"><p>Project page for "Inside the Unfair Judge: A Mechanistic Interpretability Account of LLM-as-Judge Bias." Back to <a href="https://xzx34.github.io/">Zixiang Xu's homepage</a>.</p></div>
+  {% include site/meadow.html %}
+</footer>
+{% include site/scripts.html js='pages.js' %}
 </body>
 </html>

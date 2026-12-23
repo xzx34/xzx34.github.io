@@ -1,0 +1,10 @@
+{% comment %} The top bar of the inner pages: the way back to the homepage and, on a project page, the research direction the work belongs to (found through its address in _data/home.json). {% endcomment %}{% assign dir = nil %}{% assign n = 0 %}{% for r in site.data.home.research %}{% for w in r.works %}{% if w.href == page.url %}{% assign dir = r %}{% assign n = forloop.parentloop.index %}{% endif %}{% endfor %}{% endfor %}<a class="skip" href="#main">Skip to content</a>
+<div class="lamp" aria-hidden="true"></div>
+<div class="top"{% if dir %} style="--c:var(--d{{ n }})"{% endif %}>
+  <div class="wrap top__in">
+    <nav class="crumbs" aria-label="Breadcrumb"><a class="top__name" href="/">{{ site.data.home.profile.name }}</a>{% if dir %}<i aria-hidden="true">/</i><a class="crumbs__dir" href="/#research"><span class="dot" aria-hidden="true"></span>{{ dir.title }}</a>{% endif %}</nav>
+    <div class="top__res"></div>
+    {% include site/theme.html %}
+  </div>
+</div>
+{% if dir %}<style>.paper{--c:var(--d{{ n }})}</style>{% endif %}

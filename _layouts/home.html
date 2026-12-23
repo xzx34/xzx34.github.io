@@ -1,0 +1,129 @@
+{% assign d = site.data.home %}{% assign me = d.profile %}<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+{% include seo.html %}
+{% include site/head.html css='home.css' %}
+<noscript><style>.scene{background:url(/images/scene/day-still.webp) 0 0/100% 100%}</style></noscript>
+{% include profile-jsonld.html %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="lamp" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="top__name" href="#top">{{ me.name }}</a>
+    <nav class="top__nav" aria-label="Sections">{% for s in d.nav %}<a href="#{{ s.id }}">{{ s.label }}</a>{% endfor %}<span class="top__rib" aria-hidden="true"></span></nav>
+    {% include site/theme.html %}
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <section class="hero" id="top" aria-label="{{ me.name }}"><span id="about-me"></span><span id="news"></span><span id="-news"></span>
+    <div class="scene" aria-hidden="true"><canvas class="scene__gl"></canvas><canvas class="scene__air"></canvas>{% assign layers = 'night-back,night-sky,night-disc,night-ground,night-band,night-tree,night-map,night-girl,night-wind,day-back,day-disc,day-ground,day-bare,day-tree,day-map' | split: ',' %}{% for n in layers %}<img data-tex="{{ n }}" data-src="/images/scene/{{ n }}.webp" alt="" hidden>{% endfor %}</div>
+    <div class="hero__text">
+      <div class="id">
+        <div class="id__pic"><img src="{{ me.avatar.src }}" width="{{ me.avatar.width }}" height="{{ me.avatar.height }}" alt="{{ me.avatar.alt }}"></div>
+        <div>
+          <div class="id__name"><h1>{{ me.name }} <span lang="zh">{{ me.cjk }}</span></h1>
+          {% assign given = me.name | split: ' ' | first %}{% assign family = me.name | split: ' ' | last %}<details class="say"><summary>How to pronounce?</summary><div><p><b>{{ given }}</b> ≈ “{{ me.pronunciation.given }}”<br><b>{{ family }}</b> ≈ “{{ me.pronunciation.family }}”</p><p>{{ me.pronunciation.note }}</p></div></details></div>
+          <p class="id__role">{{ me.role }}</p>
+          <p><a href="{{ me.orgUrl }}" target="_blank" rel="noopener">{{ me.org }}</a></p>
+          <p class="id__lab"><a href="{{ me.advisor.url }}" target="_blank" rel="noopener">{{ me.advisor.name }}</a><a href="{{ me.lab.url }}" target="_blank" rel="noopener">{{ me.lab.name }}</a></p>
+          <p class="id__to"><a href="mailto:{{ site.author.email }}">{% include site/icon.html name='email' %}{{ site.author.email }}</a><a href="{{ site.author.cv }}" download>{% include site/icon.html name='download' %}CV</a></p>
+        </div>
+      </div>
+      <p class="intro">{{ me.intro }}</p>
+      <ul class="links">{% for l in d.links %}<li><a href="{{ l.href }}" target="_blank" rel="noopener">{% include site/icon.html name=l.id %}<span{% if l.id == 'xhs' %} lang="zh"{% endif %}>{{ l.label }}</span>{% include site/icon.html name='arrow' %}</a></li>{% endfor %}</ul>
+      <div class="prev"><p>Previously at</p><ul>{% for o in d.orgs %}<li><a href="{{ o.href }}" target="_blank" rel="noopener"><span class="tile">{% include home/logo.html org=o %}</span>{{ o.name }}</a></li>{% endfor %}</ul></div>
+    </div>
+    {% for q in d.lines %}<blockquote class="line line--{{ q.when }}" lang="ja" cite="{{ q.source }}">{% for l in q.text %}<p>{{ l }}</p>{% endfor %}</blockquote>{% endfor %}
+  </section>
+
+  <section class="sec sec--theory" id="research" aria-labelledby="research-h">
+    <div class="theory"><canvas class="theory__gl" aria-hidden="true"></canvas>
+      <h2 id="research-h">Research</h2>
+      <div class="dirs">{% for r in d.research %}
+        <article class="dir">
+          <div class="dir__text"><h3>{{ r.title }}</h3><p class="dir__sub">{{ r.subtitle }}</p><p>{{ r.text | replace: '<a href="https://', '<a target="_blank" rel="noopener" href="https://' }}</p></div>
+          <div class="dir__fan"></div>
+          <ul class="dir__works">{% for w in r.works %}<li{% if w.published %} data-done="1"{% endif %}><i class="orb"></i><a href="{{ w.href }}"{% if w.href contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ w.name }}</a><span class="tag{% unless w.published %} tag--pre{% endunless %}">{{ w.tag }}</span><small>{{ w.what }}</small></li>{% endfor %}</ul>
+        </article>{% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <div class="way">{% include site/way.html %}
+  <section class="sec" id="preprints" aria-labelledby="preprints-h"><span id="latest-preprints"></span><span id="publications"></span><span id="-publications"></span>
+    <h2 id="preprints-h">Latest Preprints</h2>
+    <ol class="sheet pubs pubs--lead">
+      {% for id in d.latestPreprints %}{% include home/paper.html id=id eager=true %}{% endfor %}
+    </ol>
+  </section>
+
+  <section class="sec" id="selected" aria-labelledby="selected-h"><span id="selected-work"></span>
+    <h2 id="selected-h">Selected Works</h2>
+    <div class="sheet"><ol class="pubs">
+      {% for id in d.selectedWorks %}{% include home/paper.html id=id %}{% endfor %}
+    </ol>
+    <p class="all"><a href="{{ d.allPublications.href }}">All publications ({{ site.data.publications | size }}){% include site/icon.html name='arrowRight' %}</a></p></div>
+  </section>
+
+  <section class="sec" id="open-source" aria-labelledby="open-source-h"><span id="tools-platforms"></span>
+    <img class="bough bough--side day" src="/images/scene/spray-day.webp" width="870" height="1070" alt="" loading="lazy" decoding="async"><img class="bough bough--side night" src="/images/scene/spray-night.webp" width="910" height="990" alt="" loading="lazy" decoding="async">
+    <h2 id="open-source-h">Open Source</h2>
+    <p class="lead">{{ d.openSource.summary }}</p>
+    <ul class="sheet tools">{% for o in d.openSource.items %}{% assign l = o.links.first %}
+      <li><a class="fig" href="{{ l.href }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/images/projects/{{ o.id }}.webp" width="1200" height="600" alt="" loading="lazy" decoding="async"></a><div><h3><a href="{{ l.href }}" target="_blank" rel="noopener">{{ o.name }}</a></h3><p class="tools__sub">{{ o.subtitle }}</p>{% if o.text != '' %}<p>{{ o.text }}</p>{% endif %}{% include home/buttons.html links=o.links of=o.name %}</div></li>{% endfor %}
+    </ul>
+  </section>
+
+  <section class="sec" id="experience" aria-labelledby="experience-h"><span id="internships"></span><span id="-internships"></span>
+    <h2 id="experience-h">Experience</h2>
+    <div class="sheet"><div class="times" aria-hidden="true"></div>
+    <ol class="jobs">{% for e in d.experience %}{% assign o = e.mark | default: d.orgs[e.logo] %}{% assign w = o.crop | default: o.wide | default: 1 %}
+      <li data-from="{{ e.from }}" data-to="{{ e.to }}" data-name="{{ o.name | escape }}"><span class="tile" style="--logo-h:{{ 28.0 | divided_by: w | at_most: 24 | round: 1 }}px" aria-hidden="true">{% include home/logo.html org=o %}</span><div><h3>{{ e.org | escape }}</h3><p class="jobs__role">{{ e.role }}</p>{% if e.html != '' %}<p>{{ e.html | replace: '<a href="https://', '<a target="_blank" rel="noopener" href="https://' }}</p>{% endif %}</div><p class="jobs__when">{{ e.period }}</p></li>{% endfor %}
+    </ol></div>
+  </section>
+
+  <section class="sec" id="honors" aria-labelledby="honors-h"><span id="honors-and-awards"></span><span id="-honors-and-awards"></span>
+    <h2 id="honors-h">Honors</h2>
+    <ul class="sheet hon">{% for h in d.honors %}
+      <li><time datetime="{{ h.year }}">{{ h.year }}</time><div><h3>{{ h.title }}</h3><p>{{ h.text }}</p></div></li>{% endfor %}
+    </ul>
+  </section>
+
+  <section class="sec" id="service" aria-labelledby="service-h"><span id="reviewing-service"></span><span id="-service"></span>
+    <h2 id="service-h">Service</h2>
+    <ul class="sheet hon hon--s">{% for s in d.service %}
+      <li><h3>{{ s.role }}</h3><p>{{ s.text }}</p></li>{% endfor %}
+    </ul>
+  </section>
+
+  </div>
+  <section class="sec sec--memo" id="misc" aria-labelledby="misc-h"><span id="miscellaneous"></span><span id="-miscellaneous"></span>
+    <h2 id="misc-h">Miscellaneous</h2>
+    <div class="memo">{% assign corners = 'a,b,c,d' | split: ',' %}{% for c in corners %}<svg class="vine vine--{{ c }}" viewBox="0 0 118 118" aria-hidden="true" focusable="false">{% if c == 'a' %}<defs>{% include home/vine.html %}</defs>{% endif %}<use href="#vine"/></svg>{% endfor %}
+      <p>{{ d.misc.html }}</p>
+      <h3>{{ d.misc.favoritesLabel }}</h3><ul class="favs">{% for f in d.misc.favorites %}<li lang="{{ f.lang }}"{% if f.end %} class="end"{% endif %}>{{ f.name }}{% if f.sub %}<small>{{ f.sub }}</small>{% endif %}</li> {% endfor %}</ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in"><p>{{ d.credit | replace: '<a href="https://', '<a target="_blank" rel="noopener" href="https://' }}</p></div>
+  {% include site/meadow.html %}
+  <div class="sprout" aria-hidden="true"><img src="/images/scene/sprout.webp" width="162" height="267" alt="" loading="lazy" decoding="async"></div>
+</footer>
+
+<div class="chibi">
+  <p class="bubble" lang="ja" aria-hidden="true"><span></span><span></span></p>
+  <button class="chibi__go" type="button" aria-label="Play the picture again"><canvas width="448" height="672" aria-hidden="true"></canvas>{% assign two = 'kotori,kagari' | split: ',' %}{% for w in two %}<img class="who who--{{ w }}" src="/images/figures/{{ w }}.webp" width="448" height="672" alt="" loading="lazy" decoding="async">{% assign parts = 'blink,talk,react' | split: ',' %}{% for q in parts %}<img data-part="{{ w }}-{{ q }}" data-src="/images/figures/{{ w }}-{{ q }}.webp" alt="" hidden>{% endfor %}{% endfor %}</button>
+  <button class="chibi__x" type="button" aria-label="Hide the figure"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7m0-7l-7 7"/></svg></button>
+</div>
+<button class="chibi-tab" type="button" aria-label="Show the figure" hidden>{% for w in two %}<img class="face face--{{ w }}" src="/images/figures/{{ w }}-face.webp" width="120" height="120" alt="" loading="lazy" decoding="async">{% endfor %}</button>
+<script type="application/json" class="voices">{ {% for v in d.voices %}"{{ v[0] }}":[{% for l in v[1] %}{"text":{{ l.text | jsonify }}{% if l.look %},"look":1{% endif %}}{% unless forloop.last %},{% endunless %}{% endfor %}]{% unless forloop.last %},{% endunless %}{% endfor %} }</script>
+{% include site/scripts.html js='scene.js theory.js way.js figure.js home.js' %}</body>
+</html>
