@@ -10,22 +10,14 @@ academic_identity:
 
 author:
   name: "Zixiang Xu（徐子翔）"
-  pronunciation:
-    given_name: "zuh-shyahng"
-    family_name: "shoe"
-  avatar: "images/zp.jpg"
-  bio: "CS Ph.D. Student at USC"
-  location: "Los Angeles"
-  employer: "University of Southern California"
-  googlescholar: "https://scholar.google.com/citations?user=lPLP6H8AAAAJ&hl=zh-CN"
+  avatar: "images/portrait.jpg"
   openreview: "https://openreview.net/profile?id=~Zixiang_Xu1"
   huggingface: "https://huggingface.co/xzx34"
   email: "zixiangx@usc.edu"
-  cv: "/files/Zixiang_Xu_Full_CV.pdf?v=df5d92e160a0"
+  cv: "/files/Zixiang_Xu_Full_CV.pdf?v=0a427d2b503b"
   github: "xzx34"
   linkedin: "zixiangx34"
   twitter: "xzx_34"
-  xiaohongshu: "https://www.xiaohongshu.com/user/profile/6127c45b00000000010034ed"
 
 include: [_pages]
 exclude:
@@ -36,18 +28,11 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor
-  - node_modules
-  - tmp
-  - .bundle
-  - .sass-cache
-  - .github
 
 timezone: America/Los_Angeles
 kramdown:
   input: GFM
   entity_output: as_char
-sass:
-  style: compressed
 plugins:
   - jekyll-feed
   - jekyll-redirect-from

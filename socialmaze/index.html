@@ -1,9 +1,11 @@
+---
+layout: null
+---
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>(function(){var t=localStorage.getItem('theme');if(t!=='light'){document.documentElement.setAttribute('data-theme','dark');}})();</script>
 <title>SocialMaze: LLM Social Reasoning Benchmark | EMNLP 2026</title>
 <meta name="description" content="SocialMaze is a six-task benchmark for LLM social reasoning across dynamic multi-turn interaction, social deduction, deception, and information uncertainty.">
 <meta name="robots" content="index,follow">
@@ -182,149 +184,20 @@
   }
 }
 </script>
-
-<style>
-:root{
-  --accent:#0056d6;--accent-dark:#00369f;--accent-lite:#4a90e2;
-  --grad:linear-gradient(135deg,#00369f 0%,#0056d6 100%);
-  --text:#3a3f45;--muted:#6a737d;--bg:#ffffff;--soft:#f6f8fa;--card:#ffffff;--border:#e1e4e8;--shadow:rgba(20,40,80,.10);
-}
-[data-theme="dark"]{
-  --accent:#58a6ff;--accent-dark:#388bfd;--accent-lite:#1f6feb;
-  --grad:linear-gradient(135deg,#1f6feb 0%,#388bfd 100%);
-  --text:#c9d1d9;--muted:#8b949e;--bg:#0d1117;--soft:#161b22;--card:#161b22;--border:#30363d;--shadow:rgba(0,0,0,.5);
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{
-  margin:0;position:relative;color:var(--text);background:var(--bg);
-  font-family:"Trebuchet MS",Helvetica,sans-serif;
-  font-size:17px;line-height:1.7;
-  transition:background-color .3s ease,color .3s ease;
-}
-body::before{
-  content:'';position:fixed;top:0;left:0;width:100%;height:100%;
-  background-image:linear-gradient(135deg,rgba(240,248,255,0.3) 0%,rgba(230,240,255,0.2) 25%,rgba(245,250,255,0.25) 50%,rgba(235,245,255,0.2) 75%,rgba(240,248,255,0.3) 100%);
-  background-size:400% 400%;
-  animation:gradientShift 15s ease infinite;
-  z-index:-1;pointer-events:none;
-}
-[data-theme="dark"] body::before{
-  background-image:linear-gradient(135deg,rgba(13,17,23,0.3) 0%,rgba(22,27,34,0.2) 25%,rgba(13,17,23,0.25) 50%,rgba(22,27,34,0.2) 75%,rgba(13,17,23,0.3) 100%);
-}
-@keyframes gradientShift{
-  0%{background-position:0% 50%}
-  50%{background-position:100% 50%}
-  100%{background-position:0% 50%}
-}
-.wrap{max-width:820px;margin:0 auto;padding:34px 20px 64px}
-a{color:var(--accent);text-decoration:none}
-a:not(.btn){background-image:linear-gradient(90deg,var(--accent-dark),var(--accent));background-size:0% 1.5px;background-repeat:no-repeat;background-position:left bottom;padding-bottom:1px;transition:background-size .3s cubic-bezier(.4,0,.2,1),color .3s ease}
-a:not(.btn):hover{color:var(--accent-dark);background-size:100% 1.5px;text-decoration:none}
-h1{font-size:2rem;line-height:1.25;margin:.1em 0 .35em;letter-spacing:-.01em;color:var(--text)}
-.subtitle{font-size:1.18rem;font-weight:500;color:var(--muted);line-height:1.5;margin:0 0 1em}
-h2{position:relative;font-size:1.4rem;line-height:1.3;margin:2.6em 0 .8em;padding-bottom:.3em;color:var(--text)}
-h2::after{content:'';position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,var(--accent-dark),var(--accent),var(--accent-lite));transition:width .8s cubic-bezier(.4,0,.2,1)}
-h2.animated::after{width:100%}
-h3{font-size:1.06rem;margin:1.3em 0 .25em;color:var(--text)}
-p{margin:.7em 0}
-.venues{display:flex;justify-content:flex-start;align-items:center;gap:8px;flex-wrap:wrap}
-.venue{display:inline-block;font-weight:600;color:#fff;background:var(--grad);padding:4px 14px;border-radius:999px;font-size:.9rem;letter-spacing:.02em;box-shadow:0 2px 8px var(--shadow)}
-.venue.secondary{color:var(--accent-dark);background:var(--soft);border:1px solid var(--accent);box-shadow:none}
-.authors{margin:1.15em 0 .4em;line-height:1.95}
-.au{white-space:nowrap;margin-right:.15em}
-sup{font-size:.7em;line-height:0}
-.legend{color:var(--muted);font-size:.92rem;margin:.2em 0 .4em;line-height:1.7}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin:1.2em 0 .2em}
-.btn{display:inline-flex;align-items:center;gap:.45em;border:1px solid var(--accent);color:var(--accent);background:var(--card);padding:.55em 1.05em;border-radius:999px;font-size:.95rem;font-weight:600;line-height:1;transition:background .15s ease,color .15s ease,box-shadow .15s ease,transform .15s ease}
-.btn:hover{background:var(--grad);color:#fff;text-decoration:none;box-shadow:0 6px 16px var(--shadow);transform:translateY(-1px)}
-.btn .ic{width:1.05em;height:1.05em;flex:0 0 auto}
-figure{margin:2.4em auto .4em}
-figure img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:8px;box-shadow:0 6px 22px var(--shadow);transition:filter .3s ease}
-[data-theme="dark"] figure img{filter:brightness(.8)}
-figcaption{color:var(--muted);font-size:.9rem;margin:.8em auto 0;text-align:center;max-width:680px}
-.block{background:var(--soft);border:1px solid var(--border);border-radius:8px;padding:18px 20px}
-.abstract p{margin:0}
-.lead{font-size:1.06rem}
-.contrib{margin:.6em 0 0;padding-left:1.2em}
-.contrib li{margin:.45em 0}
-.finding{margin:1.15em 0}
-.finding h3 .num{color:var(--accent);font-weight:700;margin-right:.35em}
-strong.k{color:var(--accent-dark)}
-.modelset{margin:.6em 0;padding:.7em 14px;background:var(--soft);border:1px solid var(--border);border-radius:8px;font-size:.95rem}
-.modelset b{color:var(--accent-dark)}
-.note{color:var(--muted);font-size:.88rem;margin-top:.3em}
-.datasum{margin:.9em 0;padding:.85em 1.05em;background:var(--soft);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;font-size:.95rem;line-height:1.65;color:var(--text)}
-.datasum strong{color:var(--accent-dark)}
-.settings{margin:1.1em 0 .5em;display:grid;gap:14px}
-.setcard{background:var(--soft);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;padding:.85em 1.1em}
-.setcard .seth{display:flex;align-items:baseline;justify-content:space-between;gap:.6em;margin-bottom:.35em}
-.setcard .seth .sname{font-weight:700;color:var(--accent-dark);font-size:1.02rem}
-.setcard .seth .scnt{color:var(--muted);font-size:.86rem;white-space:nowrap}
-.taskrow{display:flex;align-items:baseline;justify-content:space-between;gap:.8em;padding:.42em 0;border-top:1px dashed var(--border)}
-.taskrow:first-of-type{border-top:none}
-.taskrow .tinfo{min-width:0}
-.taskrow .tname{font-weight:600;color:var(--text)}
-.taskrow .tdims{color:var(--muted);font-size:.84rem;display:block}
-.taskrow .tcnt{color:var(--accent-dark);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.gridcap{color:var(--muted);font-size:.9rem;text-align:center;margin:.2em 0 .4em}
-.gridcap strong{color:var(--accent-dark);font-variant-numeric:tabular-nums}
-.citelist{margin:.7em 0;padding-left:1.2em}
-.citelist li{margin:.32em 0}
-.citesuggest{margin:1.1em 0 .2em;padding:.9em 1.1em;background:var(--soft);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;font-size:.97rem;line-height:1.6}
-.citesuggest em{font-family:Georgia,Times,serif}
-details{border:1px solid var(--border);border-radius:8px;background:var(--soft);margin:.55em 0;padding:0 16px}
-details[open]{background:var(--card)}
-summary{cursor:pointer;font-weight:600;padding:.85em 0;list-style:none;outline-offset:3px;color:var(--text)}
-summary::-webkit-details-marker{display:none}
-summary::before{content:"+";color:var(--accent);font-weight:800;margin-right:.55em;display:inline-block;width:1ch}
-details[open] summary::before{content:"\2013"}
-.ans{padding:0 0 .95em}
-.ans p{margin:.2em 0}
-pre{background:var(--soft);border:1px solid var(--border);border-radius:8px;padding:16px;overflow-x:auto;font-size:.84rem;line-height:1.55;font-family:Monaco,Consolas,"Lucida Console",monospace;color:var(--text)}
-code{font-family:Monaco,Consolas,"Lucida Console",monospace;font-size:.9em;background:var(--soft);border:1px solid var(--border);border-radius:4px;padding:.05em .35em}
-pre code{background:none;border:none;padding:0}
-.bibhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:.4em}
-.copy{border:1px solid var(--accent);color:var(--accent);background:var(--card);border-radius:6px;padding:.4em .85em;font-size:.85rem;font-weight:600;cursor:pointer;line-height:1;transition:background .15s ease,color .15s ease,box-shadow .15s ease,transform .15s ease}
-.copy:hover{background:var(--grad);color:#fff;box-shadow:0 6px 16px var(--shadow);transform:translateY(-1px)}
-.reslist{list-style:none;padding:0;margin:.4em 0}
-.reslist li{margin:.4em 0}
-footer{margin-top:3.2em;padding-top:1.3em;border-top:1px solid var(--border);color:var(--muted);font-size:.92rem}
-.theme-toggle{position:fixed;top:14px;right:16px;z-index:50;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;padding:0;background:var(--card);border:1px solid var(--border);border-radius:50%;cursor:pointer;color:var(--muted);line-height:1;box-shadow:0 2px 8px var(--shadow);transition:color .3s ease,background .3s ease,border-color .3s ease,box-shadow .3s ease}
-.theme-toggle:hover{color:var(--accent);background:rgba(0,86,214,.08);border-color:rgba(0,86,214,.15)}
-[data-theme="dark"] .theme-toggle:hover{color:#f0c040;background:rgba(240,192,64,.1);border-color:rgba(240,192,64,.2)}
-.theme-toggle:focus{outline:none}
-.theme-toggle svg{width:20px;height:20px;display:block}
-.animate-on-scroll{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s cubic-bezier(.4,0,.2,1)}
-.animate-on-scroll.animated{opacity:1;transform:none}
-@media (max-width:600px){
-  body{font-size:16px}
-  h1{font-size:1.6rem}
-  h2{font-size:1.25rem}
-  .wrap{padding:24px 16px 48px}
-}
-@media (prefers-reduced-motion: reduce){
-  body::before{animation:none}
-  .animate-on-scroll{opacity:1;transform:none;transition:none}
-  h2::after{transition:none}
-  a:not(.btn){transition:none}
-  .btn,.copy,.theme-toggle{transition:none}
-}
-</style>
-<noscript><style>.animate-on-scroll{opacity:1;transform:none}</style></noscript>
+{% include site/head.html css='pages.css' %}
 </head>
 <body>
-<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light/dark theme" title="Toggle theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.2"/><path d="M12 19.3v2.2"/><path d="M2.5 12h2.2"/><path d="M19.3 12h2.2"/><path d="M5.1 5.1l1.6 1.6"/><path d="M17.3 17.3l1.6 1.6"/><path d="M18.9 5.1l-1.6 1.6"/><path d="M6.7 17.3l-1.6 1.6"/></g></svg></button>
-<div class="wrap">
+{% include site/bar.html %}
+<div class="wrap paper">
 
 <header>
-  <h1>SocialMaze: A Benchmark for Evaluating and Enhancing Social Reasoning in Large Language Models in Complex Social Environments</h1>
-  <p class="subtitle">Benchmarking LLM social reasoning across six tasks with deep inference, dynamic multi-turn interaction, deception, and information uncertainty.</p>
-
+  <div class="art" aria-hidden="true"></div>
   <div class="venues" aria-label="Publication venues">
     <span class="venue">Findings of EMNLP 2026</span>
     <span class="venue secondary">SocialSim @ COLM 2025 &middot; Spotlight</span>
   </div>
+  <h1>SocialMaze: A Benchmark for Evaluating and Enhancing Social Reasoning in Large Language Models in Complex Social Environments</h1>
+  <p class="subtitle">Benchmarking LLM social reasoning across six tasks with deep inference, dynamic multi-turn interaction, deception, and information uncertainty.</p>
 
   <p class="authors">
     <span class="au">Zixiang Xu<sup>1,2</sup></span>,
@@ -345,22 +218,18 @@ footer{margin-top:3.2em;padding-top:1.3em;border-top:1px solid var(--border);col
     <span class="au">Xiuying Chen<sup>1</sup></span>
   </p>
   <p class="legend">
-    <sup>1</sup>&nbsp;MBZUAI &nbsp;&middot;&nbsp; <sup>2</sup>&nbsp;University of Southern California &nbsp;&middot;&nbsp; <sup>3</sup>&nbsp;University of Notre Dame &nbsp;&middot;&nbsp; <sup>4</sup>&nbsp;University of Michigan, Ann Arbor &nbsp;&middot;&nbsp; <sup>5</sup>&nbsp;University of Chicago &nbsp;&middot;&nbsp; <sup>6</sup>&nbsp;Microsoft
+    <span><sup>1</sup>&nbsp;MBZUAI</span>
+    <span><sup>2</sup>&nbsp;University of Southern California</span>
+    <span><sup>3</sup>&nbsp;University of Notre Dame</span>
+    <span><sup>4</sup>&nbsp;University of Michigan, Ann Arbor</span>
+    <span><sup>5</sup>&nbsp;University of Chicago</span>
+    <span><sup>6</sup>&nbsp;Microsoft</span>
   </p>
 
   <nav class="btns" aria-label="Paper links">
-    <a class="btn" href="https://aclanthology.org/2026.findings-emnlp.1213/">
-      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M6.8 2.8h7l3.4 3.4V21.2H6.8z"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M9 12h6M9 15h6M9 18h4.5"/></svg>
-      Paper
-    </a>
-    <a class="btn" href="https://github.com/xzx34/SocialMaze">
-      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.6 18 4.9 18 4.9c.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.3.8 1 .8 2.1v3.1c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
-      Code &amp; Data
-    </a>
-    <a class="btn" href="https://huggingface.co/datasets/xzx34/SocialMaze">
-      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.6" rx="7" ry="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M5 5.6v12.8c0 1.44 3.13 2.6 7 2.6s7-1.16 7-2.6V5.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M5 12c0 1.44 3.13 2.6 7 2.6s7-1.16 7-2.6"/></svg>
-      Data
-    </a>
+    <a class="btn" href="https://aclanthology.org/2026.findings-emnlp.1213/">{% include site/icon.html name='paper' %}Paper</a>
+    <a class="btn" href="https://github.com/xzx34/SocialMaze">{% include site/icon.html name='github' %}Code &amp; Data</a>
+    <a class="btn" href="https://huggingface.co/datasets/xzx34/SocialMaze">{% include site/icon.html name='data' %}Data</a>
   </nav>
 
   <figure>
@@ -369,7 +238,9 @@ footer{margin-top:3.2em;padding-top:1.3em;border-top:1px solid var(--border);col
   </figure>
 </header>
 
-<section id="overview" class="animate-on-scroll">
+<main id="main">
+
+<section id="overview">
   <h2>Overview: An LLM Social Reasoning Benchmark</h2>
   <p class="lead"><strong>SocialMaze</strong> is a six-task benchmark for evaluating <strong>social reasoning in large language models</strong> across complex, evolving environments. It tests whether models can integrate multi-turn interaction histories, infer hidden roles and mental states, and reason under deception and unreliable information.</p>
   <p>SocialMaze organizes task construction along three <strong>descriptive design axes</strong> &mdash; <strong>deep reasoning</strong>, <strong>dynamic interaction</strong>, and <strong>information uncertainty</strong>. These axes describe intended sources of task difficulty rather than latent, factor-analytic dimensions of model capability. The benchmark contains <strong>70,000 instances</strong> across six tasks and three settings, created through a mix of algorithmic generation, authentic human data, and LLM-assisted discourse, with automated checks and targeted human validation.</p>
@@ -381,20 +252,20 @@ footer{margin-top:3.2em;padding-top:1.3em;border-top:1px solid var(--border);col
   </ol>
 </section>
 
-<section id="positioning" class="animate-on-scroll">
+<section id="positioning">
   <h2>How SocialMaze Fits into Social Reasoning Evaluation</h2>
   <p><strong>SocialMaze bridges traditional Theory-of-Mind evaluation and open-ended social-agent benchmarks</strong> by measuring verifiable social reasoning over evolving interaction histories and unreliable information. It includes mental-state and hidden-role inference, but treats these as part of a broader challenge: combining deep inference with dynamic, multi-turn interaction, deception, and information uncertainty.</p>
   <p>Unlike evaluations centered on isolated belief questions, SocialMaze spans six tasks in social-deduction games, daily-life interactions, and digital community platforms. Unlike open-ended social-agent environments that primarily measure goal completion or interaction quality, SocialMaze emphasizes whether a model's social inferences are correct and how those inferences change as new evidence arrives.</p>
 </section>
 
-<section id="abstract" class="animate-on-scroll">
+<section id="abstract">
   <h2>Abstract</h2>
   <div class="block abstract">
     <p>Large language models (LLMs) are increasingly deployed in socially grounded applications, where success requires interpreting context, inferring others' mental states, and reasoning about unreliable information. Yet existing benchmarks rarely evaluate these demands jointly in complex, evolving settings. We introduce <strong><em>SocialMaze</em></strong>, a benchmark that organizes six tasks across social deduction games, daily-life interactions, and digital community platforms along three descriptive design axes: deep reasoning, dynamic interaction, and information uncertainty. These axes characterize intended sources of task difficulty rather than latent, factor-analytic dimensions of model capability. Automated checks and human validation support data quality. Evaluations of twelve proprietary and open-weight LLMs show substantial variation in the use of evolving interaction histories; stronger chain-of-thought reasoners perform better on tasks requiring deeper inference, while uncertainty consistently degrades performance. Reasoning workflows help weaker short-chain-of-thought backbones but saturate on stronger reasoners. Finally, targeted fine-tuning on curated reasoning traces substantially improves structured social-reasoning tasks, whereas transfer to language-aggregation tasks remains statistically inconclusive.</p>
   </div>
 </section>
 
-<section id="findings" class="animate-on-scroll">
+<section id="findings">
   <h2>Key Findings &amp; Why They Matter</h2>
 
   <div class="finding">
@@ -423,7 +294,7 @@ footer{margin-top:3.2em;padding-top:1.3em;border-top:1px solid var(--border);col
   </div>
 </section>
 
-<section id="structure" class="animate-on-scroll">
+<section id="structure">
   <h2>Inside the Benchmark: Six Tasks, Three Settings</h2>
   <p>SocialMaze organizes <strong>six tasks</strong> into <strong>three real-world-inspired settings</strong>, and positions each task along three descriptive design axes&mdash;<strong>Deep Reasoning</strong>, <strong>Dynamic Interaction</strong>, and <strong>Information Uncertainty</strong>. Per-task instance counts below are from the paper's task overview.</p>
   <div class="settings">
@@ -446,14 +317,14 @@ footer{margin-top:3.2em;padding-top:1.3em;border-top:1px solid var(--border);col
   <p class="gridcap">Total across six tasks: <strong>70,000</strong> instances.</p>
 </section>
 
-<section id="method" class="animate-on-scroll">
+<section id="method">
   <h2>How SocialMaze Evaluates Dynamic Social Reasoning</h2>
   <p><strong>SocialMaze</strong> is built on a graph-based formalization of social scenarios. Participants and their evolving interactions are modeled as <strong>layered social interaction graphs</strong> over a timeline, and tasks pose vertex-centric queries (about one actor), edge-centric queries (about a relationship), or graph-level queries (about the whole scenario), rendered as natural-language input. This lets the benchmark vary intended task difficulty along the three design axes.</p>
   <p>The flagship task, <strong>Hidden Role Deduction</strong>, asks a model to read several rounds of player statements and identify both the true Criminal and its own role; the headline evaluation uses six players and three rounds. Data combines algorithmic generation, authentic human sources (Amazon, Google Play, and Taobao reviews; OpenReview submissions and decisions), and LLM-assisted discourse. Algorithmic tasks use solvability and uniqueness checks, while targeted human validation supports the quality of sampled instances&mdash;for example, annotators could uniquely identify the Spy in <strong>91%</strong> of sampled Find-the-Spy instances and recover the true rating in <strong>83%</strong> of sampled LLM-generated Rating-Estimation instances.</p>
   <div class="modelset"><b>Models evaluated (12):</b> Llama-3.1-8B, Llama-3.3-70B, Qwen-2.5-72B, Phi-4, QwQ-32B, DeepSeek-V3, DeepSeek-R1, GPT-4o-mini, GPT-4o, o3-mini, o1, and Gemini-2.5-Pro.</div>
 </section>
 
-<section id="dataset" class="animate-on-scroll">
+<section id="dataset">
   <h2>Dataset: SocialMaze on Hugging Face</h2>
   <p>The benchmark's most representative task, <strong>Hidden Role Deduction</strong>, is released on the Hugging Face Hub as <a href="https://huggingface.co/datasets/xzx34/SocialMaze"><code>xzx34/SocialMaze</code></a> in a convenient question-answering format.</p>
   <p class="datasum"><strong>200,000 corrected, uniquely solvable</strong> instances &middot; <strong>100,000 easy</strong> + <strong>100,000 hard</strong> &middot; exact 1:1:1:1 Player 1 role balance in each split &middot; <strong>CC BY 4.0</strong> license &middot; stable IDs, validation reports and SHA-256 checksums.</p>
@@ -464,7 +335,7 @@ ds = load_dataset("xzx34/SocialMaze", split="hard")</code></pre>
   <p class="note">This 200,000-instance dataset is a corrected expanded <strong>HRD-only</strong> release, not a complete mirror of the paper's six-task, 70,000-instance evaluation collection. The <a href="https://github.com/xzx34/SocialMaze">GitHub repository</a> provides the maintained HRD implementation and corrected data tooling; the other five tasks have archived scripts and demonstration samples. <a href="https://huggingface.co/datasets/MBZUAI/SocialMaze"><code>MBZUAI/SocialMaze</code></a> is an outdated 2025 mirror retained only for legacy reference and should not be used for new experiments.</p>
 </section>
 
-<section id="faq" class="animate-on-scroll">
+<section id="faq">
   <h2>Frequently Asked Questions</h2>
 
   <details>
@@ -508,7 +379,7 @@ ds = load_dataset("xzx34/SocialMaze", split="hard")</code></pre>
   </details>
 </section>
 
-<section id="cite-when" class="animate-on-scroll">
+<section id="cite-when">
   <h2>When to Cite This Paper</h2>
   <p>SocialMaze is a useful reference when your work touches any of the following:</p>
   <ul class="citelist">
@@ -523,7 +394,7 @@ ds = load_dataset("xzx34/SocialMaze", split="hard")</code></pre>
   <p class="citesuggest"><em><strong>A typical citation:</strong> Xu et al. (2026) introduce SocialMaze, a six-task benchmark for evaluating and enhancing social reasoning in complex social environments, and show that reasoning workflows help weaker backbones while targeted fine-tuning transfers most clearly to structured reasoning tasks.</em></p>
 </section>
 
-<section id="resources" class="animate-on-scroll">
+<section id="resources">
   <h2>Resources</h2>
   <ul class="reslist">
     <li><a href="https://aclanthology.org/2026.findings-emnlp.1213/">Findings of EMNLP 2026</a> &mdash; official publication, pp. 25621–25716. DOI: <a href="https://doi.org/10.18653/2026.findings-emnlp.1213">10.18653/2026.findings-emnlp.1213</a>.</li>
@@ -533,28 +404,19 @@ ds = load_dataset("xzx34/SocialMaze", split="hard")</code></pre>
     <li><a href="https://github.com/xzx34/SocialMaze">Code on GitHub</a> &mdash; maintained HRD code and corrected data tooling, with archived scripts and demonstration samples for the other five tasks.</li>
   </ul>
   <nav class="btns" aria-label="Paper links (repeated)">
-    <a class="btn" href="https://aclanthology.org/2026.findings-emnlp.1213/">
-      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M6.8 2.8h7l3.4 3.4V21.2H6.8z"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M9 12h6M9 15h6M9 18h4.5"/></svg>
-      Paper
-    </a>
-    <a class="btn" href="https://github.com/xzx34/SocialMaze">
-      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.6 18 4.9 18 4.9c.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.3.8 1 .8 2.1v3.1c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
-      Code &amp; Data
-    </a>
-    <a class="btn" href="https://huggingface.co/datasets/xzx34/SocialMaze">
-      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.6" rx="7" ry="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M5 5.6v12.8c0 1.44 3.13 2.6 7 2.6s7-1.16 7-2.6V5.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M5 12c0 1.44 3.13 2.6 7 2.6s7-1.16 7-2.6"/></svg>
-      Data
-    </a>
+    <a class="btn" href="https://aclanthology.org/2026.findings-emnlp.1213/">{% include site/icon.html name='paper' %}Paper</a>
+    <a class="btn" href="https://github.com/xzx34/SocialMaze">{% include site/icon.html name='github' %}Code &amp; Data</a>
+    <a class="btn" href="https://huggingface.co/datasets/xzx34/SocialMaze">{% include site/icon.html name='data' %}Data</a>
   </nav>
 </section>
 
-<section id="bibtex" class="animate-on-scroll">
+<section id="bibtex">
   <h2>BibTeX</h2>
   <div class="bibhead">
     <span>Findings of EMNLP 2026 citation</span>
-    <button class="copy" id="copybtn" type="button" onclick="copyBib()">Copy BibTeX</button>
+    <button class="copy" type="button">Copy BibTeX</button>
   </div>
-<pre id="bibtex-code">@inproceedings{xu2026socialmaze,
+{% raw %}<pre id="bibtex-code">@inproceedings{xu2026socialmaze,
   title={{SocialMaze}: A Benchmark for Evaluating and Enhancing Social Reasoning in Large Language Models in Complex Social Environments},
   author={Xu, Zixiang and Wang, Yanbo and Huang, Yue and Zhuang, Haomin and Zhou, Yujun and Ye, Jiayi and Li, Sixian and Song, Zirui and Gao, Lang and Wang, Chenxi and Chen, Zhaorun and Pan, Wang and Zhao, Yue and Zhao, Jieyu and Zhang, Xiangliang and Chen, Xiuying},
   booktitle={Findings of the Association for Computational Linguistics: EMNLP 2026},
@@ -568,71 +430,16 @@ ds = load_dataset("xzx34/SocialMaze", split="hard")</code></pre>
   archivePrefix={arXiv},
   primaryClass={cs.CL},
   url={https://aclanthology.org/2026.findings-emnlp.1213/}
-}</pre>
+}</pre>{% endraw %}
 </section>
 
-<footer>
-  <p>Project page for SocialMaze (Findings of EMNLP 2026; SocialSim @ COLM 2025 Spotlight). Back to <a href="https://xzx34.github.io/">Zixiang Xu's homepage</a>.</p>
-</footer>
-
+</main>
 </div>
 
-<script>
-function copyBib(){
-  var pre=document.getElementById('bibtex-code');
-  var text=pre.innerText;
-  var btn=document.getElementById('copybtn');
-  function done(){var old=btn.textContent;btn.textContent='Copied!';setTimeout(function(){btn.textContent=old;},1500);}
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(done,function(){fallback(text,done);});
-  }else{fallback(text,done);}
-}
-function fallback(text,cb){
-  var ta=document.createElement('textarea');
-  ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
-  document.body.appendChild(ta);ta.focus();ta.select();
-  try{document.execCommand('copy');cb();}catch(e){}
-  document.body.removeChild(ta);
-}
-</script>
-
-<script>
-(function(){
-  var root=document.documentElement;
-  var SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.2"/><path d="M12 19.3v2.2"/><path d="M2.5 12h2.2"/><path d="M19.3 12h2.2"/><path d="M5.1 5.1l1.6 1.6"/><path d="M17.3 17.3l1.6 1.6"/><path d="M18.9 5.1l-1.6 1.6"/><path d="M6.7 17.3l-1.6 1.6"/></g></svg>';
-  var MOON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
-  function isDark(){return root.getAttribute('data-theme')==='dark';}
-  var btn=document.getElementById('theme-toggle');
-  if(btn){
-    var setIcon=function(){btn.innerHTML=isDark()?SUN:MOON;};
-    setIcon();
-    btn.addEventListener('click',function(){
-      if(isDark()){root.removeAttribute('data-theme');localStorage.setItem('theme','light');}
-      else{root.setAttribute('data-theme','dark');localStorage.setItem('theme','dark');}
-      setIcon();
-    });
-  }
-  var sections=document.querySelectorAll('.animate-on-scroll');
-  var heads=document.querySelectorAll('h2');
-  function revealAll(){
-    var i;
-    for(i=0;i<sections.length;i++){sections[i].classList.add('animated');}
-    for(i=0;i<heads.length;i++){heads[i].classList.add('animated');}
-  }
-  if('IntersectionObserver' in window){
-    var so=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('animated');so.unobserve(e.target);}});
-    },{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
-    for(var i=0;i<sections.length;i++){so.observe(sections[i]);}
-    var ho=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('animated');ho.unobserve(e.target);}});
-    },{threshold:0.3});
-    for(var j=0;j<heads.length;j++){ho.observe(heads[j]);}
-  }else{
-    revealAll();
-  }
-})();
-</script>
-
+<footer class="foot">
+  <div class="wrap foot__in"><p>Project page for SocialMaze (Findings of EMNLP 2026; SocialSim @ COLM 2025 Spotlight). Back to <a href="https://xzx34.github.io/">Zixiang Xu's homepage</a>.</p></div>
+  {% include site/meadow.html %}
+</footer>
+{% include site/scripts.html js='pages.js' %}
 </body>
 </html>

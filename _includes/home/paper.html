@@ -1,0 +1,6 @@
+{% assign p = site.data.publications | where: 'id', include.id | first %}{% assign main = p.links.first.url %}<li class="pub"><a class="fig" href="{{ main | escape }}"{% if main contains '://' %} target="_blank" rel="noopener"{% endif %} tabindex="-1" aria-hidden="true"><img src="/images/papers/{{ p.id }}.webp" width="1200" height="{{ p.figure_height }}" alt="" decoding="async"{% unless include.eager %} loading="lazy"{% endunless %}></a><div>
+        <p class="pub__at">{% if p.date %}<span class="is-pre">Preprint, <time datetime="{{ p.date }}">{{ p.date | append: '-15' | date: '%b %Y' }}</time></span>{% for v in p.venue offset: 1 %}<span>{{ v }}</span>{% endfor %}{% else %}{% for v in p.venue %}<span{% if v contains 'Preprint' %} class="is-pre"{% endif %}>{{ v }}</span>{% endfor %}{% endif %}{% if p.workshop_version %}<span>{{ p.workshop_version.venue }}</span>{% endif %}</p>
+        <h3><a href="{{ main | escape }}"{% if main contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ p.title }}</a></h3>
+        <p class="pub__by">{% assign names = p.authors | split: ', ' %}{% for n in names %}<span class="n">{{ n }}{% unless forloop.last %},{% endunless %}</span> {% endfor %}</p>
+        {% include home/buttons.html links=p.links of=p.title %}
+      </div></li>

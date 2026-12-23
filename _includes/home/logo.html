@@ -1,0 +1,1 @@
+{% assign o_ = include.org %}{% if o_.crop %}<span class="logo logo--crop" style="--crop:{{ o_.crop }}"><img src="{{ o_.logo }}" alt="" loading="lazy" decoding="async"></span>{% else %}<img class="logo{% if o_.wide %} logo--wide{% endif %}" src="{{ o_.logo }}" alt="" loading="lazy" decoding="async"{% if o_.wide %} style="--wide:{{ o_.wide }}"{% endif %}>{% endif %}
