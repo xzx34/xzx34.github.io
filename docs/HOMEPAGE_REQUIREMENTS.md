@@ -8,14 +8,15 @@
 - 首屏要有遥远、空旷的感觉：星球悬在远处，夜里的人影很小，背对我们望着地球。白天和夜里是两棵不同的树，星球、人和树互相不挡。切换昼夜或点小人时动画从头重放，点小人时页面不动。原作的 CG 不放上网站。
 - 名字和照片保持常规大小，照片不加边框和花边。首屏链接都写出名字，Email 和 CV 放在身份信息下面，不放 OpenReview。发音提示用英语近似拼读，不加拼音或录音。
 - 栏目用 H2，标题旁不加图标或装饰线，内容用满宽度，不留大片空白。论文、项目、奖项都只排一列，论文和项目左图右文，奖牌不画图标。喜欢的作品用官方名，居中排成四行。不设 News。
-- Research 每个方向一段，照 CV 的 Research Summary。每项标出录用处，没有录用的写 Preprint，缩写配全称，如 Graph Theory Agent (GTA)。
-- USC CS Ph.D. student，导师写 Prof. Yue Zhao，保留 FORTIS Lab。Previously at 写 WeChat AI、MINE Lab at Notre Dame，保留 Sichuan University。Experience 含 USC 和四川大学。实习写清主导的项目并用行内链接，不写参数量和显卡数。奖项附简短说明，审稿写明 Reviewer。保留第一人称 Miscellaneous。
+- 首屏介绍三句：研究方向、发表与主导、算法竞赛背景（ICPC 金牌和 NOI 银牌）。
+- 同一件事全页只说一次。Research 每个方向一段，照 CV 的 Research Summary，只留方向的问题和最重的一条事实，不复述旁边作品栏。每项标出录用处，没有录用的写 Preprint，缩写配全称，如 Graph Theory Agent (GTA)。
+- USC CS Ph.D. student，导师写 Prof. Yue Zhao，保留 FORTIS Lab。Previously at 写 WeChat AI、MINE Lab at Notre Dame，保留 Sichuan University。Experience 含 USC 和四川大学。实习写清主导的项目并用行内链接，不写参数量和显卡数。奖项附简短说明，说明不复述标题，审稿写明 Reviewer。保留第一人称 Miscellaneous。
 - 主页正文和身份元数据不加 Meta AI。ORCID 和 OpenAlex 只写入机器可读身份。保留唯一无障碍 H1、旧锚点、移动布局和减少动态效果。
-- 软件和平台独立于论文。主页写参与 Open Conjecture Platform，具体为撰写论文和维护网站，CV 保留原角色。团队的 Lean 引理数要标时间范围，不宣称已证明猜想。GitHub 里程碑可计入核心参与、团队托管和独立发展的 fork，不计上游或重复仓库。PaperDraw 首日成绩和当前星数分开。超过 100 星的项目都标星数，其余不标。
+- 软件和平台独立于论文。主页写 core contributor，主导网站和论文并参与解题，不写 project lead、创始人、负责组织，也不用 help、maintain 这类低调说法，CV 保留原角色。Open Source 里数学平台排第一，条目只说项目是什么，成果放在 Research。团队的 Lean 引理数要标时间范围，不宣称已证明猜想。GitHub 里程碑可计入核心参与、团队托管和独立发展的 fork，不计上游或重复仓库。PaperDraw 首日成绩和当前星数分开。超过 100 星的项目都标星数，其余不标。
 
 ## Publications
 
-- `_data/home.json` 的 `latestPreprints` 和 `selectedWorks` 控制首页展示。Latest Preprints 和 Selected Works 是两个并列的栏目，不设 Publications 大栏目，保留 All publications 链接。Latest Preprints 只放作者指定的几篇，其余入选工作放 Selected Works。仅 workshop 录用仍为预印本，保留报告形式。完整论文页展示全部，预印本标签同一格式 `Preprint YYYY`。
+- `_data/home.json` 的 `latestPreprints` 和 `selectedWorks` 控制首页展示。Latest Preprints 和 Selected Works 是两个并列的栏目，不设 Publications 大栏目，保留 All publications 链接。Latest Preprints 只放作者指定的几篇，其余入选工作放 Selected Works。仅 workshop 录用仍为预印本，保留报告形式。完整论文页展示全部，顺序与 CV 的完整列表一致，预印本标签同一格式 `Preprint YYYY`。
 - 首页每篇配一张图，直接从论文里截取，不手绘。文字只列正式标题、作者、贡献标记和按钮，不加逐篇简介。顺序为 Project Page → Paper → Code & Data，附加入口在后。Paper 优先已核实的正式发表或录用页面，其次 arXiv 摘要，再无则 `url: null`，不链接 PDF。保留已有公开文件直链。
 - 新版题名与旧投稿记录指向同一工作时只保留一条。棋盘论文 Readable Boards 等公开 arXiv 后再考虑。Single-GPU Recipe 暂不列。
 - 更新链接后运行 README 里的检查。独立仓库如 AlgoWorlds 保留外链。
