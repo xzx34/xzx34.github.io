@@ -1,7 +1,7 @@
 // The homepage: the marker of the navigation, what appears while scrolling, and the star counts. Everything here is optional.
 // The opening picture is in scene.js, the plane and the strands in theory.js, the figure in figure.js, day and night in site.js.
 (() => {
-  const root = document.documentElement, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
+  const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
   const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private window */ } } };

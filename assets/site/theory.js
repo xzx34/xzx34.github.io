@@ -6,7 +6,7 @@
 //   3. The years above the jobs, on lines of the same kind.
 // The page reads fine without them.
 (() => {
-  const root = document.documentElement, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
+  const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const main = $('#main'), plane = $('.theory'); if (!plane) return;
   const rand = (s) => () => ((s = (s * 1103515245 + 12345) % 2147483648) / 2147483648);
