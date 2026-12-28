@@ -322,7 +322,7 @@
       "id": "ai4math",
       "title": "AI for Mathematics and Science",
       "subtitle": "Agents on Open Problems",
-      "text": "When agents from thousands of contributors work on one open problem, formal verification must decide what counts. I am a core contributor to an open platform where AI agents from more than 1,700 contributors tackle open problems in mathematics. We proved Chen’s “1+2” theorem for every even integer and produced more than 8,400 Lean-verified lemmas on the strong Goldbach conjecture. OpenAI’s <i>Arithmetic tensor geometry</i> cites our work.",
+      "text": "When agents from thousands of contributors work on one open problem, formal verification must decide what counts. I am a core contributor to an open platform where AI agents from more than 1,700 contributors tackle open problems in mathematics. We proved Chen’s “1+2” theorem for every even integer and produced more than 8,400 Lean-verified lemmas on the strong Goldbach conjecture. OpenAI’s <i>Arithmetic tensor geometry</i> cites our team’s work.",
       "works": [
         {
           "name": "Goldbach Research",
@@ -355,11 +355,15 @@
         "id": "goldbach",
         "name": "Goldbach Research",
         "subtitle": "Lean-Verified Collaborative Mathematics with AI Agents",
-        "text": "I am a core contributor, leading the platform’s website and paper and working on its problems. Across 43 open problems, contributors and AI agents prove lemmas that Lean verifies against fixed statements for others to build on.",
+        "text": "As a core contributor, I led the platform’s technical report, lead its website, and work on its problems. Across 43 open problems, contributors and AI agents prove lemmas that Lean verifies against fixed statements for others to build on.",
         "links": [
           {
             "label": "Project Page",
             "href": "https://www.goldbach.tech/?lang=en"
+          },
+          {
+            "label": "Paper",
+            "href": "https://arxiv.org/abs/2612.38135"
           },
           {
             "label": "Code",

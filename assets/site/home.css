@@ -189,7 +189,7 @@ h3 a { transition: color .2s; } h3 a:hover, .pub:hover h3 a { color: var(--acc);
   .chibi { position: absolute; right: 26px; bottom: 0; width: 128px; }
 }
 @media (max-width: 1100px) {
-  :root { --side: 270px; --gap: 26px; --fan: 74px; --works: 318px; }
+  :root { --side: 270px; --gap: 26px; --fan: 74px; --works: 328px; }
   .theory { padding-inline: var(--pad); }
 }
 @media (max-width: 1000px) { .favs { font-size: 18.5px; line-height: 2.1; } .favs li { display: inline-block; margin: 0 14px; } .favs li:not(:last-child)::after { content: none; } }

@@ -13,12 +13,11 @@ Source for [xzx34.github.io](https://xzx34.github.io/), built with Jekyll and pu
 | Styles and interactions | `assets/site/`. All pages: `base.css`, `site.js`. Homepage: `home.css`, `home.js`, `scene.js` (opening picture), `theory.js` (Research and the lines down the page), `figure.js` (small figure). Other pages: `pages.css`, `pages.js`. `way.js` draws the forest and the aurora behind the lists. |
 | Project pages | `<slug>/index.html`. [AlgoWorlds](https://github.com/xzx34/AlgoWorlds) is separate. |
 
-## Preview and check
+## Preview
 
 ```sh
 bundle install
 bundle exec jekyll serve      # http://localhost:4000, restart it after changing _config.yml
-bundle exec jekyll build && ruby docs/check.rb _site
 ```
 
 The painted originals and the scripts that put them together are not in this repository. They are in `_design/` on the author's computer, with their own README.

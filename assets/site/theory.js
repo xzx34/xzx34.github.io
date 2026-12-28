@@ -88,12 +88,14 @@
     const gutter = margin.matches, pl = at(plane), R = rand(5), left = pl.l - 6;
     // Research: each direction takes some of the lines of the plane. They come in from the left edge at the slant of the picture, run on under the title and part to the works.
     dirs.forEach((d, gi) => {
-      const h = at(d.h), fan = at(d.fan), yb = h.b + 5, n = d.works.length, x1 = gutter ? -58 : -14;
-      d.works.forEach((li, j) => {
-        const b = at($('.orb', li)), y = yb + (j - (n - 1) / 2) * STEP, bend = x1 + (n - 1 - j) * 5, up = b.y < y, m = up ? j : n - 1 - j, xs = fan.l + 14 + m * 9, run = Math.abs(b.y - y) / 1.35;      // the outer strands turn first, all at the same angle
+      const h = at(d.h), fan = at(d.fan), yb = h.b + 5, n = d.works.length, x1 = gutter ? -58 : -14, room = fan.r - fan.l;
+      const ends = d.works.map((li, j) => { const dx = new DOMMatrixReadOnly(getComputedStyle(li).transform).m41, set = (e) => { const r = at(e); return { ...r, l: r.l - dx, r: r.r - dx, x: r.x - dx }; }, b = set($('.orb', li)), y = yb + (j - (n - 1) / 2) * STEP; return { li, j, b, y, set, xs: fan.l + clamp(room / 9, 4, 14) + (b.y < y ? j : n - 1 - j) * clamp(room / 14, 4, 9) }; });      // measured where the works come to rest, not on their way in; the outer strands turn first
+      const tilt = Math.min(1 / 1.35, ...ends.map(({ b, y, xs }) => (b.l - 2 - xs) / Math.max(1, Math.abs(b.y - y))));      // all at the same angle, steeper where there is little room, so that none runs past its dot
+      ends.forEach(({ li, j, b, y, xs, set }) => {
+        const bend = x1 + (n - 1 - j) * 5, run = Math.abs(b.y - y) * tilt;
         const Q = [[left, y + (bend - left) * SLOPE], [bend, y], [xs, y], [xs + run, b.y], [b.l + 3, b.y]];
         S.push({ d: line(Q), li, kind: 'work', y0: yb, end: [b.x, b.y], group: gi, j });
-        if (li.dataset.done) { const e = at($('.tag', li)).r + 12, k = Math.max(e + 24, at(li).r - 6 + j * 8); twigs.push({ d: line([[e, b.y], [k, b.y], [pl.r + 6, b.y - (pl.r + 6 - k) * SLOPE]]), cls: 'on' }); }      // a finished work goes on, out of the picture
+        if (li.dataset.done) { const e = Math.max(...[$('a', li), $('.tag', li)].map(set).filter((q) => Math.abs(q.y - b.y) < 9).map((q) => q.r)) + 12, k = Math.max(e + 24, set(li).r - 6 + j * 8); twigs.push({ d: line([[e, b.y], [k, b.y], [pl.r + 6, b.y - (pl.r + 6 - k) * SLOPE]]), cls: 'on' }); }      // a finished work goes on, out of the picture
       });
       // small cracks beside the strands, as in the picture
       for (let c = 0; c < 4; c++) { let x = h.l + 60 + R() * (fan.l - h.l - 170), y = yb + (c % 2 ? -1 : 1) * ((n - 1) / 2) * STEP; const s = y < yb ? -1 : 1, P = [[x, y]]; for (let q = 0; q < 3; q++) { const a = q % 2 ? 0 : .95; x += Math.cos(a) * (8 + R() * 20); y += Math.sin(a) * (4 + R() * 5) * s; P.push([x, y]); } if (x < fan.l) twigs.push({ d: line(P), cls: '' }); }

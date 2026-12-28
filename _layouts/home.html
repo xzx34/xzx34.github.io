@@ -22,7 +22,7 @@
 
 <main class="wrap" id="main">
   <section class="hero" id="top" aria-label="{{ me.name }}"><span id="about-me"></span><span id="news"></span><span id="-news"></span>
-    <div class="scene" aria-hidden="true"><canvas class="scene__gl"></canvas><canvas class="scene__air"></canvas>{% assign layers = 'night-back,night-sky,night-disc,night-ground,night-band,night-tree,night-map,night-girl,night-wind,day-back,day-disc,day-ground,day-bare,day-tree,day-map' | split: ',' %}{% for n in layers %}<img data-tex="{{ n }}" data-src="/images/scene/{{ n }}.webp" alt="" hidden>{% endfor %}</div>
+    <div class="scene" aria-hidden="true"><canvas class="scene__gl"></canvas><canvas class="scene__air"></canvas>{% assign layers = 'night-back,night-sky,night-disc,night-ground,night-band,night-tree,night-map,night-girl,night-wind,day-back,day-disc,day-ground,day-tree,day-crown' | split: ',' %}{% for n in layers %}<img data-tex="{{ n }}" data-src="/images/scene/{{ n }}.webp" alt="" hidden>{% endfor %}</div>
     <div class="hero__text">
       <div class="id">
         <div class="id__pic"><img src="{{ me.avatar.src }}" width="{{ me.avatar.width }}" height="{{ me.avatar.height }}" alt="{{ me.avatar.alt }}"></div>
