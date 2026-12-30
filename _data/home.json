@@ -19,9 +19,9 @@
       "note": "English approximation. Xu is my family name."
     },
     "avatar": {
-      "src": "/images/avatar.webp?v=18b979cb40ed",
-      "width": 800,
-      "height": 600,
+      "src": "/images/avatar.webp?v=f03b1899cf44",
+      "width": 512,
+      "height": 512,
       "alt": "Zixiang Xu sitting on the rocks, looking out to sea"
     },
     "intro": "My research focuses on <b>post-training</b>, <b>frontier model evaluation</b>, <b>trustworthy AI and auditing</b>, and <b>AI for mathematics and science</b>. My work has appeared at NeurIPS, ICML, ICLR, and other top conferences, and I led most of the projects behind those papers. My background is in competitive programming, where I earned an ICPC Gold Medal and an NOI Silver Medal before my Ph.D."
