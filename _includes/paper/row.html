@@ -1,0 +1,7 @@
+{% comment %} One paper of a list: its figure, where it appeared, title, authors. links=true adds the buttons. {% endcomment %}{% assign p = include.p %}{% assign to = p.links.first.url %}{% if to contains '://' %}{% assign out = ' target="_blank" rel="noopener"' %}{% else %}{% assign out = '' %}{% endif %}
+    <li class="pub">{% if p.id %}<a class="fig" href="{{ to | escape }}"{{ out }} tabindex="-1" aria-hidden="true"><img src="/images/papers/{{ p.id }}.webp" width="1200" height="{{ p.figure_height }}" alt="" loading="lazy" decoding="async"></a>{% else %}<span></span>{% endif %}<div>
+      <p class="pub__at">{% for v in p.venue %}<span{% if v contains 'Preprint' %} class="is-pre"{% endif %}>{{ v }}</span>{% endfor %}{% if include.links and p.workshop_version %}<span>{{ p.workshop_version.venue | escape }}</span>{% endif %}</p>
+      <h{% if include.links %}2{% else %}3{% endif %}><a href="{{ to | escape }}"{{ out }}>{{ p.title | replace: 'Cross-Lingual', '<span class="nb">Cross-Lingual</span>' | replace: 'Final-State', '<span class="nb">Final-State</span>' }}</a></h{% if include.links %}2{% else %}3{% endif %}>
+      <p class="pub__by">{{ p.authors }}</p>{% if include.links %}
+      {% include home/buttons.html links=p.links of=p.title %}{% endif %}
+    </div></li>

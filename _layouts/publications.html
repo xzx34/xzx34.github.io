@@ -4,15 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 {% include seo.html %}
-{% include site/head.html css='pages.css' %}</head>
+{% include site/head.html css='paper.css' %}</head>
 <body>
-{% include site/bar.html %}
-<main class="wrap list" id="main"><span id="-publications"></span>
-  <div class="way">{% include site/way.html %}
-  <h1>{{ page.title }}</h1>
-  <div class="sheet">{% include publication-list.html %}</div>
-  </div>
+{% include site/bar.html here=page.title %}
+<main class="wrap paper" id="main"><span id="-publications"></span>
+  <header><h1>{{ page.title }}</h1></header>
+  <ol class="works works--all">{% for p in site.data.publications %}{% include paper/row.html p=p links=true %}{% endfor %}</ol>
 </main>
-<footer class="foot"><div class="wrap foot__in"></div>{% include site/meadow.html %}</footer>
-{% include site/scripts.html js='way.js' %}</body>
+{% include site/foot.html %}
+{% include site/scripts.html js='' %}</body>
 </html>

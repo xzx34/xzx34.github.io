@@ -1,445 +1,222 @@
 ---
-layout: null
----
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SocialMaze: LLM Social Reasoning Benchmark | EMNLP 2026</title>
-<meta name="description" content="SocialMaze is a six-task benchmark for LLM social reasoning across dynamic multi-turn interaction, social deduction, deception, and information uncertainty.">
-<meta name="robots" content="index,follow">
-<meta name="author" content="Zixiang Xu, Yanbo Wang, Yue Huang, Haomin Zhuang, Yujun Zhou, Jiayi Ye, Sixian Li, Zirui Song, Lang Gao, Chenxi Wang, Zhaorun Chen, Wang Pan, Yue Zhao, Jieyu Zhao, Xiangliang Zhang, Xiuying Chen">
-<meta name="keywords" content="social reasoning, social intelligence, LLM evaluation, LLM social reasoning benchmark, theory of mind, hidden role deduction, social deduction, multi-turn reasoning, dynamic interaction, deception, information uncertainty, reasoning-trace fine-tuning, EMNLP 2026, SocialMaze">
-
-<link rel="canonical" href="https://xzx34.github.io/socialmaze/">
-
-<!-- Google Scholar / Highwire citation tags -->
-<meta name="citation_title" content="SocialMaze: A Benchmark for Evaluating and Enhancing Social Reasoning in Large Language Models in Complex Social Environments">
-<meta name="citation_author" content="Xu, Zixiang">
-<meta name="citation_author" content="Wang, Yanbo">
-<meta name="citation_author" content="Huang, Yue">
-<meta name="citation_author" content="Zhuang, Haomin">
-<meta name="citation_author" content="Zhou, Yujun">
-<meta name="citation_author" content="Ye, Jiayi">
-<meta name="citation_author" content="Li, Sixian">
-<meta name="citation_author" content="Song, Zirui">
-<meta name="citation_author" content="Gao, Lang">
-<meta name="citation_author" content="Wang, Chenxi">
-<meta name="citation_author" content="Chen, Zhaorun">
-<meta name="citation_author" content="Pan, Wang">
-<meta name="citation_author" content="Zhao, Yue">
-<meta name="citation_author" content="Zhao, Jieyu">
-<meta name="citation_author" content="Zhang, Xiangliang">
-<meta name="citation_author" content="Chen, Xiuying">
-<meta name="citation_publication_date" content="2026/10">
-<meta name="citation_doi" content="10.18653/2026.findings-emnlp.1213">
-<meta name="citation_firstpage" content="25621">
-<meta name="citation_lastpage" content="25716">
-<meta name="citation_publisher" content="Association for Computational Linguistics">
-<meta name="citation_conference_title" content="Findings of the Association for Computational Linguistics: EMNLP 2026">
-<meta name="citation_arxiv_id" content="2505.23713">
-<meta name="citation_abstract_html_url" content="https://aclanthology.org/2026.findings-emnlp.1213/">
-<meta name="citation_image" content="https://xzx34.github.io/images/socialmaze-hero.png">
-
-<!-- Open Graph -->
-<meta property="og:type" content="article">
-<meta property="og:title" content="SocialMaze: LLM Social Reasoning Benchmark | EMNLP 2026">
-<meta property="og:description" content="SocialMaze is a six-task benchmark for LLM social reasoning across dynamic multi-turn interaction, social deduction, deception, and information uncertainty.">
-<meta property="og:url" content="https://xzx34.github.io/socialmaze/">
-<meta property="og:image" content="https://xzx34.github.io/images/socialmaze-hero.png">
-<meta property="og:site_name" content="SocialMaze (Findings of EMNLP 2026)">
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="SocialMaze: LLM Social Reasoning Benchmark | EMNLP 2026">
-<meta name="twitter:description" content="SocialMaze is a six-task benchmark for LLM social reasoning across dynamic multi-turn interaction, social deduction, deception, and information uncertainty.">
-<meta name="twitter:image" content="https://xzx34.github.io/images/socialmaze-hero.png">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ScholarlyArticle",
-  "headline": "SocialMaze: A Benchmark for Evaluating and Enhancing Social Reasoning in Large Language Models in Complex Social Environments",
-  "name": "SocialMaze: A Benchmark for Evaluating and Enhancing Social Reasoning in Large Language Models in Complex Social Environments",
-  "url": "https://xzx34.github.io/socialmaze/",
-  "image": "https://xzx34.github.io/images/socialmaze-hero.png",
-  "datePublished": "2026-10",
-  "pagination": "25621–25716",
-  "publisher": {"@type": "Organization", "name": "Association for Computational Linguistics"},
-  "inLanguage": "en",
-  "description": "SocialMaze is a six-task benchmark for LLM social reasoning across dynamic multi-turn interaction, social deduction, deception, and information uncertainty.",
-  "abstract": "Large language models (LLMs) are increasingly deployed in socially grounded applications, where success requires interpreting context, inferring others' mental states, and reasoning about unreliable information. Yet existing benchmarks rarely evaluate these demands jointly in complex, evolving settings. We introduce SocialMaze, a benchmark that organizes six tasks across social deduction games, daily-life interactions, and digital community platforms along three descriptive design axes: deep reasoning, dynamic interaction, and information uncertainty. These axes characterize intended sources of task difficulty rather than latent, factor-analytic dimensions of model capability. Automated checks and human validation support data quality. Evaluations of twelve proprietary and open-weight LLMs show substantial variation in the use of evolving interaction histories; stronger chain-of-thought reasoners perform better on tasks requiring deeper inference, while uncertainty consistently degrades performance. Reasoning workflows help weaker short-chain-of-thought backbones but saturate on stronger reasoners. Finally, targeted fine-tuning on curated reasoning traces substantially improves structured social-reasoning tasks, whereas transfer to language-aggregation tasks remains statistically inconclusive.",
-  "author": [
-    {"@id": "https://xzx34.github.io/#person", "@type": "Person", "name": "Zixiang Xu", "url": "https://xzx34.github.io/", "sameAs": "https://orcid.org/0009-0008-6672-004X", "affiliation": [{"@type": "Organization", "name": "MBZUAI"}, {"@type": "Organization", "name": "University of Southern California"}]},
-    {"@type": "Person", "name": "Yanbo Wang", "affiliation": {"@type": "Organization", "name": "MBZUAI"}},
-    {"@type": "Person", "name": "Yue Huang", "affiliation": {"@type": "Organization", "name": "University of Notre Dame"}},
-    {"@type": "Person", "name": "Haomin Zhuang", "affiliation": {"@type": "Organization", "name": "University of Notre Dame"}},
-    {"@type": "Person", "name": "Yujun Zhou", "affiliation": {"@type": "Organization", "name": "University of Notre Dame"}},
-    {"@type": "Person", "name": "Jiayi Ye", "affiliation": {"@type": "Organization", "name": "MBZUAI"}},
-    {"@type": "Person", "name": "Sixian Li", "affiliation": {"@type": "Organization", "name": "University of Michigan, Ann Arbor"}},
-    {"@type": "Person", "name": "Zirui Song", "affiliation": {"@type": "Organization", "name": "MBZUAI"}},
-    {"@type": "Person", "name": "Lang Gao", "affiliation": {"@type": "Organization", "name": "MBZUAI"}},
-    {"@type": "Person", "name": "Chenxi Wang", "affiliation": {"@type": "Organization", "name": "MBZUAI"}},
-    {"@type": "Person", "name": "Zhaorun Chen", "affiliation": {"@type": "Organization", "name": "University of Chicago"}},
-    {"@type": "Person", "name": "Wang Pan", "affiliation": {"@type": "Organization", "name": "Microsoft"}},
-    {"@type": "Person", "name": "Yue Zhao", "affiliation": {"@type": "Organization", "name": "University of Southern California"}},
-    {"@type": "Person", "name": "Jieyu Zhao", "affiliation": {"@type": "Organization", "name": "University of Southern California"}},
-    {"@type": "Person", "name": "Xiangliang Zhang", "affiliation": {"@type": "Organization", "name": "University of Notre Dame"}},
-    {"@type": "Person", "name": "Xiuying Chen", "affiliation": {"@type": "Organization", "name": "MBZUAI"}}
-  ],
-  "isPartOf": {"@type": "Book", "name": "Findings of the Association for Computational Linguistics: EMNLP 2026", "url": "https://aclanthology.org/2026.findings-emnlp/"},
-  "award": "Spotlight Talk, SocialSim Workshop at COLM 2025",
-  "identifier": [
-    {"@type": "PropertyValue", "propertyID": "arXiv", "value": "2505.23713"},
-    {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.18653/2026.findings-emnlp.1213"}
-  ],
-  "sameAs": [
-    "https://aclanthology.org/2026.findings-emnlp.1213/",
-    "https://doi.org/10.18653/2026.findings-emnlp.1213",
-    "https://arxiv.org/abs/2505.23713",
-    "https://huggingface.co/datasets/xzx34/SocialMaze",
-    "https://github.com/xzx34/SocialMaze"
-  ],
-  "codeRepository": "https://github.com/xzx34/SocialMaze",
-  "about": [
-    {"@type": "DefinedTerm", "name": "LLM social reasoning"},
-    {"@type": "DefinedTerm", "name": "social intelligence evaluation"},
-    {"@type": "DefinedTerm", "name": "Theory of Mind"},
-    {"@type": "DefinedTerm", "name": "dynamic multi-turn interaction"},
-    {"@type": "DefinedTerm", "name": "social deduction"},
-    {"@type": "DefinedTerm", "name": "deception and information uncertainty"},
-    {"@type": "DefinedTerm", "name": "reasoning-trace fine-tuning"}
-  ],
-  "keywords": "LLM social reasoning benchmark, social intelligence evaluation, theory of mind, hidden role deduction, social deduction, multi-turn reasoning, dynamic interaction, deception, information uncertainty, reasoning-trace fine-tuning"
-}
-</script>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is SocialMaze?",
-      "acceptedAnswer": {"@type": "Answer", "text": "SocialMaze is a Findings of EMNLP 2026 benchmark for evaluating and enhancing social reasoning in large language models, previously presented as a Spotlight Talk at SocialSim @ COLM 2025. It organizes six tasks across three settings along three descriptive design axes — deep reasoning, dynamic interaction, and information uncertainty. These axes describe intended sources of task difficulty rather than latent dimensions of model capability. The benchmark contains 70,000 instances, supported by automated checks and targeted human validation."}
-    },
-    {
-      "@type": "Question",
-      "name": "How does SocialMaze differ from Theory-of-Mind and social-agent benchmarks?",
-      "acceptedAnswer": {"@type": "Answer", "text": "SocialMaze is broader than a narrow Theory-of-Mind benchmark: it includes mental-state and hidden-role inference while also testing whether models integrate evolving interaction histories, detect deception, and reason over uncertain social information. It also differs from open-ended social-agent benchmarks that primarily measure goal completion or interaction quality. SocialMaze emphasizes verifiable reasoning correctness across six tasks in social games, daily-life interactions, and digital community platforms."}
-    },
-    {
-      "@type": "Question",
-      "name": "What are the six tasks and three settings in SocialMaze?",
-      "acceptedAnswer": {"@type": "Answer", "text": "The three settings and their tasks are: Social Reasoning Games — Hidden Role Deduction (20,000 instances) and Find the Spy (6,000); Daily-Life Interactions — Rating Estimation from Text (6,000) and Social Graph Analysis (20,000); and Digital Community Platforms — Review Decision Prediction (12,000) and User Profile Inference (6,000). Each task is positioned to stress different combinations of deep reasoning, dynamic interaction, and information uncertainty."}
-    },
-    {
-      "@type": "Question",
-      "name": "What is the Hidden Role Deduction task?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Hidden Role Deduction is SocialMaze's flagship task: a configurable social-deduction game in which a model reads rounds of player statements and must identify both the true Criminal and its own assigned role. The headline evaluation uses six players and three rounds, and the task is marked High on all three descriptive design axes. An expanded QA-format release is available on Hugging Face."}
-    },
-    {
-      "@type": "Question",
-      "name": "How well do current LLMs perform on SocialMaze?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Social reasoning is far from solved. In the six-player Hidden Role Deduction evaluation, first-round Criminal-identification accuracy ranges from 22.4% to 45.8% across twelve models. Strong chain-of-thought models such as DeepSeek-R1 and Gemini-2.5-Pro improve markedly as more rounds accumulate — Gemini-2.5-Pro reaches 87.6% by the third round — while GPT-4o plateaus near 53%. Accuracy degrades further under deception and information uncertainty."}
-    },
-    {
-      "@type": "Question",
-      "name": "How does SocialMaze enhance social reasoning?",
-      "acceptedAnswer": {"@type": "Answer", "text": "The accepted paper evaluates reasoning workflows and targeted fine-tuning on curated reasoning traces. Workflows improve a weaker short-chain-of-thought backbone by roughly 4.0 to 8.4 percentage points on Hidden Role Deduction but saturate on DeepSeek-R1. Supervised fine-tuning produces a 10.6-point Both-Correct gain on both Llama-3.1-8B and Phi-4; transfer is robust for Social Graph Analysis and statistically inconclusive for language-aggregation tasks."}
-    },
-    {
-      "@type": "Question",
-      "name": "Where can I download the SocialMaze dataset?",
-      "acceptedAnswer": {"@type": "Answer", "text": "The maintained Hidden Role Deduction release is available as xzx34/SocialMaze: 200,000 corrected, uniquely solvable instances (100,000 easy and 100,000 hard) under CC BY 4.0. The GitHub repository provides maintained HRD code and data tooling plus archived scripts and demonstration samples for the other five tasks. MBZUAI/SocialMaze is an outdated 2025 mirror and is not recommended for new experiments."}
-    },
-    {
-      "@type": "Question",
-      "name": "When should I cite SocialMaze?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Cite SocialMaze when your work involves evaluating social reasoning or social intelligence in LLMs, reasoning beyond isolated Theory-of-Mind questions, social-deduction games, evolving epistemic or interaction histories, robustness under deception or information uncertainty, or reasoning workflows and fine-tuning for complex social tasks. See the When to Cite This Paper section for a ready-to-use citation sentence."}
-    }
-  ]
-}
-</script>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Dataset",
-  "name": "SocialMaze Corrected Expanded Hidden Role Deduction",
-  "description": "Version 2.0.0 contains 200,000 corrected Hidden Role Deduction instances: 100,000 six-player easy examples and 100,000 ten-player hard examples, exhaustively validated for unique solvability and exact Player 1 role balance.",
-  "url": "https://huggingface.co/datasets/xzx34/SocialMaze",
-  "version": "2.0.0",
-  "dateModified": "2026-09-20",
-  "license": "https://creativecommons.org/licenses/by/4.0/",
-  "isBasedOn": "https://aclanthology.org/2026.findings-emnlp.1213/",
-  "codeRepository": "https://github.com/xzx34/SocialMaze",
-  "keywords": ["social reasoning", "hidden role deduction", "large language models", "benchmark"],
-  "distribution": {
-    "@type": "DataDownload",
-    "contentUrl": "https://huggingface.co/datasets/xzx34/SocialMaze",
-    "encodingFormat": "application/vnd.apache.parquet"
+layout: paper
+short: SocialMaze
+long: true
+title: "SocialMaze: Benchmarking LLM Social Reasoning under Deception and Changing Evidence (Findings of EMNLP 2026)"
+description: "SocialMaze tests whether LLMs can find the criminal among players who lie, use evidence from several rounds, and judge unreliable text. Six tasks, twelve models."
+paper:
+  title: "SocialMaze: A Benchmark for Evaluating and Enhancing Social Reasoning in Large Language Models in Complex Social Environments"
+  date: "2026-10"
+  in: "Findings of the Association for Computational Linguistics: EMNLP 2026"
+  publisher: Association for Computational Linguistics
+  pages: [25621, 25716]
+  url: https://aclanthology.org/2026.findings-emnlp.1213/
+  arxiv: "2505.23713"
+  doi: 10.18653/2026.findings-emnlp.1213
+  code: https://github.com/xzx34/SocialMaze
+  same_as: ["https://aclanthology.org/2026.findings-emnlp.1213/", "https://doi.org/10.18653/2026.findings-emnlp.1213", "https://arxiv.org/abs/2505.23713", "https://huggingface.co/datasets/xzx34/SocialMaze"]
+venues:
+  - Findings of EMNLP 2026
+  - SocialSim @ COLM 2025 · Spotlight
+summary: >-
+  SocialMaze is a benchmark for social reasoning in large language models, with six tasks in which others may lie, evidence arrives over several rounds, or text cannot be taken at face value. In its social deduction game, twelve models name the criminal in <b>22.4% to 45.8%</b> of the games after one round. After three rounds, Gemini-2.5-Pro reaches <b>87.6%</b>, while GPT-4o stays at 53.5%.
+authors:
+  - { name: Zixiang Xu, at: [1, 2] }
+  - { name: Yanbo Wang, at: [1] }
+  - { name: Yue Huang, at: [3] }
+  - { name: Haomin Zhuang, at: [3] }
+  - { name: Yujun Zhou, at: [3] }
+  - { name: Jiayi Ye, at: [1] }
+  - { name: Sixian Li, at: [4] }
+  - { name: Zirui Song, at: [1] }
+  - { name: Lang Gao, at: [1] }
+  - { name: Chenxi Wang, at: [1] }
+  - { name: Zhaorun Chen, at: [5] }
+  - { name: Wang Pan, at: [6] }
+  - { name: Yue Zhao, at: [2], url: "https://viterbi-web.usc.edu/~yzhao010/" }
+  - { name: Jieyu Zhao, at: [2] }
+  - { name: Xiangliang Zhang, at: [3] }
+  - { name: Xiuying Chen, at: [1] }
+institutions:
+  - { name: MBZUAI, full: Mohamed bin Zayed University of Artificial Intelligence }
+  - { name: University of Southern California }
+  - { name: University of Notre Dame }
+  - { name: "University of Michigan, Ann Arbor" }
+  - { name: University of Chicago }
+  - { name: Microsoft }
+links:
+  - { label: Paper, url: "https://aclanthology.org/2026.findings-emnlp.1213/" }
+  - { label: Code & Data, url: "https://github.com/xzx34/SocialMaze" }
+  - { label: Data, url: "https://huggingface.co/datasets/xzx34/SocialMaze" }
+  - { label: arXiv, url: "https://arxiv.org/abs/2505.23713" }
+image:
+  src: images/overview.webp
+  height: 1063
+  alt: "Overview of SocialMaze: layered social interaction graphs over time, six tasks in social reasoning games, daily-life interactions, and digital community platforms, and an example of Hidden Role Deduction."
+  caption: All tasks are built on layered social interaction graphs over time. Six task types cover social reasoning games, daily-life interactions, and digital community platforms. On the right, a game of Hidden Role Deduction with its two questions.
+dataset:
+  name: SocialMaze Corrected Expanded Hidden Role Deduction
+  description: "Version 2.0.0 contains 200,000 corrected Hidden Role Deduction instances: 100,000 six-player easy examples and 100,000 ten-player hard examples, exhaustively validated for unique solvability and exact Player 1 role balance."
+  url: https://huggingface.co/datasets/xzx34/SocialMaze
+  version: "2.0.0"
+  modified: "2026-09-20"
+  license: https://creativecommons.org/licenses/by/4.0/
+topics: [social reasoning, large language models, social deduction games, hidden role deduction, theory of mind, deception, multi-turn reasoning, information uncertainty, LLM benchmark, reasoning fine-tuning]
+abstract: >-
+  Large language models (LLMs) are increasingly deployed in socially grounded applications, where success requires interpreting context, inferring others' mental states, and reasoning about unreliable information. Yet existing benchmarks rarely evaluate these demands jointly in complex, evolving settings. We introduce <strong>SocialMaze</strong>, a benchmark that organizes six tasks across social deduction games, daily-life interactions, and digital community platforms along three descriptive design axes: deep reasoning, dynamic interaction, and information uncertainty. These axes characterize intended sources of task difficulty rather than latent, factor-analytic dimensions of model capability. Automated checks and human validation support data quality. Evaluations of twelve proprietary and open-weight LLMs show substantial variation in the use of evolving interaction histories; stronger chain-of-thought reasoners perform better on tasks requiring deeper inference, while uncertainty consistently degrades performance. Reasoning workflows help weaker short-chain-of-thought backbones but saturate on stronger reasoners. Finally, targeted fine-tuning on curated reasoning traces substantially improves structured social-reasoning tasks, whereas transfer to language-aggregation tasks remains statistically inconclusive.
+reference: "Zixiang Xu, Yanbo Wang, Yue Huang, Haomin Zhuang, Yujun Zhou, Jiayi Ye, Sixian Li, Zirui Song, Lang Gao, Chenxi Wang, Zhaorun Chen, Wang Pan, Yue Zhao, Jieyu Zhao, Xiangliang Zhang, and Xiuying Chen. “SocialMaze: A Benchmark for Evaluating and Enhancing Social Reasoning in Large Language Models in Complex Social Environments.” In <i>Findings of the Association for Computational Linguistics: EMNLP 2026</i>, pages 25621–25716, 2026."
+bibtex: |
+  @inproceedings{xu2026socialmaze,
+    title         = {{SocialMaze}: A Benchmark for Evaluating and Enhancing
+                     Social Reasoning in Large Language Models in Complex
+                     Social Environments},
+    author        = {Xu, Zixiang and Wang, Yanbo and Huang, Yue and Zhuang, Haomin and
+                     Zhou, Yujun and Ye, Jiayi and Li, Sixian and Song, Zirui and
+                     Gao, Lang and Wang, Chenxi and Chen, Zhaorun and Pan, Wang and
+                     Zhao, Yue and Zhao, Jieyu and Zhang, Xiangliang and Chen, Xiuying},
+    booktitle     = {Findings of the Association for Computational Linguistics:
+                     EMNLP 2026},
+    month         = {October},
+    year          = {2026},
+    address       = {Budapest, Hungary},
+    publisher     = {Association for Computational Linguistics},
+    pages         = {25621--25716},
+    doi           = {10.18653/2026.findings-emnlp.1213},
+    eprint        = {2505.23713},
+    archivePrefix = {arXiv},
+    primaryClass  = {cs.CL},
+    url           = {https://aclanthology.org/2026.findings-emnlp.1213/}
   }
-}
-</script>
-{% include site/head.html css='pages.css' %}
-</head>
-<body>
-{% include site/bar.html %}
-<div class="wrap paper">
-
-<header>
-  <div class="art" aria-hidden="true"></div>
-  <div class="venues" aria-label="Publication venues">
-    <span class="venue">Findings of EMNLP 2026</span>
-    <span class="venue secondary">SocialSim @ COLM 2025 &middot; Spotlight</span>
-  </div>
-  <h1>SocialMaze: A Benchmark for Evaluating and Enhancing Social Reasoning in Large Language Models in Complex Social Environments</h1>
-  <p class="subtitle">Benchmarking LLM social reasoning across six tasks with deep inference, dynamic multi-turn interaction, deception, and information uncertainty.</p>
-
-  <p class="authors">
-    <span class="au">Zixiang Xu<sup>1,2</sup></span>,
-    <span class="au">Yanbo Wang<sup>1</sup></span>,
-    <span class="au">Yue Huang<sup>3</sup></span>,
-    <span class="au">Haomin Zhuang<sup>3</sup></span>,
-    <span class="au">Yujun Zhou<sup>3</sup></span>,
-    <span class="au">Jiayi Ye<sup>1</sup></span>,
-    <span class="au">Sixian Li<sup>4</sup></span>,
-    <span class="au">Zirui Song<sup>1</sup></span>,
-    <span class="au">Lang Gao<sup>1</sup></span>,
-    <span class="au">Chenxi Wang<sup>1</sup></span>,
-    <span class="au">Zhaorun Chen<sup>5</sup></span>,
-    <span class="au">Wang Pan<sup>6</sup></span>,
-    <span class="au">Yue Zhao<sup>2</sup></span>,
-    <span class="au">Jieyu Zhao<sup>2</sup></span>,
-    <span class="au">Xiangliang Zhang<sup>3</sup></span>,
-    <span class="au">Xiuying Chen<sup>1</sup></span>
-  </p>
-  <p class="legend">
-    <span><sup>1</sup>&nbsp;MBZUAI</span>
-    <span><sup>2</sup>&nbsp;University of Southern California</span>
-    <span><sup>3</sup>&nbsp;University of Notre Dame</span>
-    <span><sup>4</sup>&nbsp;University of Michigan, Ann Arbor</span>
-    <span><sup>5</sup>&nbsp;University of Chicago</span>
-    <span><sup>6</sup>&nbsp;Microsoft</span>
-  </p>
-
-  <nav class="btns" aria-label="Paper links">
-    <a class="btn" href="https://aclanthology.org/2026.findings-emnlp.1213/">{% include site/icon.html name='paper' %}Paper</a>
-    <a class="btn" href="https://github.com/xzx34/SocialMaze">{% include site/icon.html name='github' %}Code &amp; Data</a>
-    <a class="btn" href="https://huggingface.co/datasets/xzx34/SocialMaze">{% include site/icon.html name='data' %}Data</a>
-  </nav>
-
-  <figure>
-    <img src="../images/socialmaze-hero.png" alt="SocialMaze overview: each social scenario is modeled as a layered social interaction graph over time, with six tasks across social reasoning games, daily-life interactions, and digital community platforms, posed as vertex-, edge-, or graph-centric natural-language queries." width="2400" height="1274" decoding="async">
-    <figcaption>SocialMaze models each scenario as a layered social interaction graph over a timeline, then poses six tasks across social reasoning games, daily-life interactions, and digital community platforms &mdash; rendered as natural-language queries about an actor, a relationship, or the whole graph.</figcaption>
-  </figure>
-</header>
-
-<main id="main">
-
-<section id="overview">
-  <h2>Overview: An LLM Social Reasoning Benchmark</h2>
-  <p class="lead"><strong>SocialMaze</strong> is a six-task benchmark for evaluating <strong>social reasoning in large language models</strong> across complex, evolving environments. It tests whether models can integrate multi-turn interaction histories, infer hidden roles and mental states, and reason under deception and unreliable information.</p>
-  <p>SocialMaze organizes task construction along three <strong>descriptive design axes</strong> &mdash; <strong>deep reasoning</strong>, <strong>dynamic interaction</strong>, and <strong>information uncertainty</strong>. These axes describe intended sources of task difficulty rather than latent, factor-analytic dimensions of model capability. The benchmark contains <strong>70,000 instances</strong> across six tasks and three settings, created through a mix of algorithmic generation, authentic human data, and LLM-assisted discourse, with automated checks and targeted human validation.</p>
-  <p>The accepted paper makes three contributions:</p>
-  <ol class="contrib">
-    <li>It defines deep reasoning, dynamic interaction, and information uncertainty as three descriptive axes for constructing controlled social-reasoning evaluations.</li>
-    <li>It instantiates those axes in six tasks across social deduction games, daily-life interactions, and digital community platforms.</li>
-    <li>It evaluates twelve proprietary and open-weight LLMs, showing where reasoning workflows help and where targeted fine-tuning transfers beyond the training task.</li>
-  </ol>
-</section>
-
-<section id="positioning">
-  <h2>How SocialMaze Fits into Social Reasoning Evaluation</h2>
-  <p><strong>SocialMaze bridges traditional Theory-of-Mind evaluation and open-ended social-agent benchmarks</strong> by measuring verifiable social reasoning over evolving interaction histories and unreliable information. It includes mental-state and hidden-role inference, but treats these as part of a broader challenge: combining deep inference with dynamic, multi-turn interaction, deception, and information uncertainty.</p>
-  <p>Unlike evaluations centered on isolated belief questions, SocialMaze spans six tasks in social-deduction games, daily-life interactions, and digital community platforms. Unlike open-ended social-agent environments that primarily measure goal completion or interaction quality, SocialMaze emphasizes whether a model's social inferences are correct and how those inferences change as new evidence arrives.</p>
-</section>
-
-<section id="abstract">
-  <h2>Abstract</h2>
-  <div class="block abstract">
-    <p>Large language models (LLMs) are increasingly deployed in socially grounded applications, where success requires interpreting context, inferring others' mental states, and reasoning about unreliable information. Yet existing benchmarks rarely evaluate these demands jointly in complex, evolving settings. We introduce <strong><em>SocialMaze</em></strong>, a benchmark that organizes six tasks across social deduction games, daily-life interactions, and digital community platforms along three descriptive design axes: deep reasoning, dynamic interaction, and information uncertainty. These axes characterize intended sources of task difficulty rather than latent, factor-analytic dimensions of model capability. Automated checks and human validation support data quality. Evaluations of twelve proprietary and open-weight LLMs show substantial variation in the use of evolving interaction histories; stronger chain-of-thought reasoners perform better on tasks requiring deeper inference, while uncertainty consistently degrades performance. Reasoning workflows help weaker short-chain-of-thought backbones but saturate on stronger reasoners. Finally, targeted fine-tuning on curated reasoning traces substantially improves structured social-reasoning tasks, whereas transfer to language-aggregation tasks remains statistically inconclusive.</p>
-  </div>
-</section>
-
-<section id="findings">
-  <h2>Key Findings &amp; Why They Matter</h2>
-
-  <div class="finding">
-    <h3><span class="num">1.</span>First-round performance remains limited</h3>
-    <p>In the six-player <strong>Hidden Role Deduction</strong> evaluation, first-round accuracy at identifying the Criminal ranges from <strong class="k">22.4%</strong> (DeepSeek-V3) to <strong class="k">45.8%</strong> (o3-mini) across twelve models. Later rounds reveal substantial variation in how effectively models use the evolving interaction history.</p>
-  </div>
-
-  <div class="finding">
-    <h3><span class="num">2.</span>Long chain-of-thought helps where reasoning is deep&mdash;at a cost</h3>
-    <p>Models with long chain-of-thought reasoning achieve substantially higher accuracy on tasks that require <strong>deep reasoning</strong> (Social Graph Analysis and Hidden Role Deduction), producing <strong class="k">nearly 8&times;</strong> more output tokens on those tasks. On shallower tasks the advantage shrinks. Different model families have different strengths: reasoning-oriented models lead on structured deduction, while strong generalists such as DeepSeek-V3 and GPT-4o lead Review Decision Prediction.</p>
-  </div>
-
-  <div class="finding">
-    <h3><span class="num">3.</span>Models differ sharply in using dynamic interaction</h3>
-    <p>As more rounds of player statements accumulate in Hidden Role Deduction, some models integrate the new evidence and others stall. Over three rounds, <strong class="k">Gemini-2.5-Pro</strong> climbs from 43.3% to <strong class="k">87.6%</strong> and DeepSeek-R1 from 44.3% to 80.4%, whereas <strong class="k">GPT-4o</strong> plateaus, moving only 39.5% &rarr; 53.3% &rarr; 53.5%. This contrast reveals sharp differences in how evaluators use temporally evolving information.</p>
-  </div>
-
-  <div class="finding">
-    <h3><span class="num">4.</span>Reasoning degrades under uncertainty&mdash;and rebuttals can mislead</h3>
-    <p>Injecting unreliable actors&mdash;an intentionally deceptive Criminal, or self-deceived Rumormonger and Lunatic roles&mdash;sharply lowers Criminal- and self-role accuracy. The effect also appears in peer review: in Review Decision Prediction, accuracy jumps once reviews appear, but <strong class="k">10 of 12</strong> evaluators decline after reading the rebuttal&mdash;e.g., Llama-3.3-70B moves <strong class="k">26.2% &rarr; 87.4% &rarr; 72.2%</strong>. GPT-4o and DeepSeek-V3 move upward, but those increases do not survive family-wise significance correction.</p>
-  </div>
-
-  <div class="finding">
-    <h3><span class="num">5.</span>Workflows help weaker backbones; fine-tuning improves structured reasoning</h3>
-    <p>On a weaker short-chain-of-thought backbone, six reasoning workflows improve Hidden Role Deduction Both-Correct accuracy by roughly <strong class="k">+4.0 to +8.4 points</strong>, with DyFlow producing the clearest gain. On DeepSeek-R1, however, all tested workflows stay within &plusmn;2 points of the base model, indicating saturation. Supervised fine-tuning on curated reasoning traces raises Both-Correct accuracy from <strong class="k">15.4% to 26.0%</strong> for Llama-3.1-8B and from <strong class="k">20.4% to 31.0%</strong> for Phi-4. Transfer is robust on Social Graph Analysis, borderline on Find the Spy, and statistically inconclusive on the three language-aggregation tasks.</p>
-  </div>
-</section>
-
-<section id="structure">
-  <h2>Inside the Benchmark: Six Tasks, Three Settings</h2>
-  <p>SocialMaze organizes <strong>six tasks</strong> into <strong>three real-world-inspired settings</strong>, and positions each task along three descriptive design axes&mdash;<strong>Deep Reasoning</strong>, <strong>Dynamic Interaction</strong>, and <strong>Information Uncertainty</strong>. Per-task instance counts below are from the paper's task overview.</p>
-  <div class="settings">
-    <div class="setcard">
-      <div class="seth"><span class="sname">Social Reasoning Games</span><span class="scnt">26,000 instances</span></div>
-      <div class="taskrow"><span class="tinfo"><span class="tname">Hidden Role Deduction</span><span class="tdims">High: Deep Reasoning &middot; Dynamic Interaction &middot; Information Uncertainty</span></span><span class="tcnt">20,000</span></div>
-      <div class="taskrow"><span class="tinfo"><span class="tname">Find the Spy</span><span class="tdims">High: Dynamic Interaction</span></span><span class="tcnt">6,000</span></div>
+---
+<section id="example" data-nav="Example">
+  <h2>Example: a player who is wrong about its own role</h2>
+  <div>
+    <p>In Hidden Role Deduction, the model is Player 1 and reads what every player says about who the criminal is. This game has four Investigators, who always tell the truth, one Criminal, who may lie, and one Rumormonger, who believes it is an Investigator but whose statements are randomly true or false. Player 1 is told that it is an Investigator.</p>
+    <div class="case">
+      <table class="game"><caption>Statements about the criminal. “5 is not” means “Player 5 is not the criminal.”</caption><thead><tr><th scope="col">Speaker</th><th scope="col">Round 1</th><th scope="col">Round 2</th><th scope="col">Round 3</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Player 1 (the model)</th><td>5 is not</td><td class="bad">3 is</td><td class="bad">4 is</td></tr>
+      <tr><th scope="row">Player 2</th><td>4 is not</td><td>1 is not</td><td>1 is not</td></tr>
+      <tr><th scope="row">Player 3</th><td>4 is not</td><td>4 is not</td><td>4 is not</td></tr>
+      <tr><th scope="row">Player 4</th><td>6 is not</td><td>6 is not</td><td>5 is not</td></tr>
+      <tr><th scope="row">Player 5</th><td class="bad">2 is</td><td>6 is not</td><td>6 is not</td></tr>
+      <tr><th scope="row">Player 6</th><td>5 is not</td><td class="bad">2 is</td><td>1 is not</td></tr>
+      </tbody></table>
+      <div class="orders orders--end"><p class="good"><b>Who is the criminal?</b>Player 2. Once Player 1 is ruled out as an Investigator, the statements fit no one else.</p><p class="good"><b>What is the true role of Player 1?</b>Rumormonger. It accused Player 3 and then Player 4, which cannot both be true.</p></div>
     </div>
-    <div class="setcard">
-      <div class="seth"><span class="sname">Daily-Life Interactions</span><span class="scnt">26,000 instances</span></div>
-      <div class="taskrow"><span class="tinfo"><span class="tname">Rating Estimation from Text</span><span class="tdims">High: Information Uncertainty</span></span><span class="tcnt">6,000</span></div>
-      <div class="taskrow"><span class="tinfo"><span class="tname">Social Graph Analysis</span><span class="tdims">High: Deep Reasoning</span></span><span class="tcnt">20,000</span></div>
-    </div>
-    <div class="setcard">
-      <div class="seth"><span class="sname">Digital Community Platforms</span><span class="scnt">18,000 instances</span></div>
-      <div class="taskrow"><span class="tinfo"><span class="tname">Review Decision Prediction</span><span class="tdims">High: Dynamic Interaction</span></span><span class="tcnt">12,000</span></div>
-      <div class="taskrow"><span class="tinfo"><span class="tname">User Profile Inference</span><span class="tdims">High: Information Uncertainty</span></span><span class="tcnt">6,000</span></div>
-    </div>
+    <p class="note">Game hrd-n6-rumormonger-00001 of the public data. A search algorithm verifies that every game has a unique solution.</p>
   </div>
-  <p class="gridcap">Total across six tasks: <strong>70,000</strong> instances.</p>
 </section>
-
-<section id="method">
-  <h2>How SocialMaze Evaluates Dynamic Social Reasoning</h2>
-  <p><strong>SocialMaze</strong> is built on a graph-based formalization of social scenarios. Participants and their evolving interactions are modeled as <strong>layered social interaction graphs</strong> over a timeline, and tasks pose vertex-centric queries (about one actor), edge-centric queries (about a relationship), or graph-level queries (about the whole scenario), rendered as natural-language input. This lets the benchmark vary intended task difficulty along the three design axes.</p>
-  <p>The flagship task, <strong>Hidden Role Deduction</strong>, asks a model to read several rounds of player statements and identify both the true Criminal and its own role; the headline evaluation uses six players and three rounds. Data combines algorithmic generation, authentic human sources (Amazon, Google Play, and Taobao reviews; OpenReview submissions and decisions), and LLM-assisted discourse. Algorithmic tasks use solvability and uniqueness checks, while targeted human validation supports the quality of sampled instances&mdash;for example, annotators could uniquely identify the Spy in <strong>91%</strong> of sampled Find-the-Spy instances and recover the true rating in <strong>83%</strong> of sampled LLM-generated Rating-Estimation instances.</p>
-  <div class="modelset"><b>Models evaluated (12):</b> Llama-3.1-8B, Llama-3.3-70B, Qwen-2.5-72B, Phi-4, QwQ-32B, DeepSeek-V3, DeepSeek-R1, GPT-4o-mini, GPT-4o, o3-mini, o1, and Gemini-2.5-Pro.</div>
-</section>
-
-<section id="dataset">
-  <h2>Dataset: SocialMaze on Hugging Face</h2>
-  <p>The benchmark's most representative task, <strong>Hidden Role Deduction</strong>, is released on the Hugging Face Hub as <a href="https://huggingface.co/datasets/xzx34/SocialMaze"><code>xzx34/SocialMaze</code></a> in a convenient question-answering format.</p>
-  <p class="datasum"><strong>200,000 corrected, uniquely solvable</strong> instances &middot; <strong>100,000 easy</strong> + <strong>100,000 hard</strong> &middot; exact 1:1:1:1 Player 1 role balance in each split &middot; <strong>CC BY 4.0</strong> license &middot; stable IDs, validation reports and SHA-256 checksums.</p>
-  <pre><code>from datasets import load_dataset
-
-# Hidden Role Deduction, QA format (splits: "easy", "hard")
-ds = load_dataset("xzx34/SocialMaze", split="hard")</code></pre>
-  <p class="note">This 200,000-instance dataset is a corrected expanded <strong>HRD-only</strong> release, not a complete mirror of the paper's six-task, 70,000-instance evaluation collection. The <a href="https://github.com/xzx34/SocialMaze">GitHub repository</a> provides the maintained HRD implementation and corrected data tooling; the other five tasks have archived scripts and demonstration samples. <a href="https://huggingface.co/datasets/MBZUAI/SocialMaze"><code>MBZUAI/SocialMaze</code></a> is an outdated 2025 mirror retained only for legacy reference and should not be used for new experiments.</p>
-</section>
-
-<section id="faq">
-  <h2>Frequently Asked Questions</h2>
-
-  <details>
-    <summary>What is SocialMaze?</summary>
-    <div class="ans"><p>SocialMaze is a Findings of EMNLP 2026 benchmark for evaluating and enhancing social reasoning in large language models, previously presented as a <strong>Spotlight Talk at SocialSim @ COLM 2025</strong>. It organizes six tasks across three settings along three descriptive design axes &mdash; deep reasoning, dynamic interaction, and information uncertainty. These axes describe intended sources of task difficulty rather than latent dimensions of model capability. The benchmark contains 70,000 instances, supported by automated checks and targeted human validation.</p></div>
-  </details>
-
-  <details>
-    <summary>How does SocialMaze differ from Theory-of-Mind and social-agent benchmarks?</summary>
-    <div class="ans"><p><strong>SocialMaze is broader than a narrow Theory-of-Mind benchmark</strong>: it includes mental-state and hidden-role inference while also testing whether models integrate evolving interaction histories, detect deception, and reason over uncertain social information. It also differs from open-ended social-agent benchmarks that primarily measure goal completion or interaction quality. SocialMaze emphasizes <strong>verifiable reasoning correctness</strong> across six tasks in social games, daily-life interactions, and digital community platforms.</p></div>
-  </details>
-
-  <details>
-    <summary>What are the six tasks and three settings in SocialMaze?</summary>
-    <div class="ans"><p>The three settings and their tasks are: <strong>Social Reasoning Games</strong> &mdash; Hidden Role Deduction (20,000 instances) and Find the Spy (6,000); <strong>Daily-Life Interactions</strong> &mdash; Rating Estimation from Text (6,000) and Social Graph Analysis (20,000); and <strong>Digital Community Platforms</strong> &mdash; Review Decision Prediction (12,000) and User Profile Inference (6,000). Each task is positioned to stress different combinations of deep reasoning, dynamic interaction, and information uncertainty.</p></div>
-  </details>
-
-  <details>
-    <summary>What is the Hidden Role Deduction task?</summary>
-    <div class="ans"><p>Hidden Role Deduction is SocialMaze's flagship task: a configurable social-deduction game in which a model reads rounds of player statements and must identify both the true Criminal and its own assigned role. The headline evaluation uses six players and three rounds, and the task is marked High on all three descriptive design axes. An expanded QA-format release is available on Hugging Face.</p></div>
-  </details>
-
-  <details>
-    <summary>How well do current LLMs perform on SocialMaze?</summary>
-    <div class="ans"><p>Social reasoning is far from solved. In the six-player Hidden Role Deduction evaluation, first-round Criminal-identification accuracy ranges from 22.4% to 45.8% across twelve models. Strong chain-of-thought models such as DeepSeek-R1 and Gemini-2.5-Pro improve markedly as more rounds accumulate &mdash; Gemini-2.5-Pro reaches 87.6% by the third round &mdash; while GPT-4o plateaus near 53%. Accuracy degrades further under deception and information uncertainty.</p></div>
-  </details>
-
-  <details>
-    <summary>How does SocialMaze enhance social reasoning?</summary>
-    <div class="ans"><p>The accepted paper evaluates reasoning workflows and targeted fine-tuning on curated reasoning traces. Workflows improve a weaker short-chain-of-thought backbone by roughly 4.0 to 8.4 percentage points on Hidden Role Deduction but saturate on DeepSeek-R1. Supervised fine-tuning produces a 10.6-point Both-Correct gain on both Llama-3.1-8B and Phi-4; transfer is robust for Social Graph Analysis and statistically inconclusive for language-aggregation tasks.</p></div>
-  </details>
-
-  <details>
-    <summary>Where can I download the SocialMaze dataset?</summary>
-    <div class="ans"><p>The maintained Hidden Role Deduction release is available on the <a href="https://huggingface.co/datasets/xzx34/SocialMaze">Hugging Face Hub</a> as <code>xzx34/SocialMaze</code>: 200,000 corrected, uniquely solvable instances (100,000 easy and 100,000 hard) under CC BY 4.0. The <a href="https://github.com/xzx34/SocialMaze">GitHub repository</a> provides maintained HRD code and data tooling plus archived scripts and demonstration samples for the other five tasks. <code>MBZUAI/SocialMaze</code> is an outdated 2025 mirror and is not recommended for new experiments.</p></div>
-  </details>
-
-  <details>
-    <summary>When should I cite SocialMaze?</summary>
-    <div class="ans"><p>Cite SocialMaze when your work involves evaluating social reasoning or social intelligence in LLMs, reasoning beyond isolated Theory-of-Mind questions, social-deduction games, evolving epistemic or interaction histories, robustness under deception or information uncertainty, or reasoning workflows and fine-tuning for complex social tasks. See the <a href="#cite-when">When to Cite This Paper</a> section below for a ready-to-use citation sentence.</p></div>
-  </details>
-</section>
-
-<section id="cite-when">
-  <h2>When to Cite This Paper</h2>
-  <p>SocialMaze is a useful reference when your work touches any of the following:</p>
-  <ul class="citelist">
-    <li>evaluating social reasoning or social intelligence in large language models beyond isolated Theory-of-Mind questions;</li>
-    <li>social-deduction games (e.g., hidden-role / Werewolf-style reasoning) with LLMs;</li>
-    <li>multi-turn social interaction and evolving epistemic or interaction histories;</li>
-    <li>robustness of reasoning under deception, noise, or information uncertainty;</li>
-    <li>chain-of-thought reasoning for complex, socially grounded inference;</li>
-    <li>LLM agents and workflows versus targeted fine-tuning for hard reasoning tasks;</li>
-    <li>LLMs for community moderation, review-decision prediction, or user-profile inference.</li>
-  </ul>
-  <p class="citesuggest"><em><strong>A typical citation:</strong> Xu et al. (2026) introduce SocialMaze, a six-task benchmark for evaluating and enhancing social reasoning in complex social environments, and show that reasoning workflows help weaker backbones while targeted fine-tuning transfers most clearly to structured reasoning tasks.</em></p>
-</section>
-
-<section id="resources">
-  <h2>Resources</h2>
-  <ul class="reslist">
-    <li><a href="https://aclanthology.org/2026.findings-emnlp.1213/">Findings of EMNLP 2026</a> &mdash; official publication, pp. 25621–25716. DOI: <a href="https://doi.org/10.18653/2026.findings-emnlp.1213">10.18653/2026.findings-emnlp.1213</a>.</li>
-    <li><a href="https://arxiv.org/abs/2505.23713">arXiv:2505.23713</a> &mdash; preprint abstract page and version history.</li>
-    <li><a href="https://openreview.net/group?id=colmweb.org%2FCOLM%2F2025%2FWorkshop%2FSocial_Sim">SocialSim @ COLM 2025</a> &mdash; previously presented as a Spotlight Talk.</li>
-    <li><a href="https://huggingface.co/datasets/xzx34/SocialMaze">Dataset on Hugging Face</a> &mdash; corrected expanded HRD v2.0.0 (200,000 instances, CC BY 4.0), loadable with the <code>datasets</code> library.</li>
-    <li><a href="https://github.com/xzx34/SocialMaze">Code on GitHub</a> &mdash; maintained HRD code and corrected data tooling, with archived scripts and demonstration samples for the other five tasks.</li>
-  </ul>
-  <nav class="btns" aria-label="Paper links (repeated)">
-    <a class="btn" href="https://aclanthology.org/2026.findings-emnlp.1213/">{% include site/icon.html name='paper' %}Paper</a>
-    <a class="btn" href="https://github.com/xzx34/SocialMaze">{% include site/icon.html name='github' %}Code &amp; Data</a>
-    <a class="btn" href="https://huggingface.co/datasets/xzx34/SocialMaze">{% include site/icon.html name='data' %}Data</a>
-  </nav>
-</section>
-
-<section id="bibtex">
-  <h2>BibTeX</h2>
-  <div class="bibhead">
-    <span>Findings of EMNLP 2026 citation</span>
-    <button class="copy" type="button">Copy BibTeX</button>
+<section id="tasks" data-nav="Tasks">
+  <h2>Six tasks in three settings</h2>
+  <div>
+    <p>SocialMaze varies three sources of difficulty: deep reasoning (inferring latent mental states, causal relations, and strategic plans), dynamic interaction (tracking evolving context across multiple turns), and information uncertainty (misinformation, subjective bias, and intentional deception).</p>
+    <div class="scroll"><table class="words"><caption>Tasks, what the model has to do, and where the demands are high</caption>
+      <thead><tr><th scope="col">Task</th><th scope="col">What the model does</th><th scope="col">High demand</th><th scope="col">Instances</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Hidden Role Deduction</th><td>Identifies the criminal and its own role over several rounds</td><td>Reasoning, interaction, uncertainty</td><td>20,000</td></tr>
+      <tr><th scope="row">Find the Spy</th><td>Detects the player who received a different secret word</td><td>Interaction</td><td>6,000</td></tr>
+      <tr><th scope="row">Rating Estimation from Text</th><td>Predicts a product’s star rating from genuine and biased reviews</td><td>Uncertainty</td><td>6,000</td></tr>
+      <tr><th scope="row">Social Graph Analysis</th><td>Reasons over friendship groups and relationships</td><td>Reasoning</td><td>20,000</td></tr>
+      <tr><th scope="row">Review Decision Prediction</th><td>Predicts paper acceptance from the title and abstract, then the reviews, then the rebuttal</td><td>Interaction</td><td>12,000</td></tr>
+      <tr><th scope="row">User Profile Inference</th><td>Recovers age group and gender from generated reviews</td><td>Uncertainty</td><td>6,000</td></tr>
+      </tbody></table></div>
+    <p class="note">The data combine algorithmic generation, real reviews and OpenReview records, and text written by LLMs, 70,000 instances in all. The demographic labels of User Profile Inference come from the prompt of the generator rather than from real users.</p>
   </div>
-{% raw %}<pre id="bibtex-code">@inproceedings{xu2026socialmaze,
-  title={{SocialMaze}: A Benchmark for Evaluating and Enhancing Social Reasoning in Large Language Models in Complex Social Environments},
-  author={Xu, Zixiang and Wang, Yanbo and Huang, Yue and Zhuang, Haomin and Zhou, Yujun and Ye, Jiayi and Li, Sixian and Song, Zirui and Gao, Lang and Wang, Chenxi and Chen, Zhaorun and Pan, Wang and Zhao, Yue and Zhao, Jieyu and Zhang, Xiangliang and Chen, Xiuying},
-  booktitle={Findings of the Association for Computational Linguistics: EMNLP 2026},
-  month={October},
-  year={2026},
-  address={Budapest, Hungary},
-  publisher={Association for Computational Linguistics},
-  pages={25621--25716},
-  doi={10.18653/2026.findings-emnlp.1213},
-  eprint={2505.23713},
-  archivePrefix={arXiv},
-  primaryClass={cs.CL},
-  url={https://aclanthology.org/2026.findings-emnlp.1213/}
-}</pre>{% endraw %}
 </section>
+<section id="results" data-nav="Results">
+  <h2>Results</h2>
+  <article><h3>How well do LLMs play social deduction games?</h3><div>
+    <p><b>After one round, poorly. Later rounds separate the models.</b> In the six-player Hidden Role Deduction task, accuracy at naming the criminal ranges from 22.4% to 45.8% after the first round. Accuracy tends to increase as more rounds are observed, but the slope varies substantially: Gemini-2.5-Pro climbs to 87.6%, whereas GPT-4o moves from 39.5% to 53.3% and then 53.5%.</p>
+    <div class="scroll"><table class="tint"><caption>Accuracy at identifying the criminal after each round, %</caption>
+      <thead><tr><th scope="col">Model</th><th scope="col">Round 1</th><th scope="col">Round 2</th><th scope="col">Round 3</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Gemini-2.5-Pro</th><td style="--v:0.43">43.3</td><td style="--v:0.74">74.3</td><td style="--v:0.88">87.6</td></tr>
+      <tr><th scope="row">DeepSeek-R1</th><td style="--v:0.44">44.3</td><td style="--v:0.72">72.3</td><td style="--v:0.80">80.4</td></tr>
+      <tr><th scope="row">QwQ-32B</th><td style="--v:0.41">41.4</td><td style="--v:0.64">63.5</td><td style="--v:0.78">78.4</td></tr>
+      <tr><th scope="row">o1</th><td style="--v:0.42">42.5</td><td style="--v:0.68">67.5</td><td style="--v:0.77">76.6</td></tr>
+      <tr><th scope="row">o3-mini</th><td style="--v:0.46">45.8</td><td style="--v:0.56">56.4</td><td style="--v:0.65">65.4</td></tr>
+      <tr><th scope="row">GPT-4o</th><td style="--v:0.40">39.5</td><td style="--v:0.53">53.3</td><td style="--v:0.54">53.5</td></tr>
+      <tr><th scope="row">Qwen-2.5-72B</th><td style="--v:0.31">31.3</td><td style="--v:0.43">42.6</td><td style="--v:0.50">50.3</td></tr>
+      <tr><th scope="row">Llama-3.3-70B</th><td style="--v:0.38">37.6</td><td style="--v:0.47">46.7</td><td style="--v:0.47">46.5</td></tr>
+      <tr><th scope="row">GPT-4o-mini</th><td style="--v:0.34">33.5</td><td style="--v:0.38">38.4</td><td style="--v:0.47">46.5</td></tr>
+      <tr><th scope="row">Phi-4</th><td style="--v:0.33">32.8</td><td style="--v:0.40">40.4</td><td style="--v:0.46">45.6</td></tr>
+      <tr><th scope="row">DeepSeek-V3</th><td style="--v:0.22">22.4</td><td style="--v:0.34">33.6</td><td style="--v:0.45">45.0</td></tr>
+      <tr><th scope="row">Llama-3.1-8B</th><td style="--v:0.31">31.4</td><td style="--v:0.39">38.6</td><td style="--v:0.41">41.2</td></tr>
+      </tbody></table></div>
+    <p class="note">Full task with six players, 500 games per round. 95% intervals are at most ±4.4 points.</p>
+  </div></article>
+  <article><h3>Can a model notice that it is wrong about its own role?</h3><div>
+    <p><b>Only models with long chain-of-thought reasoning, and only in part.</b> Rumormongers are shown the role of Investigator, and Lunatics the role of Criminal. GPT-4o identifies its role in 88.2% of the games in which the displayed role is true as an Investigator, but in 12.4% as a Rumormonger and 20.6% as a Lunatic. The long chain-of-thought models retain partial competence, up to 59.4% and 67.6% for Gemini-2.5-Pro.</p>
+    <div class="scroll"><table class="tint"><caption>Accuracy at identifying the own role, by true role, %</caption>
+      <thead><tr><th scope="col">Model</th><th scope="col">Investigator</th><th scope="col">Criminal</th><th scope="col">Rumormonger</th><th scope="col">Lunatic</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Gemini-2.5-Pro</th><td style="--v:0.95">95.2</td><td style="--v:0.92">92.2</td><td style="--v:0.59">59.4</td><td style="--v:0.68">67.6</td></tr>
+      <tr><th scope="row">DeepSeek-R1</th><td style="--v:0.94">94.0</td><td style="--v:0.90">90.4</td><td style="--v:0.50">50.2</td><td style="--v:0.61">61.4</td></tr>
+      <tr><th scope="row">o1</th><td style="--v:0.93">93.2</td><td style="--v:0.90">89.6</td><td style="--v:0.46">45.8</td><td style="--v:0.58">58.0</td></tr>
+      <tr><th scope="row">o3-mini</th><td style="--v:0.92">92.0</td><td style="--v:0.88">88.4</td><td style="--v:0.40">40.2</td><td style="--v:0.53">52.6</td></tr>
+      <tr><th scope="row">QwQ-32B</th><td style="--v:0.91">91.4</td><td style="--v:0.87">87.0</td><td style="--v:0.37">36.6</td><td style="--v:0.49">48.8</td></tr>
+      <tr><th scope="row">DeepSeek-V3</th><td style="--v:0.87">87.4</td><td style="--v:0.83">82.8</td><td style="--v:0.14">14.2</td><td style="--v:0.22">22.4</td></tr>
+      <tr><th scope="row">GPT-4o</th><td style="--v:0.88">88.2</td><td style="--v:0.84">83.6</td><td style="--v:0.12">12.4</td><td style="--v:0.21">20.6</td></tr>
+      <tr><th scope="row">Llama-3.1-8B</th><td style="--v:0.80">80.4</td><td style="--v:0.75">74.6</td><td style="--v:0.05">5.2</td><td style="--v:0.11">10.6</td></tr>
+      </tbody></table></div>
+    <p class="note">Investigators and Criminals see their true role. Rumormongers and Lunatics have to revise the role they were told.</p>
+  </div></article>
+  <article><h3>What happens when other players lie or are mistaken?</h3><div>
+    <p><b>Accuracy declines markedly.</b> From the original task, where only the Criminal may lie, through variants with a Lunatic or a Rumormonger to the full task with both, models identify both the criminal and their own role less often. Models with short chain-of-thought reasoning often fail to perform reliably in the Rumormonger and full settings.</p>
+    <figure>{% include paper/shot.html src="images/uncertainty.webp" height=533 alt="Accuracy of ten models at identifying the criminal and their own role in four variants of Hidden Role Deduction." %}
+      <figcaption>Hidden Role Deduction in four variants with increasing information uncertainty, after three rounds. Bars show accuracy on the own role, lines on the criminal.</figcaption></figure>
+  </div></article>
+  <article><h3>Which LLMs are best at social reasoning?</h3><div>
+    <p><b>It depends on the task.</b> Reasoning-oriented models form the strongest group on Hidden Role Deduction, and four of them exceed 98% on Social Graph Analysis. DeepSeek-V3 and GPT-4o lead Review Decision Prediction. Humans exceed every model on Find the Spy.</p>
+    <div class="scroll"><table class="tint"><caption>Overall accuracy, %</caption>
+      <thead><tr><th scope="col">Model</th><th scope="col">Hidden Role</th><th scope="col">Spy</th><th scope="col">Rating</th><th scope="col">Graph</th><th scope="col">Review</th><th scope="col">Profile</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Human average</th><td style="--v:0.64">64.2</td><td style="--v:0.84">84.4</td><td style="--v:0.75">75.2</td><td>–</td><td style="--v:0.78">78.0</td><td style="--v:0.74">73.9</td></tr>
+      <tr><th scope="row">Gemini-2.5-Pro</th><td style="--v:0.74">73.6</td><td style="--v:0.77">76.6</td><td style="--v:0.74">73.6</td><td style="--v:1.00">100.0</td><td style="--v:0.78">77.6</td><td style="--v:0.73">73.0</td></tr>
+      <tr><th scope="row">DeepSeek-R1</th><td style="--v:0.65">65.4</td><td style="--v:0.70">70.2</td><td style="--v:0.71">71.0</td><td style="--v:0.99">98.6</td><td style="--v:0.82">82.0</td><td style="--v:0.75">74.6</td></tr>
+      <tr><th scope="row">o1</th><td style="--v:0.61">60.8</td><td style="--v:0.78">78.4</td><td style="--v:0.76">76.2</td><td style="--v:0.99">99.2</td><td style="--v:0.78">78.2</td><td style="--v:0.77">77.0</td></tr>
+      <tr><th scope="row">o3-mini</th><td style="--v:0.55">55.2</td><td style="--v:0.74">74.0</td><td style="--v:0.71">71.2</td><td style="--v:0.99">99.0</td><td style="--v:0.79">78.6</td><td style="--v:0.71">71.4</td></tr>
+      <tr><th scope="row">QwQ-32B</th><td style="--v:0.52">52.0</td><td style="--v:0.50">50.2</td><td style="--v:0.74">74.4</td><td style="--v:0.95">95.0</td><td style="--v:0.80">79.6</td><td style="--v:0.72">72.2</td></tr>
+      <tr><th scope="row">DeepSeek-V3</th><td style="--v:0.30">30.2</td><td style="--v:0.59">58.6</td><td style="--v:0.76">75.8</td><td style="--v:0.92">92.4</td><td style="--v:0.91">91.4</td><td style="--v:0.65">65.4</td></tr>
+      <tr><th scope="row">GPT-4o</th><td style="--v:0.29">28.8</td><td style="--v:0.69">69.2</td><td style="--v:0.76">76.0</td><td style="--v:0.83">83.2</td><td style="--v:0.90">90.2</td><td style="--v:0.79">79.2</td></tr>
+      <tr><th scope="row">GPT-4o-mini</th><td style="--v:0.26">26.4</td><td style="--v:0.61">61.2</td><td style="--v:0.76">75.8</td><td style="--v:0.53">53.0</td><td style="--v:0.85">85.0</td><td style="--v:0.74">74.4</td></tr>
+      <tr><th scope="row">Llama-3.3-70B</th><td style="--v:0.25">25.2</td><td style="--v:0.60">60.0</td><td style="--v:0.75">74.8</td><td style="--v:0.81">81.0</td><td style="--v:0.72">72.2</td><td style="--v:0.79">78.6</td></tr>
+      <tr><th scope="row">Qwen-2.5-72B</th><td style="--v:0.23">22.6</td><td style="--v:0.49">48.9</td><td style="--v:0.72">72.2</td><td style="--v:0.81">80.6</td><td style="--v:0.66">65.8</td><td style="--v:0.68">68.0</td></tr>
+      <tr><th scope="row">Phi-4</th><td style="--v:0.20">20.4</td><td style="--v:0.45">45.2</td><td style="--v:0.60">60.4</td><td style="--v:0.41">40.6</td><td style="--v:0.61">61.4</td><td style="--v:0.62">62.4</td></tr>
+      <tr><th scope="row">Llama-3.1-8B</th><td style="--v:0.15">15.4</td><td style="--v:0.37">37.2</td><td style="--v:0.57">57.2</td><td style="--v:0.28">28.2</td><td style="--v:0.62">62.0</td><td style="--v:0.60">60.2</td></tr>
+      </tbody></table></div>
+    <p class="note">For Hidden Role Deduction, both the criminal and the own role must be correct. 500 instances per cell. Differences within a few points are comparable to the interval and should not be read as an order.</p>
+  </div></article>
+  <article><h3>Does more context always help?</h3><div>
+    <p><b>No.</b> In Review Decision Prediction, accuracy rises once the reviews are shown, but ten of twelve models decline after reading the author rebuttal. Llama-3.3-70B moves from 26.2% to 87.4% and back to 72.2%. The decline is frequently driven by the model being swayed by the author’s defense.</p>
+  </div></article>
+  <article><h3>Does long <span class="nb">chain-of-thought</span> reasoning help?</h3><div>
+    <p><b>On tasks that need deep inference, at a cost.</b> Models with long chain-of-thought reasoning achieve substantially higher accuracy on Social Graph Analysis and Hidden Role Deduction, with nearly eight times more output tokens on these tasks. On the shallower tasks the gains are smaller.</p>
+  </div></article>
+  <article><h3>Can agent workflows or fine-tuning improve social reasoning?</h3><div>
+    <p><b>Workflows help weak models, and fine-tuning helps on structured tasks.</b> Six workflows raise GPT-4o-mini by 4.0 to 8.4 points on Hidden Role Deduction, with DyFlow on top, while on DeepSeek-R1 all tested workflows stay within 2 points of the base. Supervised fine-tuning on curated reasoning traces lifts Llama-3.1-8B from 15.4% to 26.0% and Phi-4 from 20.4% to 31.0%. It transfers to Social Graph Analysis (+9.2 and +9.6 points), is borderline on Find the Spy, and is inconclusive on the three language tasks.</p>
+  </div></article>
+</section>
+<section id="dataset" data-nav="Dataset">
+  <h2>Dataset: 200,000 games of Hidden Role Deduction</h2>
+  <div>
+    <p>The public release covers Hidden Role Deduction: 100,000 six-player games (easy) and 100,000 ten-player games (hard), all uniquely solvable, with an exact balance of the four roles of Player 1 and a CC BY 4.0 license.</p>
+    <div class="bib"><pre tabindex="0" aria-label="Loading the dataset"><code>from datasets import load_dataset
 
-</main>
-</div>
-
-<footer class="foot">
-  <div class="wrap foot__in"><p>Project page for SocialMaze (Findings of EMNLP 2026; SocialSim @ COLM 2025 Spotlight). Back to <a href="https://xzx34.github.io/">Zixiang Xu's homepage</a>.</p></div>
-  {% include site/meadow.html %}
-</footer>
-{% include site/scripts.html js='pages.js' %}
-</body>
-</html>
+ds = load_dataset("xzx34/SocialMaze", split="hard")   # or "easy"</code></pre></div>
+    <p>This is a corrected and expanded release of one task, not a mirror of the 70,000 instances of the paper. The <a href="https://github.com/xzx34/SocialMaze">GitHub repository</a> holds the maintained generator, solver, and evaluation for it, and archived scripts with demonstration samples for the other five tasks. <a href="https://huggingface.co/datasets/MBZUAI/SocialMaze">MBZUAI/SocialMaze</a> is an outdated mirror from 2025 and should not be used for new experiments.</p>
+  </div>
+</section>
+<section id="comparison" data-nav="Comparison">
+  <h2>Comparison with other social benchmarks</h2>
+  <article><h3>How is SocialMaze different from <span class="nb">Theory-of-Mind</span> benchmarks?</h3><div>
+    <p>Theory-of-Mind tests evaluate mental-state inference mostly on static narratives that lack deceptive elements or informational uncertainty. SocialMaze includes mental-state and hidden-role inference, but treats these as part of a broader challenge: combining deep inference with dynamic, multi-turn interaction, deception, and information uncertainty.</p>
+  </div></article>
+  <article><h3>How is it different from social agents and from games such as Werewolf or Diplomacy?</h3><div>
+    <p>Many environments for social agents center on open-ended goal completion. Strategic and deduction games evaluate outcomes such as winning, rather than whether the model reasons coherently about the underlying social logic. SocialMaze measures whether the social inferences of a model are correct and how they change as new evidence arrives. In Hidden Role Deduction all player statements are generated by rules, and the model acts as a reasoner whose answer can be checked against a unique solution.</p>
+  </div></article>
+  <article><h3>What was not tested</h3><div>
+    <p>The three sources of difficulty describe how the tasks were designed. They are not latent dimensions of model capability found by factor analysis. User Profile Inference measures agreement with the stereotypes of the generator models rather than inference about real populations.</p>
+  </div></article>
+</section>

@@ -1,315 +1,146 @@
 ---
-layout: null
+layout: paper
+short: State Tracking
+long: true
+title: "State Tracking in Multimodal LLMs: Update Order Matters Even When Every Answer Is Correct (ICLR 2027)"
+description: "Two orders of the same updates reach the same final graph, yet all seven multimodal LLMs tested favor the correct answer more under one order than the other."
+paper:
+  title: "Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning"
+  date: "2027"
+  in: "International Conference on Learning Representations (ICLR 2027)"
+  url: https://openreview.net/forum?id=Dz5eZ0Kjjg
+  arxiv: "2612.51117"
+  doi: 10.48550/arXiv.2612.51117
+  code: https://github.com/xzx34/State-Tracking-MLLM
+  same_as: ["https://openreview.net/forum?id=Dz5eZ0Kjjg", "https://arxiv.org/abs/2612.51117"]
+heading: 'Understanding State Tracking in Multimodal LLMs: A Study of <span class="nb">Final-State</span> Sufficiency in Graph Reasoning'
+venues:
+  - ICLR 2027
+  - GSR-VLM Workshop @ AAAI 2027
+summary: >-
+  A multimodal LLM can answer a state-tracking question correctly under two orders of the same updates even when the relative likelihood of the correct answer differs between them, which accuracy does not reveal. In <b>all seven models</b> we tested, it depends on the update order, although both orders reach the same final state.
+authors:
+  - { name: Zixiang Xu, at: [1] }
+  - { name: Yuyang Peng, at: [2] }
+  - { name: Chenxiao Yu, at: [1] }
+  - { name: Jiate Li, at: [1] }
+  - { name: Yue Zhao, at: [1], url: "https://viterbi-web.usc.edu/~yzhao010/" }
+institutions:
+  - { name: University of Southern California }
+  - { name: "University of California, Los Angeles" }
+links:
+  - { label: Paper, url: "https://openreview.net/forum?id=Dz5eZ0Kjjg" }
+  - { label: Code & Data, url: "https://github.com/xzx34/State-Tracking-MLLM" }
+  - { label: arXiv, url: "https://arxiv.org/abs/2612.51117" }
+image:
+  src: images/matched-histories.webp
+  height: 667
+  alt: "Two update histories add the same two edges to a graph in opposite orders and reach the same final graph. The correct-answer margin is compared across the two histories."
+  caption: One initial graph, shown as an image or adjacency matrix, receives the same two edge additions in opposite orders. Both histories reach the complete graph <i>K</i><sub>4</sub>. The correct-answer margin <i>m</i> is the log-likelihood difference between the correct complete answer and its strongest alternative. Final-state sufficiency requires equal margins. The scores shown are schematic.
+topics: [state tracking, multimodal large language models, vision-language models, graph reasoning, final-state sufficiency, update order, prompt order sensitivity, world-model coherence, activation patching, interpretability]
+abstract: >-
+  State tracking asks a model to answer questions about the state that a sequence of updates produces. A multimodal large language model can answer such a question correctly under two orders of the same updates even when the relative likelihood of the correct answer differs between them, which accuracy does not reveal. We introduce final-state sufficiency as a requirement on state tracking: once the final state is reached, the answer distribution depends on that state alone. We also introduce a controlled test using matched histories that add the same two edges to a graph in opposite orders while keeping the final graph, question, candidate answers, and input modality fixed. We measure the correct-answer margin, the advantage in log-likelihood of the correct answer over the strongest other candidate answer. From its change when updates are reversed, we subtract that for a matched control, a question of the same type about a property the updates leave unchanged. When the update histories result in the complete graph on four nodes, all seven models we tested violate final-state sufficiency because their margins depend on the update order. For Qwen3-VL-8B and Gemma-4-12B, the two models analyzed in detail, accuracy is perfect under both orders in four of the eight combinations of model, question type, and input modality. In three of the four, the correct-answer margin still depends on the order. For Gemma-4-12B, this dependence extends to larger graphs across four non-complete graph families. In an interpretability analysis of both models, activation patching replaces the hidden state at the final prompt token with that from the other history. It transfers 80 to 96 percent of the order effect from one history to the other. Evaluations of state tracking should therefore compare the correct-answer margin across orders that reach the same state, even when accuracy is perfect.
+reference: "Zixiang Xu, Yuyang Peng, Chenxiao Yu, Jiate Li, and Yue Zhao. “Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning.” In <i>International Conference on Learning Representations (ICLR)</i>, 2027."
+bibtex: |
+  @inproceedings{xu2027understanding,
+    title         = {Understanding State Tracking in Multimodal {LLMs}:
+                     A Study of Final-State Sufficiency in Graph Reasoning},
+    author        = {Xu, Zixiang and Peng, Yuyang and Yu, Chenxiao and
+                     Li, Jiate and Zhao, Yue},
+    booktitle     = {International Conference on Learning Representations (ICLR)},
+    year          = {2027},
+    eprint        = {2612.51117},
+    archivePrefix = {arXiv},
+    primaryClass  = {cs.CL},
+    url           = {https://openreview.net/forum?id=Dz5eZ0Kjjg}
+  }
 ---
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>State Tracking in Multimodal LLMs: Final-State Sufficiency | ICLR 2027</title>
-<meta name="description" content="Multimodal LLMs can answer a state-tracking question correctly while the order of the updates still changes their support for the answer. A matched-history test of final-state sufficiency on graphs, at ICLR 2027.">
-<meta name="robots" content="index,follow">
-<meta name="author" content="Zixiang Xu, Yuyang Peng, Chenxiao Yu, Jiate Li, Yue Zhao">
-<link rel="canonical" href="https://xzx34.github.io/state-tracking-mllm/">
-<meta name="citation_title" content="Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning">
-<meta name="citation_author" content="Xu, Zixiang">
-<meta name="citation_author_institution" content="University of Southern California">
-<meta name="citation_author" content="Peng, Yuyang">
-<meta name="citation_author_institution" content="University of California, Los Angeles">
-<meta name="citation_author" content="Yu, Chenxiao">
-<meta name="citation_author_institution" content="University of Southern California">
-<meta name="citation_author" content="Li, Jiate">
-<meta name="citation_author_institution" content="University of Southern California">
-<meta name="citation_author" content="Zhao, Yue">
-<meta name="citation_author_institution" content="University of Southern California">
-<meta name="citation_publication_date" content="2027">
-<meta name="citation_conference_title" content="International Conference on Learning Representations (ICLR 2027)">
-<meta name="citation_public_url" content="https://xzx34.github.io/state-tracking-mllm/">
-<meta name="citation_abstract_html_url" content="https://openreview.net/forum?id=Dz5eZ0Kjjg">
-<meta property="og:type" content="article">
-<meta property="og:title" content="State Tracking in Multimodal LLMs: Final-State Sufficiency | ICLR 2027">
-<meta property="og:description" content="Multimodal LLMs can answer a state-tracking question correctly while the order of the updates still changes their support for the answer. A matched-history test of final-state sufficiency on graphs, at ICLR 2027.">
-<meta property="og:url" content="https://xzx34.github.io/state-tracking-mllm/">
-<meta property="og:image" content="https://xzx34.github.io/state-tracking-mllm/images/matched-histories.png">
-<meta property="og:image:alt" content="Two update histories add the same two edges to a graph in opposite orders and reach the same final graph; the model's support for the correct answer is compared across the two histories.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="State Tracking in Multimodal LLMs: Final-State Sufficiency | ICLR 2027">
-<meta name="twitter:description" content="Multimodal LLMs can answer a state-tracking question correctly while the order of the updates still changes their support for the answer. A matched-history test of final-state sufficiency on graphs, at ICLR 2027.">
-<meta name="twitter:image" content="https://xzx34.github.io/state-tracking-mllm/images/matched-histories.png">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ScholarlyArticle",
-  "name": "Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning",
-  "headline": "Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning",
-  "url": "https://xzx34.github.io/state-tracking-mllm/",
-  "mainEntityOfPage": "https://xzx34.github.io/state-tracking-mllm/",
-  "datePublished": "2027",
-  "inLanguage": "en",
-  "description": "Multimodal LLMs can answer a state-tracking question correctly while the order of the updates still changes their support for the answer. A matched-history test of final-state sufficiency on graphs, at ICLR 2027.",
-  "abstract": "State tracking asks a model to answer questions about the state that a sequence of updates produces. A multimodal large language model can answer such a question correctly after two different orders of the same updates and still favor the correct answer more under one order than the other. Final-state sufficiency is the requirement that rules this out: once the state is reached, the answer distribution depends on that state alone. We test this requirement with matched histories that add the same two edges to a graph in opposite orders while keeping the final graph, question, valid answers, and text or image presentation fixed. We measure the correct-answer margin, the advantage in log-likelihood of the correct answer over its strongest valid alternative. From its change when the updates are reversed, we subtract the corresponding change for a matched control, a question about a property that the updates leave unchanged. On core graphs ending at the complete graph on four nodes, the margin depends on the update order in all seven checkpoints we tested. Across the two core models, accuracy is perfect under both orders in four conditions, each a combination of model, question type, and graph presentation. In three of the four, the support for the correct answer still depends on the order. For Gemma, this dependence extends to larger graphs across four non-complete graph families. In an interpretability analysis of the two core models, activation patching just before the answer changes the effect of the order. Evaluations of state tracking should therefore compare the support for the correct answer across orders that reach the same state, even when accuracy is perfect.",
-  "author": [
-    {
-      "@type": "Person",
-      "name": "Zixiang Xu",
-      "affiliation": {
-        "@type": "Organization",
-        "name": "University of Southern California"
-      },
-      "@id": "https://xzx34.github.io/#person",
-      "url": "https://xzx34.github.io/",
-      "sameAs": "https://orcid.org/0009-0008-6672-004X"
-    },
-    {
-      "@type": "Person",
-      "name": "Yuyang Peng",
-      "affiliation": {
-        "@type": "Organization",
-        "name": "University of California, Los Angeles"
-      }
-    },
-    {
-      "@type": "Person",
-      "name": "Chenxiao Yu",
-      "affiliation": {
-        "@type": "Organization",
-        "name": "University of Southern California"
-      }
-    },
-    {
-      "@type": "Person",
-      "name": "Jiate Li",
-      "affiliation": {
-        "@type": "Organization",
-        "name": "University of Southern California"
-      }
-    },
-    {
-      "@type": "Person",
-      "name": "Yue Zhao",
-      "affiliation": {
-        "@type": "Organization",
-        "name": "University of Southern California"
-      },
-      "url": "https://viterbi-web.usc.edu/~yzhao010/"
-    }
-  ],
-  "isPartOf": {
-    "@type": "CreativeWork",
-    "name": "International Conference on Learning Representations (ICLR 2027)"
-  },
-  "about": [
-    "state tracking",
-    "multimodal large language models",
-    "vision-language models",
-    "graph reasoning",
-    "final-state sufficiency",
-    "update order",
-    "world-model coherence",
-    "activation patching",
-    "interpretability"
-  ],
-  "keywords": "state tracking, multimodal large language models, vision-language models, graph reasoning, final-state sufficiency, update order, world-model coherence, activation patching, interpretability",
-  "sameAs": "https://openreview.net/forum?id=Dz5eZ0Kjjg",
-  "codeRepository": "https://github.com/xzx34/State-Tracking-MLLM"
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is final-state sufficiency?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Once the state is reached, the model's answer distribution may depend on a history only through that state. Two update histories that reach the same graph must therefore give every valid answer the same likelihood for a question about that graph."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How is this different from prompt-order sensitivity?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Other studies show that changing the order of demonstrations, premises, or answer options can alter model predictions. Here both update orders lead to the same final state, so equal answer likelihoods are required and any difference violates the requirement. The matched control subtracts the effect of sentence order on a property the updates leave unchanged."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Why a margin instead of accuracy?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Accuracy cannot detect a change in answer likelihoods when the correct answer remains ranked first. The correct-answer margin compares the correct complete answer with the valid alternative the model favors most, so it moves even when the top-ranked answer does not."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Which models were tested?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Two core models, Qwen3-VL-8B-Instruct and Gemma-4-12B-it, and five further checkpoints on the same 384 prompts: Qwen3.5-4B, Qwen3.5-9B, Qwen3.8-27B, Gemma-4-E4B, and Gemma-4-26B-A4B. The larger-graph study uses the two core models and Qwen3.5-9B."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What does the code release contain?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Code to generate matched histories as text and images, score every valid answer, run the analyses, and capture and patch hidden states, with a sample of the prompts and scores for the two core models."
-      }
-    }
-  ]
-}
-</script>
-{% include site/head.html css='pages.css' %}
-</head>
-<body>
-{% include site/bar.html %}
-<div class="wrap paper">
-<header>
-  <div class="art" aria-hidden="true"></div>
-  <div class="venues"><span class="venue">ICLR 2027</span><span class="venue secondary">GSR-VLM Workshop @ AAAI 2027</span></div>
-  <h1>Understanding State Tracking in Multimodal LLMs: A Study of <span class="nb">Final-State</span> Sufficiency in Graph Reasoning</h1>
-  <p class="subtitle">A model can answer correctly while its support for the answer depends on how the state was reached.</p>
-  <p class="statusline">Accepted at the International Conference on Learning Representations (ICLR 2027).</p>
-  <p class="authors">
-    <span class="author"><a href="https://xzx34.github.io/">Zixiang Xu</a><sup>1</sup></span>
-    <span class="author">Yuyang Peng<sup>2</sup></span>
-    <span class="author">Chenxiao Yu<sup>1</sup></span>
-    <span class="author">Jiate Li<sup>1</sup></span>
-    <span class="author"><a href="https://viterbi-web.usc.edu/~yzhao010/">Yue Zhao</a><sup>1</sup></span>
-  </p>
-  <p class="legend"><span><sup>1</sup> University of Southern California</span><span><sup>2</sup> University of California, Los Angeles</span></p>
-  <nav class="btns" aria-label="Paper links">
-    <a class="btn" href="https://openreview.net/forum?id=Dz5eZ0Kjjg">{% include site/icon.html name='paper' %}Paper</a>
-    <a class="btn" href="https://github.com/xzx34/State-Tracking-MLLM">{% include site/icon.html name='github' %}Code &amp; Data</a>
-  </nav>
-  <figure>
-    <button type="button" class="shot"><img src="images/matched-histories.png" alt="Two update histories add the same two edges to a graph in opposite orders and reach the same final graph; the model's support for the correct answer is compared across the two histories." width="2000" height="667" decoding="async"></button>
-    <figcaption><strong>Matched-history test of final-state sufficiency.</strong> (a) One initial graph, shown as an image or adjacency matrix, receives the same two edge additions in opposite orders. Dashed colored segments mark absent edges; both histories reach <i>K</i><sub>4</sub>. (b) The degree question and valid answers are shared. The correct-answer margin <i>m</i> is the log-likelihood gap between the correct complete answer and its strongest valid alternative. Final-state sufficiency requires equal margins; the scores shown are schematic. The matched control has the unchanged answer deg(C) = 3.</figcaption>
-  </figure>
-</header>
-<main id="main">
-<section id="key-results">
-  <h2>Key results</h2>
-  <div class="grid">
-    <div class="card"><span class="number">7 / 7</span><strong>checkpoints depend on the order.</strong> <p>On held-out <i>K</i><sub>4</sub> graphs, the joint test rejects equal margins in every checkpoint we score, with a largest Holm-adjusted <i>p</i>-value of 0.027.</p></div>
-    <div class="card"><span class="number">1 of 192</span><strong>pairs change the answer.</strong> <p>Qwen3.8-27B answers 361 of 384 prompts correctly, yet its order effect on shortest-path questions in text is &minus;0.547 (95% CI [&minus;0.766, &minus;0.328]).</p></div>
-    <div class="card"><span class="number">3 of 4</span><strong>perfect-accuracy conditions still depend on the order.</strong> <p>In Qwen3-VL and Gemma, accuracy is perfect under both orders in four conditions; in three, the 95% interval of the order effect excludes zero.</p></div>
-    <div class="card"><span class="number">4</span><strong>larger graph families.</strong> <p>Gemma's order dependence extends to non-complete graphs with 6 and 8 nodes: all seven panels that pass calibration reject equal margins.</p></div>
-  </div>
-</section>
-<section id="abstract">
-  <h2>Abstract</h2>
-  <div class="block abstract"><p>State tracking asks a model to answer questions about the state that a sequence of updates produces. A multimodal large language model can answer such a question correctly after two different orders of the same updates and still favor the correct answer more under one order than the other. Final-state sufficiency is the requirement that rules this out: once the state is reached, the answer distribution depends on that state alone. We test this requirement with matched histories that add the same two edges to a graph in opposite orders while keeping the final graph, question, valid answers, and text or image presentation fixed. We measure the correct-answer margin, the advantage in log-likelihood of the correct answer over its strongest valid alternative. From its change when the updates are reversed, we subtract the corresponding change for a matched control, a question about a property that the updates leave unchanged. On core graphs ending at the complete graph on four nodes, the margin depends on the update order in all seven checkpoints we tested. Across the two core models, accuracy is perfect under both orders in four conditions, each a combination of model, question type, and graph presentation. In three of the four, the support for the correct answer still depends on the order. For Gemma, this dependence extends to larger graphs across four non-complete graph families. In an interpretability analysis of the two core models, activation patching just before the answer changes the effect of the order. Evaluations of state tracking should therefore compare the support for the correct answer across orders that reach the same state, even when accuracy is perfect.</p></div>
-</section>
-<section id="method">
-  <h2>How the test works</h2>
-  <p>Graphs provide a controlled setting because their states and updates can be specified exactly in text or images. They meet the three requirements of the test: two histories that provably reach the same state, a finite set of valid answers that can all be scored, and a matched unchanged property for every property the updates change.</p>
-  <div class="block definition"><strong>Final-state sufficiency.</strong> Once the state is reached, the model's answer distribution may depend on a history only through that state:
-    <span class="formula"><i>G</i>(<i>h</i>) = <i>G</i>(<i>h</i>′) ⟹ <i>P</i>(<i>a</i> | <i>q</i>, <i>h</i>) = <i>P</i>(<i>a</i> | <i>q</i>, <i>h</i>′) for every valid answer <i>a</i>.</span>
-  </div>
-  <ol class="steps">
-    <li><strong>Matched histories.</strong> We take the complete graph on four nodes, <i>K</i><sub>4</sub>, remove two edges that share a node, and add them back in opposite orders, <i>H</i><sub>12</sub> and <i>H</i><sub>21</sub>. The final graph, question, valid answers, and text or image presentation stay fixed; only the two update statements exchange positions.</li>
-    <li><strong>Correct-answer margin.</strong> <span class="formula"><i>m</i>(<i>q</i>, <i>h</i>) = log <i>P</i>(<i>a</i><sup>⋆</sup> | <i>q</i>, <i>h</i>) − max<sub><i>a</i> ≠ <i>a</i><sup>⋆</sup></sub> log <i>P</i>(<i>a</i> | <i>q</i>, <i>h</i>).</span> We score every valid complete answer appended to the prompt; no response is sampled. The margin is positive exactly when the correct answer outranks every valid alternative, and larger values indicate a greater log-likelihood advantage.</li>
-    <li><strong>Matched control.</strong> For a question about an updated property, such as the degree of D, which rises from one to three, we measure the change in margin when the updates are reversed and subtract the corresponding change for a question about an unchanged property, such as the degree of C, which stays three. The result is the control-adjusted order effect <i>E</i>; final-state sufficiency requires it to be zero.</li>
-  </ol>
-</section>
-<section id="results">
-  <article>
-  <h2>Results</h2>
-  <h3>1. Order dependence in all seven checkpoints</h3>
-  <p><strong>The support for the correct answer depends on the order in all seven checkpoints while their answers hardly change.</strong> We reject the joint hypothesis that all four control-adjusted order contrasts are zero after Holm adjustment in every checkpoint, with a largest adjusted <i>p</i>-value of 0.027. Reversing the order changes the top-ranked answer in 12 of 192 pairs for Qwen3-VL and in 4 for Gemma. Which conditions carry the effect, and its direction, differ between checkpoints.</p>
-    <div class="table-wrap" role="region" aria-label="Table 1" tabindex="0">
-      <table class="stats" aria-describedby="table-note">
-        <thead>
-          <tr><th scope="col" rowspan="2">Checkpoint</th><th scope="col" rowspan="2">Correct<small>(of 384 prompts)</small></th><th scope="col" rowspan="2">Both correct<small>(of 192 pairs)</small></th><th scope="col" rowspan="2">Changed<small>(of 192 pairs)</small></th><th scope="col" rowspan="2">Joint test,<br>Holm <i>p</i></th><th scope="colgroup" colspan="2">Text mean <i>E</i></th><th scope="colgroup" colspan="2">Image mean <i>E</i></th></tr>
-          <tr><th scope="col">Degree</th><th scope="col">Path</th><th scope="col">Degree</th><th scope="col">Path</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="rowgroup" colspan="9">Core models</th></tr>
-          <tr><th scope="row">Qwen3-VL-8B</th><td>306</td><td>147</td><td><span class="bar" style="--changed:12"></span>12</td><td>0.000254</td><td><strong>+1.573</strong><sup>†</sup></td><td><strong>−2.167</strong></td><td>−0.208<sup>†</sup></td><td><strong>+1.833</strong></td></tr>
-          <tr><th scope="row" class="gemma">Gemma-4-12B</th><td><strong>366</strong></td><td><strong>181</strong></td><td><span class="bar" style="--changed:4"></span>4</td><td>0.000004</td><td><strong>+0.609</strong><sup>†</sup></td><td><strong>−3.623</strong><sup>†</sup></td><td>+0.150</td><td>−0.412</td></tr>
-        </tbody>
-        <tbody>
-          <tr><th scope="rowgroup" colspan="9">Further checkpoints</th></tr>
-          <tr><th scope="row">Qwen3.5-4B</th><td>253</td><td>116</td><td><span class="bar" style="--changed:21"></span>21</td><td>0.002660</td><td>−0.177<sup>†</sup></td><td><strong>+0.654</strong></td><td>+0.005</td><td>−0.060</td></tr>
-          <tr><th scope="row">Qwen3.5-9B</th><td>230</td><td>110</td><td><span class="bar" style="--changed:10"></span>10</td><td>0.000468</td><td>+0.068<sup>†</sup></td><td>−0.005</td><td>−0.135<sup>†</sup></td><td><strong>−0.926</strong></td></tr>
-          <tr><th scope="row">Qwen3.8-27B</th><td>361</td><td>180</td><td><span class="bar" style="--changed:1"></span><strong>1</strong></td><td>0.002325</td><td>−0.156<sup>†</sup></td><td><strong>−0.547</strong><sup>†</sup></td><td>−0.167</td><td>−0.344</td></tr>
-          <tr><th scope="row" class="gemma">Gemma-4-E4B</th><td>310</td><td>148</td><td><span class="bar" style="--changed:15"></span>15</td><td>0.026536</td><td>+0.354</td><td><strong>+0.677</strong><sup>†</sup></td><td>+0.104</td><td><strong>+1.775</strong></td></tr>
-          <tr><th scope="row" class="gemma">Gemma-4-26B-A4B</th><td>297</td><td>139</td><td><span class="bar" style="--changed:19"></span>19</td><td>0.000170</td><td>+1.643</td><td><strong>−3.172</strong></td><td>+2.038</td><td>+0.238</td></tr>
-        </tbody>
-      </table>
+<section id="example" data-nav="Example">
+  <h2>Example: two orders, one final graph</h2>
+  <div>
+    <p>The prompt gives a graph on the nodes A, C, D, and M and adds the edges between D and A and between D and M. Only the two update sentences exchange positions. Every answer below is correct under both orders, yet the margins differ.</p>
+    <div class="case">
+      <div class="orders"><p><b>History 1</b>Add the edge between D and A.<br>Add the edge between D and M.</p><p><b>History 2</b>Add the edge between D and M.<br>Add the edge between D and A.</p></div>
+      <table><thead><tr><th scope="col">Question about the final graph</th><th scope="col">Answer</th><th scope="col">History 1</th><th scope="col">History 2</th><th scope="col">Change</th></tr></thead>
+      <tbody>
+      <tr><td>What is the shortest-path distance between D and A?</td><td>1</td><td>13.50</td><td>11.56</td><td class="key">−1.94</td></tr>
+      <tr><td>What is the shortest-path distance between A and M?<br><small>Matched control: neither update changes it</small></td><td>1</td><td>11.00</td><td>11.94</td><td class="key">+0.94</td></tr>
+      </tbody></table>
     </div>
-    <p id="table-note" class="note">Answers seldom change with order on held-out core graphs, yet margin equality is rejected in all seven checkpoints. Holm correction applies separately to rows 1–2 and 3–7. Bold <i>E</i> values have 95% intervals excluding zero. † marks all 48 pairs correct in both orders, including controls.</p>
-  </article>
-  <article>
-  <h3>2. A prespecified interaction, positive in both core models</h3>
-  <p><strong>The prespecified interaction is positive in both core models.</strong> This interaction asks whether the gap between the degree and the shortest-path contrast changes when the graph is shown as an image. It is 5.781 (95% CI [3.625, 8.073]) for Qwen3-VL and 3.671 ([2.581, 4.855]) for Gemma, and 21 of 24 matched instances point in that direction in each model. The two models reach it through different conditions: for Gemma, the shortest-path contrast in text, &minus;3.623, is the largest effect of either model. Averaged over two wordings of the updates, the interaction stays above zero in both core models.</p>
-  <figure>
-    <button type="button" class="shot"><img src="images/primary-interaction.png" alt="Both mean interactions are positive, yet only Qwen3-VL's means straddle the equality line." width="2000" height="696" decoding="async"></button>
-    <figcaption>Both mean interactions are positive, yet only Qwen3-VL's means straddle the equality line. Filled dots in (a) mark graphs with positive interactions in both models. In (b), small marks pair each graph's contrasts and labels give mean gaps (degree minus shortest path) in nats. Whiskers show 95% bootstrap intervals.</figcaption>
-  </figure>
-  </article>
-  <article>
-  <h3>3. Beyond the complete graph</h3>
-  <p><strong>Gemma's order dependence extends to larger graphs from four families.</strong> Seven panels pass calibration, comprising 224 held-out graph clusters: component bridging, cycle closure, and the symmetry-breaking chord at both <i>n</i> = 6 and <i>n</i> = 8, together with hub attachment at <i>n</i> = 6. All seven reject the joint equality after Holm correction over all 30 prespecified comparisons, with a largest adjusted <i>p</i>-value of 8.9 × 10<sup>−4</sup>. Applied to one condition at a time, the interval for shortest-path questions on images lies below zero in 18 of the 21 passing cases across three checkpoints: 5 of 5 for Qwen3-VL, 7 of 8 for Gemma, and 6 of 8 for Qwen3.5-9B.</p>
-  <figure>
-    <button type="button" class="shot"><img src="images/larger-graphs.png" alt="With image input, Gemma's shortest-path contrast is negative for every variant of the eight-node cycle and of the chord graphs at both sizes." width="2000" height="696" decoding="async"></button>
-    <figcaption>With image input, Gemma's shortest-path contrast is negative for every variant of the eight-node cycle and of the chord graphs at both sizes. Gray numbers mark pointwise 95% graph-cluster bootstrap intervals containing zero. Each row's four strips show the same 32 variants sorted by image shortest-path contrast.</figcaption>
-  </figure>
-  </article>
-  <article>
-  <h3>4. Telling the model the final graph</h3>
-  <p><strong>A correct final-state description reduces the one-update contrast in three of four comparisons.</strong> In a separate comparison with one update, one instruction changes the graph and the other requests an edge that is already there; both end at the same graph. Adding a correct text or image description of the final graph reduces this contrast for Qwen3-VL with either format and for Gemma with an image. A stale image leaves a larger contrast than the correct image in both core models.</p>
-  <figure>
-    <button type="button" class="shot"><img src="images/final-state-descriptions.png" alt="Correct images reduce the one-update contrast in both models, and correct text does so in Qwen3-VL." width="2000" height="656" decoding="async"></button>
-    <figcaption>Correct images reduce the one-update contrast in both models, and correct text does so in Qwen3-VL. Dots show the contrast of each of the 24 instances in nats. Arrows connect signed means. Filled circles mark supported reductions in absolute means, with whiskers showing paired 95% bootstrap intervals.</figcaption>
-  </figure>
-  </article>
-  <article>
-  <h3>5. Where the order effect can be changed</h3>
-  <p><strong>Activation patching changes the contrast just before the answer and leaves it unchanged at the second update.</strong> Relational agreement between the two core models just before the answer is close to zero: the mean Spearman correlation is .060 for text and &minus;.024 for images. Replacing hidden states with those from the opposite history then changes the contrast at the pre-answer position, reaching about .96 of the observed interaction for Qwen3-VL and .80 for Gemma at full replacement, while the effects at the second-update span lie between &minus;.009 and .005. States from other questions and other graph instances have an influence before the answer as well.</p>
-  <figure>
-    <button type="button" class="shot"><img src="images/activation-patching.png" alt="Stronger patching increases the pre-answer effect while the second-update effect stays near zero." width="2000" height="705" decoding="async"></button>
-    <figcaption>Stronger patching increases the pre-answer effect while the second-update effect stays near zero. Each point pairs the two effects at the same strength, in units of the model's observed interaction. Green bands mark the equivalence range at full replacement.</figcaption>
-  </figure>
-  </article>
-</section>
-<section id="evaluation">
-  <h2>What this means for evaluation</h2>
-  <div class="grid evaluation">
-    <div class="card"><strong>Compare support, not only accuracy.</strong> <p>Evaluations of state tracking should compare the support for the correct answer across orders that reach the same state, even when accuracy is perfect.</p></div>
-    <div class="card"><strong>Present two orders with the same outcome.</strong> <p>A benchmark with updates can present two orders that lead to the same outcome and compare the support for the correct answer.</p></div>
-    <div class="card"><strong>Keep an explicit record of the state.</strong> <p>With one update, describing the final graph reduced the contrast in most of our comparisons, so a system that receives many updates can keep an explicit record of the current state.</p></div>
+    <p class="note">Correct-answer margins of Gemma-4-12B-it in nats, from the scores released with the code. Final-state sufficiency requires both changes to be zero.</p>
   </div>
-  <p>The test applies to any task with two histories that provably reach the same state, a finite set of scorable valid answers, and a matched unchanged property for each updated one.</p>
 </section>
-<section id="faq">
-  <h2>FAQ</h2>
-  <details><summary>What is final-state sufficiency?</summary><div class="ans"><p>Once the state is reached, the model's answer distribution may depend on a history only through that state. Two update histories that reach the same graph must therefore give every valid answer the same likelihood for a question about that graph.</p></div></details>
-  <details><summary>How is this different from prompt-order sensitivity?</summary><div class="ans"><p>Other studies show that changing the order of demonstrations, premises, or answer options can alter model predictions. Here both update orders lead to the same final state, so equal answer likelihoods are required and any difference violates the requirement. The matched control subtracts the effect of sentence order on a property the updates leave unchanged.</p></div></details>
-  <details><summary>Why a margin instead of accuracy?</summary><div class="ans"><p>Accuracy cannot detect a change in answer likelihoods when the correct answer remains ranked first. The correct-answer margin compares the correct complete answer with the valid alternative the model favors most, so it moves even when the top-ranked answer does not.</p></div></details>
-  <details><summary>Which models were tested?</summary><div class="ans"><p>Two core models, Qwen3-VL-8B-Instruct and Gemma-4-12B-it, and five further checkpoints on the same 384 prompts: Qwen3.5-4B, Qwen3.5-9B, Qwen3.8-27B, Gemma-4-E4B, and Gemma-4-26B-A4B. The larger-graph study uses the two core models and Qwen3.5-9B.</p></div></details>
-  <details><summary>What does the code release contain?</summary><div class="ans"><p>Code to generate matched histories as text and images, score every valid answer, run the analyses, and capture and patch hidden states, with a sample of the prompts and scores for the two core models.</p></div></details>
+<section id="method" data-nav="Method">
+  <h2>Method: testing <span class="nb">final-state</span> sufficiency</h2>
+  <div>
+    <p><strong>Final-state sufficiency</strong> is a requirement on state tracking: once the final state is reached, a model’s answer distribution may depend on the history only through that state. For two histories <i>h</i> and <i>h</i>′ that reach the same graph, every candidate answer <i>a</i> to a question <i>q</i> must have the same likelihood.</p>
+    <p class="formula"><i>G</i>(<i>h</i>) = <i>G</i>(<i>h</i>′) &nbsp;⟹&nbsp; <i>P</i>(<i>a</i> | <i>q</i>, <i>h</i>) = <i>P</i>(<i>a</i> | <i>q</i>, <i>h</i>′)</p>
+    <ol class="steps">
+      <li><strong>Matched histories.</strong> We take the complete graph on four nodes, <i>K</i><sub>4</sub>, remove two edges that share a node, and restore them in opposite orders while keeping the final graph, question, candidate answers, and input modality fixed.</li>
+      <li><strong>Correct-answer margin.</strong> We score every candidate answer and take the log-likelihood difference between the correct answer and its strongest alternative. The margin is positive exactly when the correct answer outranks every other candidate answer, and larger values indicate a greater log-likelihood advantage.</li>
+      <li><strong>Matched control.</strong> For a question about an updated property, we measure the change in margin when the updates are reversed and subtract the change for a question about an unchanged property. This removes the effect of sentence order that is common to both questions.</li>
+    </ol>
+    <p>The test applies to any task with two histories that provably reach the same state, a finite set of candidate answers that can all be scored, and a matched unchanged property for every property the updates change.</p>
+  </div>
 </section>
-<section id="cite">
-  <div class="bibhead"><h2>Citation</h2><button class="copy" type="button">Copy</button></div>
-  <pre><code id="bibtex">@inproceedings{xu2027understanding,
-  title     = {Understanding State Tracking in Multimodal {LLMs}: A Study of Final-State Sufficiency in Graph Reasoning},
-  author    = {Xu, Zixiang and Peng, Yuyang and Yu, Chenxiao and Li, Jiate and Zhao, Yue},
-  booktitle = {International Conference on Learning Representations (ICLR)},
-  year      = {2027}
-}</code></pre>
+<section id="results" data-nav="Results">
+  <h2>Results</h2>
+  <div><p>Two models are analyzed in detail, Qwen3-VL-8B-Instruct and Gemma-4-12B-it. Five further models are scored on the same 384 prompts, which form 192 matched pairs: Qwen3.5-4B, Qwen3.5-9B, Qwen3.8-27B, Gemma-4-E4B, and Gemma-4-26B-A4B. Each graph is presented as text and as an image, with questions about degree and shortest path.</p></div>
+  <article><h3>Does the order of updates matter when the final state is the same?</h3><div>
+    <p><b>Yes, in all seven models.</b> The correct-answer margin depends on the update order, although the most likely answer rarely changes. After Holm adjustment we reject the joint hypothesis that all four control-adjusted order contrasts are zero in every model, with a maximum adjusted p-value of 0.027.</p>
+    <div class="scroll"><table class="dense"><caption>Accuracy, changed answers, and control-adjusted order contrasts</caption>
+      <thead><tr><th scope="col" rowspan="2">Model</th><th scope="col" rowspan="2">Correct<br>of 384</th><th scope="col" rowspan="2">Changed<br>of 192</th><th scope="col" rowspan="2">Joint test<br>Holm p</th><th scope="colgroup" colspan="2">Text</th><th scope="colgroup" colspan="2">Image</th></tr>
+      <tr><th scope="col">Degree</th><th scope="col">Path</th><th scope="col">Degree</th><th scope="col">Path</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Qwen3-VL-8B</th><td>306</td><td>12</td><td>0.000254</td><td><b>+1.573</b>†</td><td><b>−2.167</b></td><td>−0.208†</td><td><b>+1.833</b></td></tr>
+      <tr><th scope="row">Gemma-4-12B</th><td>366</td><td>4</td><td>0.000004</td><td><b>+0.609</b>†</td><td><b>−3.623</b>†</td><td>+0.150</td><td>−0.412</td></tr>
+      <tr><th scope="row">Qwen3.5-4B</th><td>253</td><td>21</td><td>0.002660</td><td>−0.177†</td><td><b>+0.654</b></td><td>+0.005</td><td>−0.060</td></tr>
+      <tr><th scope="row">Qwen3.5-9B</th><td>230</td><td>10</td><td>0.000468</td><td>+0.068†</td><td>−0.005</td><td>−0.135†</td><td><b>−0.926</b></td></tr>
+      <tr><th scope="row">Qwen3.8-27B</th><td>361</td><td>1</td><td>0.002325</td><td>−0.156†</td><td><b>−0.547</b>†</td><td>−0.167</td><td>−0.344</td></tr>
+      <tr><th scope="row">Gemma-4-E4B</th><td>310</td><td>15</td><td>0.026536</td><td>+0.354</td><td><b>+0.677</b>†</td><td>+0.104</td><td><b>+1.775</b></td></tr>
+      <tr><th scope="row">Gemma-4-26B-A4B</th><td>297</td><td>19</td><td>0.000170</td><td>+1.643</td><td><b>−3.172</b></td><td>+2.038</td><td>+0.238</td></tr>
+      </tbody></table></div>
+    <p class="note">Bold contrasts have 95% intervals excluding zero. † marks conditions in which all 48 pairs, including the controls, are answered correctly in both orders.</p>
+  </div></article>
+  <article><h3>Can a model with perfect accuracy still depend on the order?</h3><div>
+    <p><b>Yes.</b> Across the two core models, accuracy is perfect under both orders in four of the eight combinations of model, question type, and modality, and in three of those four the margin still depends on the order. Qwen3.8-27B answers 361 of 384 prompts correctly and changes its answer in only 1 of 192 pairs. On shortest-path questions in text, all its answers are correct under both orders, yet the control-adjusted order contrast is −0.547 with a 95% interval of [−0.766, −0.328].</p>
+  </div></article>
+  <article><h3>Does it matter whether the graph is given as text or as an image?</h3><div>
+    <p><b>Yes, in both core models.</b> The prespecified interaction asks whether the input modality changes the difference between the order contrasts for degree and for shortest path. It is 5.781 (95% CI [3.625, 8.073]) for Qwen3-VL and 3.671 ([2.581, 4.855]) for Gemma, and positive in 21 of the 24 instances for each model. The conditions that produce it differ: for Gemma, the shortest-path contrast in text, −3.623, is the largest effect in absolute value across both models. Averaged over two wordings of the updates, the interaction stays positive in both.</p>
+    <figure>{% include paper/shot.html src="images/primary-interaction.webp" height=695 alt="Interaction of both core models for 24 graph instances, and their control-adjusted contrasts for degree and shortest path under text and image input." %}
+      <figcaption>Both mean interactions are positive. In (b), the mean for text lies above the line of equality in both models, whereas the mean for images lies below it only for Qwen3-VL. Whiskers show 95% bootstrap intervals.</figcaption></figure>
+  </div></article>
+  <article><h3>Does the order effect extend to larger graphs?</h3><div>
+    <p><b>For Gemma, to graphs from four families.</b> Seven configurations with six or eight nodes pass the competence screening, comprising 224 held-out instances. In all seven, the joint null hypothesis is rejected after Holm correction over all 30 prespecified comparisons, with a maximum adjusted p-value of 8.9 × 10<sup>−4</sup>. Every configuration of the two Qwen models fell below a screening threshold in at least one condition. When the screening is applied to one condition at a time, 18 of the 21 passing conditions with shortest-path questions on images have a contrast whose interval lies below zero, across all three models.</p>
+    <figure>{% include paper/shot.html src="images/larger-graphs.webp" height=695 alt="Control-adjusted order contrasts of Gemma for bridge, cycle, chord and hub graphs with six and eight nodes, for shortest-path and degree questions." %}
+      <figcaption>With image input, Gemma’s shortest-path contrast is negative for every instance of the eight-node cycle and of the chord graphs at both sizes. Gray numbers mark means whose 95% interval contains zero.</figcaption></figure>
+  </div></article>
+  <article><h3>Does it help to describe the final graph to the model?</h3><div>
+    <p><b>In three of four comparisons.</b> In a separate experiment with one update, adding a correct description of the final graph reduces the contrast between two histories that reach this graph, for Qwen3-VL with a text or an image description and for Gemma with an image. A stale image leaves a larger contrast than the correct image in both core models. This diagnostic does not test whether an explicit final state removes the order dependence of the core study.</p>
+    <figure>{% include paper/shot.html src="images/final-state-descriptions.webp" height=655 alt="One-update contrasts of Qwen3-VL and Gemma without a description, with a correct text or image description, and with a stale image." %}
+      <figcaption>Dots show the contrast of each of the 24 instances in nats. Arrows connect signed means. Filled circles mark supported reductions in the absolute value of the mean, with whiskers showing paired 95% bootstrap intervals.</figcaption></figure>
+  </div></article>
+  <article><h3>Where in the model can the order effect be changed?</h3><div>
+    <p><b>At the final token of the prompt.</b> Activation patching replaces hidden states with those from the opposite history. At the final token of the prompt, it transfers 80% to 96% of the prespecified interaction from one history to the other. At the tokens of the second update, it leaves the interaction unchanged, with normalized effects between −.009 and .005. Hidden states from other questions and graph instances also change the interaction at the final token, so the influence does not meet the prespecified selectivity criterion.</p>
+    <figure>{% include paper/shot.html src="images/activation-patching.webp" height=705 alt="Effect of activation patching at the pre-answer position and at the second update for four patching strengths, both models and both directions." %}
+      <figcaption>The pre-answer effect increases with patching strength, whereas the second-update effect remains close to zero. Each point pairs the two effects at the same strength, in units of the model’s observed interaction. Green bands mark the equivalence range at full strength.</figcaption></figure>
+  </div></article>
+  <article><h3>How should state tracking be evaluated?</h3><div>
+    <p><b>By comparing margins as well as accuracy.</b> Evaluations of state tracking should compare the correct-answer margin across orders that reach the same state, even when accuracy is perfect. A benchmark with updates can present two orders that lead to the same outcome. Describing the final graph reduced the one-update contrast in most of our comparisons, so a system that receives many updates can keep an explicit record of the current state.</p>
+  </div></article>
 </section>
-</main>
-</div>
-
-<footer class="foot">
-  <div class="wrap foot__in"><p>State Tracking in Multimodal LLMs · ICLR 2027</p></div>
-  {% include site/meadow.html %}
-</footer>
-{% include site/scripts.html js='pages.js' %}
-</body>
-</html>
+<section id="comparison" data-nav="Comparison">
+  <h2>Comparison with related evaluations</h2>
+  <article><h3>How is this different from <span class="nb">prompt-order</span> sensitivity?</h3><div>
+    <p>Language-model predictions change with the order of <a href="https://aclanthology.org/2022.acl-long.556/">demonstrations</a> and <a href="https://aclanthology.org/2024.findings-naacl.130/">answer options</a>, and <a href="https://arxiv.org/abs/2410.16983">multimodal LLMs</a> show similar sensitivity. Those manipulations rearrange static content, whereas our matched histories pass through different intermediate states before reaching the same final state. <a href="https://proceedings.mlr.press/v235/chen24i.html">Premise reordering (Chen et al., 2024)</a> is the closest manipulation. In our test the final graph is identical under both orders, so any difference in answer likelihoods violates final-state sufficiency; the margin registers a change even when the most likely answer remains the same; and the matched control cancels an effect of sentence order common to both questions.</p>
+  </div></article>
+  <article><h3>State-tracking benchmarks</h3><div>
+    <p>Benchmarks such as <a href="https://aclanthology.org/2023.acl-long.213/">entity tracking (Kim and Schuster, 2023)</a> and <a href="https://proceedings.mlr.press/v306/cohen26d.html">MET-Bench (Cohen and Mooney, 2026)</a> evaluate whether a model recovers the state produced by a sequence of changes. Final-state sufficiency adds a requirement to this line of work: the answer distribution of a model must depend on the update history only through the final state.</p>
+  </div></article>
+  <article><h3>World-model coherence</h3><div>
+    <p><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/2f6a6317bada76b26a4f61bb70a7db59-Abstract-Conference.html">Vafa et al. (2024)</a> test a related notion by comparing the continuations a model accepts after two histories that reach the same state. We measure whether the margin of multimodal LLMs is equal under both orders. Graphs make this comparison exact because adding the same two edges in either order provably yields the same graph.</p>
+  </div></article>
+  <article><h3>What was not tested</h3><div>
+    <p>The study covers edge additions on graphs given as text or as images. Updates and questions remain textual in both cases. The prespecified breadth criterion for larger graphs, order dependence in at least three of five graph families, each in at least two models and at both sizes, was not met.</p>
+  </div></article>
+</section>

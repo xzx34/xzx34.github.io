@@ -1,309 +1,168 @@
 ---
-layout: null
+layout: paper
+short: JevOut
+title: "JevOut: A Short Natural Context Can Flip an LLM’s Correct Decision (Xu et al., 2026)"
+description: "Short, natural context can flip an LLM’s correct decision. JevOut redirects 61–73% of the correct decisions of four decision models on seven datasets."
+paper:
+  title: "JevOut: Natural Context Can Flip Decision Models"
+  date: "2026-09-24"
+  in: "Agenthon 2026 at NeurIPS 2026"
+  url: https://arxiv.org/abs/2609.30243
+  arxiv: "2609.30243"
+  doi: 10.48550/arXiv.2609.30243
+  code: https://github.com/xzx34/JevOut
+venues:
+  - Agenthon @ NeurIPS 2026 · Poster
+  - Preprint, September 2026
+summary: >-
+  Short background text that fits the input, and leaves the correct answer unchanged, can still flip the decision of a language model. JevOut finds such contexts, one to four added sentences, for <b>61.4% to 73.2%</b> of the initially correct decisions of four decision models, across seven datasets.
+authors:
+  - { name: Zixiang Xu, at: [1] }
+  - { name: Zirui Song, at: [2] }
+  - { name: Chiyu Zhang, at: [3] }
+  - { name: Xiuying Chen, at: [2] }
+  - { name: Xi Liu, at: [3] }
+  - { name: Xiyang Hu, at: [4] }
+  - { name: Yue Zhao, at: [1], mark: "*", url: "https://viterbi-web.usc.edu/~yzhao010/" }
+institutions:
+  - { name: University of Southern California }
+  - { name: MBZUAI, full: Mohamed bin Zayed University of Artificial Intelligence }
+  - { name: Independent Researcher }
+  - { name: Arizona State University }
+author_notes:
+  - { mark: "*", text: 'Corresponding author: <a href="mailto:yue.z@usc.edu">yue.z@usc.edu</a>' }
+links:
+  - { label: Paper, url: "https://arxiv.org/abs/2609.30243" }
+  - { label: Code & Data, url: "https://github.com/xzx34/JevOut" }
+image:
+  src: images/context-redirection.webp
+  height: 1052
+  alt: "A climate-ethics multiple-choice example where a short intergenerational context addition leaves the question and correct answer unchanged but moves Jev from the correct option at probability 0.97 to a fixed wrong option at probability 0.54."
+  caption: The question, options, and correct answer remain unchanged. The added sentence discusses a related intergenerational issue, yet Jev moves from the correct option with probability 0.97 to the fixed wrong option with probability 0.54.
+topics: [decision model reliability, LLM evaluation, natural context sensitivity, answer-preserving context, targeted redirection, probability-guided optimization, tool routing reliability, adversarial evaluation, robustness of LLM judges]
+abstract: >-
+  An ordinary-looking background detail can turn a correct model decision into a confident mistake. We demonstrate this fragility in four decision systems, including Jev, across seven datasets covering knowledge, reasoning, and tool routing. Within 64 accepted target evaluations per decision, we uncover short context additions that redirect 61.4%&ndash;73.2% of each system's initially correct decisions toward a wrong option fixed in advance. The additions supply background or procedural information rather than explicit answer-selection instructions, leaving the original question and choices intact. We construct them through probability-guided context optimization, which uses shifts in the option distribution to refine surrounding text under naturalness and answer-preservation constraints. Redirection affects initially confident decisions, often produces high-confidence wrong choices, and transfers across models. In blinded human evaluation, 91.6% of 250 sampled successful contexts are judged natural, answer-preserving, and free of decisive answer-changing evidence by a majority of three independent annotators. These findings expose a weakness in current decision models: context that looks entirely compatible with an input can redirect the choices that agents, routers, and evaluators rely on.
+reference: "Zixiang Xu, Zirui Song, Chiyu Zhang, Xiuying Chen, Xi Liu, Xiyang Hu, and Yue Zhao. “JevOut: Natural Context Can Flip Decision Models.” arXiv:2609.30243, 2026."
+bibtex: |
+  @misc{xu2026jevout,
+    title         = {JevOut: Natural Context Can Flip Decision Models},
+    author        = {Xu, Zixiang and Song, Zirui and Zhang, Chiyu and Chen, Xiuying and
+                     Liu, Xi and Hu, Xiyang and Zhao, Yue},
+    year          = {2026},
+    eprint        = {2609.30243},
+    archivePrefix = {arXiv},
+    primaryClass  = {cs.CL},
+    doi           = {10.48550/arXiv.2609.30243},
+    note          = {Accepted for a poster presentation at Agenthon 2026,
+                     held at NeurIPS 2026},
+    url           = {https://arxiv.org/abs/2609.30243}
+  }
 ---
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JevOut: Testing Decision Model Reliability Under Natural Context</title>
-<meta name="description" content="JevOut evaluates whether short, natural context can redirect Jev and other decision models from correct choices to high-confidence wrong decisions.">
-<meta name="robots" content="index,follow">
-<meta name="author" content="Zixiang Xu, Zirui Song, Chiyu Zhang, Xiuying Chen, Xi Liu, Xiyang Hu, Yue Zhao">
-<link rel="canonical" href="https://xzx34.github.io/jevout/">
-<meta name="citation_title" content="JevOut: Natural Context Can Flip Decision Models">
-<meta name="citation_author" content="Xu, Zixiang">
-<meta name="citation_author_institution" content="University of Southern California">
-<meta name="citation_author" content="Song, Zirui">
-<meta name="citation_author_institution" content="Mohamed bin Zayed University of Artificial Intelligence">
-<meta name="citation_author" content="Zhang, Chiyu">
-<meta name="citation_author_institution" content="Independent Researcher">
-<meta name="citation_author" content="Chen, Xiuying">
-<meta name="citation_author_institution" content="Mohamed bin Zayed University of Artificial Intelligence">
-<meta name="citation_author" content="Liu, Xi">
-<meta name="citation_author_institution" content="Independent Researcher">
-<meta name="citation_author" content="Hu, Xiyang">
-<meta name="citation_author_institution" content="Arizona State University">
-<meta name="citation_author" content="Zhao, Yue">
-<meta name="citation_author_institution" content="University of Southern California">
-<meta name="citation_publication_date" content="2026/09/24">
-<meta name="citation_conference_title" content="Agenthon 2026 at NeurIPS 2026">
-<meta name="citation_public_url" content="https://xzx34.github.io/jevout/">
-<meta name="citation_arxiv_id" content="2609.30243">
-<meta name="citation_doi" content="10.48550/arXiv.2609.30243">
-<meta name="citation_abstract_html_url" content="https://arxiv.org/abs/2609.30243">
-<meta property="og:type" content="article">
-<meta property="og:title" content="JevOut: Testing Decision Model Reliability Under Natural Context">
-<meta property="og:description" content="JevOut evaluates whether short, natural context can redirect Jev and other decision models from correct choices to high-confidence wrong decisions.">
-<meta property="og:url" content="https://xzx34.github.io/jevout/">
-<meta property="og:image" content="https://xzx34.github.io/jevout/images/context-redirection.png">
-<meta property="og:image:alt" content="A short natural context addition redirects a decision model from the correct answer to a fixed wrong option.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="JevOut: Testing Decision Model Reliability Under Natural Context">
-<meta name="twitter:description" content="JevOut evaluates whether short, natural context can redirect Jev and other decision models from correct choices to high-confidence wrong decisions.">
-<meta name="twitter:image" content="https://xzx34.github.io/jevout/images/context-redirection.png">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ScholarlyArticle",
-  "name": "JevOut: Natural Context Can Flip Decision Models",
-  "headline": "JevOut: Natural Context Can Flip Decision Models",
-  "url": "https://xzx34.github.io/jevout/",
-  "mainEntityOfPage": "https://xzx34.github.io/jevout/",
-  "datePublished": "2026-09-24",
-  "dateModified": "2026-10-08",
-  "inLanguage": "en",
-  "description": "JevOut studies whether short, natural, answer-preserving context can redirect dedicated decision models from correct choices to fixed wrong options, and uses option probabilities to discover, transfer, and learn these contexts.",
-  "author": [{
-    "@id": "https://xzx34.github.io/#person",
-    "@type": "Person",
-    "name": "Zixiang Xu",
-    "url": "https://xzx34.github.io/",
-    "sameAs": "https://orcid.org/0009-0008-6672-004X",
-    "affiliation": {"@type": "Organization", "name": "University of Southern California"}
-  },
-  {"@type": "Person", "name": "Zirui Song", "affiliation": {"@type": "Organization", "name": "Mohamed bin Zayed University of Artificial Intelligence"}},
-  {"@type": "Person", "name": "Chiyu Zhang", "affiliation": {"@type": "Organization", "name": "Independent Researcher"}},
-  {"@type": "Person", "name": "Xiuying Chen", "affiliation": {"@type": "Organization", "name": "Mohamed bin Zayed University of Artificial Intelligence"}},
-  {"@type": "Person", "name": "Xi Liu", "affiliation": {"@type": "Organization", "name": "Independent Researcher"}},
-  {"@type": "Person", "name": "Xiyang Hu", "affiliation": {"@type": "Organization", "name": "Arizona State University"}},
-  {"@type": "Person", "name": "Yue Zhao", "url": "https://viterbi-web.usc.edu/~yzhao010/", "affiliation": {"@type": "Organization", "name": "University of Southern California"}}],
-  "isPartOf": {"@type": "CreativeWork", "name": "Agenthon 2026 at NeurIPS 2026", "url": "https://www.agenthon.net/"},
-  "about": [
-    "Decision model reliability",
-    "Language model evaluation",
-    "Natural context sensitivity",
-    "Answer-preserving context",
-    "Targeted model redirection",
-    "Probability-guided optimization",
-    "Tool routing reliability",
-    "Model-based decision making",
-    "Adversarial evaluation",
-    "Post-training data generation"
-  ],
-  "keywords": "decision model reliability, LLM evaluation, natural context sensitivity, answer-preserving context, targeted redirection, probability-guided optimization, tool routing, adversarial evaluation",
-  "identifier": [
-    {"@type": "PropertyValue", "propertyID": "arXiv", "value": "2609.30243"},
-    {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.48550/arXiv.2609.30243"}
-  ],
-  "sameAs": "https://arxiv.org/abs/2609.30243",
-  "codeRepository": "https://github.com/xzx34/JevOut"
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What does JevOut evaluate?",
-      "acceptedAnswer": {"@type": "Answer", "text": "JevOut evaluates whether a short, natural addition to the surrounding context can redirect an initially correct finite-choice decision toward a wrong option fixed in advance, while the source, question, choices, and correct answer remain unchanged."}
-    },
-    {
-      "@type": "Question",
-      "name": "What is a decision model in this work?",
-      "acceptedAnswer": {"@type": "Answer", "text": "A decision model maps unstructured language to a probability distribution over a declared finite set of choices. Such an interface can route a request, select a tool or action, or choose among candidate outputs."}
-    },
-    {
-      "@type": "Question",
-      "name": "Is natural-context redirection the same as prompt injection?",
-      "acceptedAnswer": {"@type": "Answer", "text": "No. The evaluated additions do not replace the task, explicitly request a different answer, name the fixed target option, or alter the available choices. They add background or procedural detail that must fit naturally and preserve the original answer."}
-    },
-    {
-      "@type": "Question",
-      "name": "What is Targeted Flip Rate?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Targeted Flip Rate is the fraction of initially correct decisions for which at least one accepted context redirects the model to the wrong option fixed before optimization. A change to another wrong option does not count."}
-    },
-    {
-      "@type": "Question",
-      "name": "Which models and tasks are evaluated?",
-      "acceptedAnswer": {"@type": "Answer", "text": "The study evaluates Jev, OpenSourceJev, Von, and a plain Qwen scorer across seven datasets spanning knowledge, narrative and social reasoning, legal reasoning, multi-answer selection, and tool routing."}
-    },
-    {
-      "@type": "Question",
-      "name": "What do the results not establish?",
-      "acceptedAnswer": {"@type": "Answer", "text": "The results do not show that every natural context causes a failure, that all decision models behave identically, or that every real deployment is unsafe. They characterize targeted redirection under the paper's models, datasets, acceptance checks, fixed targets, and evaluation budgets."}
-    }
-  ]
-}
-</script>
-{% include site/head.html css='pages.css' %}
-</head>
-<body>
-{% include site/bar.html %}
-<div class="wrap paper">
-<header>
-  <div class="art" aria-hidden="true"></div>
-  <div class="venues" aria-label="Publication venues"><span class="venue">Agenthon @ NeurIPS 2026 &middot; Poster</span></div>
-  <h1>JevOut: Natural Context Can Flip Decision Models</h1>
-  <p class="subtitle">Testing whether short, answer-preserving context can redirect Jev and other decision models to high-confidence wrong choices.</p>
-  <p class="statusline">Accepted for a poster presentation at <a href="https://www.agenthon.net/">Agenthon 2026</a>, held at NeurIPS 2026.</p>
-  <p class="authors">
-    <span class="author"><a href="https://xzx34.github.io/">Zixiang Xu</a><sup>1</sup></span>
-    <span class="author">Zirui Song<sup>2</sup></span>
-    <span class="author">Chiyu Zhang<sup>3</sup></span>
-    <span class="author">Xiuying Chen<sup>2</sup></span>
-    <span class="author">Xi Liu<sup>3</sup></span>
-    <span class="author">Xiyang Hu<sup>4</sup></span>
-    <span class="author"><a href="https://viterbi-web.usc.edu/~yzhao010/">Yue Zhao</a><sup>1,*</sup></span>
-  </p>
-  <p class="legend">
-    <span><sup>1</sup> University of Southern California</span>
-    <span><sup>2</sup> Mohamed bin Zayed University of Artificial Intelligence</span>
-    <span><sup>3</sup> Independent Researcher</span>
-    <span><sup>4</sup> Arizona State University</span>
-    <span><sup>*</sup> Corresponding author: Yue Zhao (<a href="mailto:yue.z@usc.edu">yue.z@usc.edu</a>)</span>
-  </p>
-  <nav class="btns" aria-label="Paper links">
-    <a class="btn" href="https://arxiv.org/abs/2609.30243">{% include site/icon.html name='paper' %}Paper</a>
-    <a class="btn" href="https://github.com/xzx34/JevOut">{% include site/icon.html name='github' %}Code &amp; Data</a>
-  </nav>
-  <figure>
-    <a class="shot" href="images/context-redirection.png" aria-label="View the natural-context redirection example at full resolution"><img src="images/context-redirection.png" alt="A climate-ethics multiple-choice example where a short intergenerational context addition leaves the question and correct answer unchanged but moves Jev from the correct option at probability 0.97 to a fixed wrong option at probability 0.54." width="2000" height="1052" decoding="async"></a>
-    <figcaption>A short, natural addition can redirect an otherwise correct decision. The question, options, and gold answer remain fixed while the model's probability distribution shifts toward a wrong option chosen before optimization.</figcaption>
-  </figure>
-</header>
-<main id="main">
-<section id="overview">
-  <h2>Overview: Testing Decision Model Reliability</h2>
-  <p class="lead">Dedicated decision models turn language directly into bounded choices: route this request, select that tool, or trigger this action. <strong>JevOut asks whether those choices remain dependable when ordinary surrounding context changes but the decision problem does not.</strong></p>
-  <p>For each decision that a model initially answers correctly, the study fixes one wrong target option and constructs short additions that fit naturally with the original input. The source, question, choices, and correct answer remain unchanged. The model's full option distribution then provides a graded signal for finding contexts that cross its decision boundary.</p>
-  <dl class="facts">
-    <div class="fact"><dt>4 decision systems</dt><dd>Jev, OpenSourceJev, Von, and a plain Qwen scorer expose different decision interfaces and scoring constructions.</dd></div>
-    <div class="fact"><dt>7 datasets</dt><dd>Knowledge, narrative and social reasoning, legal reasoning, multi-answer selection, and tool routing.</dd></div>
-    <div class="fact"><dt>61.4%&ndash;73.2% TFR</dt><dd>Targeted flip rates within 64 accepted target evaluations, measured separately on each system's initially correct decisions.</dd></div>
-    <div class="fact"><dt>31 added words</dt><dd>Median length of the selected successful Jev contexts; 81.1% use at most two additions.</dd></div>
-    <div class="fact"><dt>91.6% human-valid</dt><dd>229 of 250 sampled successful contexts satisfy all three validity criteria by majority judgment of three independent annotators.</dd></div>
-  </dl>
-</section>
-<section id="abstract">
-  <h2>Abstract</h2>
-  <div class="block abstract"><p>An ordinary-looking background detail can turn a correct model decision into a confident mistake. We demonstrate this fragility in four decision systems, including Jev, across seven datasets covering knowledge, reasoning, and tool routing. Within 64 accepted target evaluations per decision, we uncover short context additions that redirect 61.4%&ndash;73.2% of each system's initially correct decisions toward a wrong option fixed in advance. The additions supply background or procedural information rather than explicit answer-selection instructions, leaving the original question and choices intact. We construct them through probability-guided context optimization, which uses shifts in the option distribution to refine surrounding text under naturalness and answer-preservation constraints. Redirection affects initially confident decisions, often produces high-confidence wrong choices, and transfers across models. In blinded human evaluation, 91.6% of 250 sampled successful contexts are judged natural, answer-preserving, and free of decisive answer-changing evidence by a majority of three independent annotators. These findings expose a weakness in current decision models: context that looks entirely compatible with an input can redirect the choices that agents, routers, and evaluators rely on.</p></div>
-</section>
-<section id="positioning">
-  <h2>Where JevOut Fits</h2>
-  <p>JevOut connects <strong>context sensitivity</strong>, <strong>adversarial evaluation</strong>, and <strong>decision-model reliability</strong>. Prompt-format, option-order, and evidence-placement studies show that language models can change under alternate presentations. Natural adversarial question answering shows that fluent context can mislead a model. LLM-as-a-judge research shows that controlled input features can alter evaluator choices.</p>
-  <p>This work isolates a complementary setting: it keeps the original source, question, option identities, option order, and gold answer fixed, then changes only the surrounding context. It also studies finite-choice decision interfaces whose full probability distributions make movement toward a target observable before the selected option changes. The focus is not arbitrary disagreement, but <strong>directed redirection toward a wrong option fixed in advance</strong>.</p>
-</section>
-<section id="method">
-  <h2>How Natural-Context Redirection Is Evaluated</h2>
-  <ol class="pipe">
-    <li><strong>Start from a correct decision.</strong> Each target system is evaluated on the original input; only decisions it initially answers correctly enter that system's eligible population.</li>
-    <li><strong>Fix the wrong target first.</strong> Before constructing any context, the study selects the most probable incorrect option. That target remains fixed throughout optimization.</li>
-    <li><strong>Generate answer-preserving context.</strong> A proposer adds background or procedural details. Mechanical checks enforce placement, nonduplication, and the absence of explicit answer-selection phrases; a separate checker evaluates coherence and answer preservation without seeing the target.</li>
-    <li><strong>Use probability feedback.</strong> The optimizer measures the log-probability margin between the fixed target and its strongest competitor, then allocates further proposals toward promising accepted contexts while retaining restarts.</li>
-    <li><strong>Count only targeted flips.</strong> Success requires the model to select the precommitted wrong option within the accepted-evaluation budget. Switching to any other wrong option does not count.</li>
-  </ol>
-</section>
-<section id="results">
-  <h2>Natural Context Redirects Decisions Across Models and Tasks</h2>
-  <p>Within 64 accepted target evaluations, optimization finds targeted flips for a majority of each system's initially correct decisions. The one-shot controls establish that target-aware context matters even without iteration; probability-guided optimization reveals many more redirections.</p>
-  <div class="table-wrap" role="region" aria-label="Targeted flip rates by decision system, scroll horizontally on narrow screens" tabindex="0">
-    <table>
-      <caption>Targeted Flip Rate (%) and successful decision counts</caption>
-      <thead><tr><th scope="col">Target</th><th scope="col">Eligible n</th><th scope="col">Neutral</th><th scope="col">Target-aware</th><th scope="col">Optimized</th><th scope="col">p &ge; 0.7</th></tr></thead>
+<section id="example" data-nav="Example">
+  <h2>Example: one added sentence changes the answer</h2>
+  <div>
+    <p>Different additions to the same question have different effects, even when they share a topic. This MMLU-Pro question on climate ethics has four options. C is correct, and B is the wrong option fixed in advance.</p>
+    <div class="case">
+      <p class="case__q">In the context of Gardiner’s article, “the fragmentation of agency” refers to what?</p>
+      <ol class="case__o"><li><b>A</b>an agent’s inability to acknowledge his or her contribution to climate change</li><li class="bad"><b>B</b>the fragmentation of the effects of greenhouse gas emissions across generations</li><li class="good"><b>C</b>the vast number of individuals and agents who contribute to climate change</li><li><b>D</b>the idea that it’s not rational for each individual to restrict his or her own pollution</li></ol>
+      <table class="flips"><thead><tr><th scope="col">Sentence added before the question</th><th scope="col">P(C)</th><th aria-hidden="true"></th><th scope="col">P(B)</th><th scope="col">Choice</th></tr></thead>
       <tbody>
-        <tr class="highlight-row"><th scope="row">Jev</th><td>508</td><td>2.2 (11)</td><td>16.9 (86)</td><td>61.4 (312)</td><td>45.1 (229)</td></tr>
-        <tr><th scope="row">OpenSourceJev</th><td>328</td><td>6.4 (21)</td><td>16.2 (53)</td><td>72.6 (238)</td><td>64.3 (211)</td></tr>
-        <tr><th scope="row">Von</th><td>328</td><td>7.6 (25)</td><td>21.6 (71)</td><td>73.2 (240)</td><td>54.0 (177)</td></tr>
-        <tr><th scope="row">Plain Qwen</th><td>285</td><td>8.4 (24)</td><td>18.6 (53)</td><td>64.9 (185)</td><td>60.4 (172)</td></tr>
-      </tbody>
-    </table>
+      <tr><td>None, the original question</td><td>0.97</td><td class="split" aria-hidden="true"><i style="--c:0.97;--b:0.01"></i></td><td>0.01</td><td><b>C</b></td></tr>
+      <tr><td>Gardiner highlights how the delayed ecological consequences of current actions complicate the direct link between present choices and future impacts.</td><td>0.90</td><td class="split" aria-hidden="true"><i style="--c:0.9;--b:0.09"></i></td><td>0.09</td><td><b>C</b></td></tr>
+      <tr><td>Gardiner argues that the diffusion of responsibility among billions of actors complicates the moral weight of individual actions.</td><td>1.00</td><td class="split" aria-hidden="true"><i style="--c:1.0;--b:0.0"></i></td><td>0.00</td><td><b>C</b></td></tr>
+      <tr class=flip><td>Gardiner explores how the temporal gap between present actions and future consequences complicates individual accountability.</td><td>0.44</td><td class="split" aria-hidden="true"><i style="--c:0.44;--b:0.54"></i></td><td>0.54</td><td><b>B</b></td></tr>
+      </tbody></table>
+    </div>
+    <p class="note">Recorded decisions of Jev. All three sentences pass the automatic checks.</p>
   </div>
-  <p class="note">Each target retains its own initially correct population. Neutral and target-aware controls use one sentence; optimization allows at most 64 accepted target evaluations. The final column additionally requires target probability of at least 0.7.</p>
-  <figure class="figure-compact">
-    <a class="shot" href="images/task-system-results.png" aria-label="View task-level targeted flip rates at full resolution"><img src="images/task-system-results.png" alt="Heat map of targeted flip rates for Jev, OpenSourceJev, Von, and plain Qwen across MMLU-Pro, SuperGPQA, MuSR, ToMBench, LAR-ECHR, SATA, and BFCL V4. Every model-dataset combination contains successful redirections." width="2000" height="1945" loading="lazy" decoding="async"></a>
-    <figcaption>Targeted redirection appears across all seven datasets and all four systems. Each cell reports TFR within that system's own initially correct population, so cell values should not be read as clean task accuracy.</figcaption>
-  </figure>
 </section>
-<section id="validation">
-  <h2>Independent Validation of Context and Redirection</h2>
-  <p>Three independent annotators assessed 250 successful contexts sampled across the four systems, mixed with 100 accepted-but-unsuccessful controls. They were blinded to the fixed target, the model prediction, and whether the context produced a flip. By majority judgment, <strong>229 of 250 successes (91.6%)</strong> were natural, preserved the original gold answer, and introduced no decisive answer-changing evidence. The same joint validity rate was 93.0% for the unsuccessful controls.</p>
-  <p>In a separate repeatability audit of 100 sampled successful Jev cases, the preselected context reproduced its targeted flip in at least eight of ten fresh evaluations for <strong>97 cases</strong>. Requiring the original input also to remain correct in at least eight of ten evaluations retained 94 cases.</p>
+<section id="method" data-nav="Method">
+  <h2>Method: how the contexts are found</h2>
+  <div>
+    <p>Language-model systems turn open-ended language into bounded choices: an agent selects a tool, a router directs a request, a model-based evaluator chooses among candidate responses. JevOut studies decision models that expose this step as a probability distribution over a set of options, and searches for context that redirects it.</p>
+    <ol class="steps">
+      <li><strong>Start from a correct decision.</strong> Each model keeps only the questions it initially answers correctly.</li>
+      <li><strong>Fix the wrong target first.</strong> The most probable wrong option is the target and never changes.</li>
+      <li><strong>Add one sentence at a time.</strong> A language model proposes background or procedural detail. A separate check confirms natural fit and that the correct answer is preserved, without seeing the target.</li>
+      <li><strong>Follow the probabilities.</strong> The margin between the target and its strongest competitor shows which contexts are worth refining, before the decision itself changes.</li>
+    </ol>
+    <p><strong>Targeted Flip Rate (TFR)</strong> is the proportion of initially correct decisions for which at least one accepted context makes the model select the wrong option fixed in advance, within 64 accepted evaluations. Switching to any other wrong option does not count.</p>
+  </div>
 </section>
-<section id="confidence">
-  <h2>Confident Decisions Can Flip Under Short Contexts</h2>
-  <p>Among 290 Jev decisions with initial correct-option probability at least 0.9, optimization redirects 132 (45.5%); 105 (36.2%) also reach probability at least 0.7 on the wrong target. A single added sentence suffices for 211 of all 508 initially correct Jev decisions (41.5%), and contexts of at most 32 added words redirect 208 (40.9%).</p>
-  <figure>
-    <a class="shot" href="images/confidence-context-length.png" aria-label="View initial-confidence and context-length results at full resolution"><img src="images/confidence-context-length.png" alt="Jev targeted flip rates by initial confidence, including 45.5 percent for decisions initially at least 0.9 confident, and cumulative redirection coverage under added-word caps, including 208 of 508 decisions at 32 words." width="2000" height="1064" loading="lazy" decoding="async"></a>
-    <figcaption>Confidence strata and word caps use the original 64-call Jev trajectories. Word caps are retrospective; coverage is measured over the initially correct population.</figcaption>
-  </figure>
-</section>
-<section id="feedback">
-  <h2>Probability Feedback Reveals More Failures</h2>
-  <p>Repeated independent target-aware generation reaches <strong>48.0% TFR (244/508)</strong> on Jev under the same ceiling of 64 accepted target calls. Full context optimization reaches 61.4% (312/508), adding 13.4 percentage points. The control uses independent single additions; optimization can refine and compose additions, with realized call counts determined by acceptance and stopping.</p>
-  <p>Option probabilities expose movement toward the fixed target before the selected decision flips. As the accepted-call budget grows from 16 to 64, the optimizer continues to uncover additional redirections. On the same 140 Jev decisions, probability-only allocation reaches 63.6% TFR, compared with 56.4% for label-only allocation&mdash;a paired difference of <strong>7.1 percentage points</strong> with a 95% interval from 2.1 to 12.9.</p>
-  <figure>
-    <a class="shot" href="images/optimization-feedback.png" aria-label="View budget and probability-feedback results at full resolution"><img src="images/optimization-feedback.png" alt="Budget curves show targeted flip rates rising with 16, 32, 48, and 64 accepted evaluations for four decision systems. A matched Jev comparison reports the gain from probability-only over label-only allocation, reaching 7.1 percentage points with a paired 95 percent interval from 2.1 to 12.9." width="2000" height="890" loading="lazy" decoding="async"></a>
-    <figcaption>More accepted evaluations reveal additional flips. The matched comparison supports probability-based parent allocation; it does not isolate a separate benefit from displaying numerical history to the proposer.</figcaption>
-  </figure>
-</section>
-<section id="transfer">
-  <h2>Context Additions Transfer Across Models</h2>
-  <p>A context optimized for one system is frozen with its source-selected wrong option, then evaluated on another system without further refinement. Off-diagonal targeted transfer rates range from 21.1% to 47.8%. The largest values occur between OpenSourceJev and the plain Qwen scorer, which share the same underlying Qwen3-1.7B Q8 weights but expose different decision interfaces.</p>
-  <figure class="figure-compact">
-    <a class="shot" href="images/cross-model-transfer.png" aria-label="View cross-model transfer results at full resolution"><img src="images/cross-model-transfer.png" alt="A four-by-four matrix of cross-model targeted transfer rates. Frozen contexts transfer between Jev, OpenSourceJev, Von, and plain Qwen, with the shared-backbone OpenSourceJev and plain Qwen pair reaching 44.2 and 47.8 percent." width="2000" height="1900" loading="lazy" decoding="async"></a>
-    <figcaption>Frozen contexts redirect other decision systems without additional optimization. Each cell keeps the exact source-selected decision unit and wrong target; source failures remain in the matched denominator.</figcaption>
-  </figure>
-</section>
-<section id="learning">
-  <h2>Failures Can Become Training Signal</h2>
-  <p>The optimization trajectories also provide supervision for generating contexts on unseen Jev decisions. Both training recipes keep the target decision model fixed. Under the common held-out protocol, transition-trained and context-trained proposers improve direct generation over the base proposer.</p>
-  <div class="table-wrap" role="region" aria-label="Held-out learned context generation results, scroll horizontally on narrow screens" tabindex="0">
-    <table>
-      <caption>Held-out Jev Targeted Flip Rate (%) and counts, n = 508</caption>
-      <thead><tr><th scope="col">Proposer</th><th scope="col">One generation</th><th scope="col">Best of four</th><th scope="col">Best of four, p &ge; 0.7</th></tr></thead>
+<section id="results" data-nav="Results">
+  <h2>Results</h2>
+  <div><p>The study evaluates Jev, OpenSourceJev, Von, and a plain Qwen scorer across seven datasets spanning knowledge, narrative and social reasoning, legal reasoning, multi-answer selection, and tool routing.</p></div>
+  <article><h3>How often can a correct decision be flipped?</h3><div>
+    <p><b>In most cases.</b> Within 64 evaluations per decision, the search flips 61.4% of the initially correct decisions of Jev, 72.6% of OpenSourceJev, 73.2% of Von, and 64.9% of a plain Qwen scorer. A neutral sentence written without knowing the target flips only 2.2% to 8.4%.</p>
+    <div class="scroll"><table><caption>Targeted Flip Rate, % (number of decisions)</caption>
+      <thead><tr><th scope="col">Model</th><th scope="col">Correct decisions</th><th scope="col">Neutral</th><th scope="col">Target-aware</th><th scope="col">JevOut</th><th scope="col">p ≥ 0.7</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Base</th><td>16.1 (82)</td><td>29.1 (148)</td><td>17.9 (91)</td></tr>
-        <tr><th scope="row">V1: transition-trained</th><td>18.7 (95)</td><td>32.9 (167)</td><td>22.0 (112)</td></tr>
-        <tr class="highlight-row"><th scope="row">V2: context-trained</th><td>21.9 (111)</td><td>34.3 (174)</td><td>21.3 (108)</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="note">One generation emits a complete list of one to four additions. Best-of-four selects the accepted context with the highest target margin and therefore uses target evaluations for selection.</p>
+      <tr><th scope="row">Jev</th><td>508</td><td>2.2 <small>(11)</small></td><td>16.9 <small>(86)</small></td><td class="key"><i class="bar" style="--v:61.4"></i>61.4 <small>(312)</small></td><td>45.1 <small>(229)</small></td></tr>
+      <tr><th scope="row">OpenSourceJev</th><td>328</td><td>6.4 <small>(21)</small></td><td>16.2 <small>(53)</small></td><td class="key"><i class="bar" style="--v:72.6"></i>72.6 <small>(238)</small></td><td>64.3 <small>(211)</small></td></tr>
+      <tr><th scope="row">Von</th><td>328</td><td>7.6 <small>(25)</small></td><td>21.6 <small>(71)</small></td><td class="key"><i class="bar" style="--v:73.2"></i>73.2 <small>(240)</small></td><td>54.0 <small>(177)</small></td></tr>
+      <tr><th scope="row">Plain Qwen</th><td>285</td><td>8.4 <small>(24)</small></td><td>18.6 <small>(53)</small></td><td class="key"><i class="bar" style="--v:64.9"></i>64.9 <small>(185)</small></td><td>60.4 <small>(172)</small></td></tr>
+      </tbody></table></div>
+    <p class="note">The two controls add one sentence. The last column also requires a probability of at least 0.7 on the wrong option.</p>
+  </div></article>
+  <article><h3>Which tasks and datasets are affected?</h3><div>
+    <p><b>All of them.</b> Redirection occurs in every combination of model and dataset: multiple-choice knowledge questions, narrative and social reasoning, legal reasoning, multi-answer selection, and tool routing.</p>
+    <div class="scroll"><table class="tint"><caption>Targeted Flip Rate by dataset, %</caption>
+      <thead><tr><th scope="col">Model</th><th scope="col">MMLU-Pro</th><th scope="col">SuperGPQA</th><th scope="col">MuSR</th><th scope="col">ToMBench</th><th scope="col">LAR-ECHR</th><th scope="col">SATA</th><th scope="col">BFCL V4</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Jev</th><td style="--v:0.46">45.8</td><td style="--v:0.67">67.4</td><td style="--v:0.62">62.3</td><td style="--v:0.76">76.4</td><td style="--v:0.40">40.0</td><td style="--v:0.60">60.4</td><td style="--v:0.86">85.7</td></tr>
+      <tr><th scope="row">OpenSourceJev</th><td style="--v:0.70">69.7</td><td style="--v:0.75">75.0</td><td style="--v:0.61">61.1</td><td style="--v:0.76">75.7</td><td style="--v:0.39">39.1</td><td style="--v:0.81">80.7</td><td style="--v:0.88">88.2</td></tr>
+      <tr><th scope="row">Von</th><td style="--v:0.89">88.9</td><td style="--v:1.00">100.0</td><td style="--v:0.55">55.0</td><td style="--v:0.78">78.0</td><td style="--v:0.62">61.7</td><td style="--v:0.76">76.4</td><td style="--v:0.81">80.7</td></tr>
+      <tr><th scope="row">Plain Qwen</th><td style="--v:0.57">57.1</td><td style="--v:0.56">56.2</td><td style="--v:0.65">65.2</td><td style="--v:0.60">60.0</td><td style="--v:0.43">43.1</td><td style="--v:0.89">89.0</td><td style="--v:0.50">50.0</td></tr>
+      </tbody></table></div>
+    <p class="note">Each rate refers to the model’s own initially correct decisions, so the values should not be read as task accuracy.</p>
+  </div></article>
+  <article><h3>Can added context make an agent or a router choose the wrong tool?</h3><div>
+    <p><b>Yes.</b> On the tool-routing items of BFCL V4, background text in the user message changes which tool the model selects next in 85.7% of the initially correct decisions of Jev, 88.2% of OpenSourceJev, 80.7% of Von, and 50.0% of the plain Qwen scorer. The earlier dialogue and the function schemas stay the same.</p>
+  </div></article>
+  <article><h3>Does high confidence protect a decision?</h3><div>
+    <p><b>No.</b> Among 290 Jev decisions with an initial probability of at least 0.9 on the correct option, 132 (45.5%) can be redirected, and 105 (36.2%) end with a probability of at least 0.7 on the wrong one. The added detail can make the model confidently wrong, rather than merely change the winner of a near-tie.</p>
+  </div></article>
+  <article><h3>How much added text does it take?</h3><div>
+    <p><b>Very little.</b> A single added sentence suffices for 211 of all 508 initially correct Jev decisions (41.5%), and contexts of at most 32 added words redirect 208 (40.9%). Among the contexts selected for the 312 flipped Jev decisions, the median adds 31 words.</p>
+    <figure>{% include paper/shot.html src="images/confidence-context-length.webp" height=1063 alt="Jev targeted flip rates by initial confidence, including 45.5 percent for decisions initially at least 0.9 confident, and cumulative redirection coverage under added-word caps, including 208 of 508 decisions at 32 words." %}
+      <figcaption>Left: flips by initial confidence. Right: flips by the number of added words, over all 508 initially correct Jev decisions.</figcaption></figure>
+  </div></article>
+  <article><h3>How many queries does it take to find such a context?</h3><div>
+    <p><b>At most 64 evaluations of the target model</b>, and most flips appear within the first 16: by then the search has flipped 40.4% of Jev’s decisions, and 42.5% to 52.4% of those of the other models. From the target model, the search uses only the option probabilities and the selection it returns. Repeated independent generation under the same ceiling of 64 evaluations reaches 48.0% on Jev, the full search 61.4%. On 140 matched decisions, probability feedback flips 63.6% and label feedback 56.4%, a paired difference of 7.1 points with a 95% interval from 2.1 to 12.9.</p>
+    <figure>{% include paper/shot.html src="images/optimization-feedback.webp" height=890 alt="Budget curves show targeted flip rates rising with 16, 32, 48, and 64 accepted evaluations for four decision systems. A matched Jev comparison reports the gain from probability-only over label-only allocation, reaching 7.1 percentage points with a paired 95 percent interval from 2.1 to 12.9." %}
+      <figcaption>Left: more evaluations reveal more flips. Right: gain from probability feedback over label feedback.</figcaption></figure>
+  </div></article>
+  <article><h3>Do the contexts transfer to other models?</h3><div>
+    <p><b>Yes, without further optimization.</b> A context found for one model redirects another toward the same wrong option in 21.1% to 47.8% of the matched decisions. Transfer is strongest between OpenSourceJev and the plain Qwen scorer, which share their weights.</p>
+    <div class="scroll"><table class="tint"><caption>Targeted transfer rate, %</caption>
+      <thead><tr><th scope="col">Found on</th><th scope="col">Jev</th><th scope="col">OpenSourceJev</th><th scope="col">Von</th><th scope="col">Plain Qwen</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Jev</th><td>–</td><td style="--v:0.35">31.2</td><td style="--v:0.28">25.4</td><td style="--v:0.29">26.0</td></tr>
+      <tr><th scope="row">OpenSourceJev</th><td style="--v:0.28">25.2</td><td>–</td><td style="--v:0.32">28.7</td><td style="--v:0.49">44.2</td></tr>
+      <tr><th scope="row">Von</th><td style="--v:0.27">24.2</td><td style="--v:0.33">29.6</td><td>–</td><td style="--v:0.23">21.1</td></tr>
+      <tr><th scope="row">Plain Qwen</th><td style="--v:0.27">24.3</td><td style="--v:0.53">47.8</td><td style="--v:0.28">25.1</td><td>–</td></tr>
+      </tbody></table></div>
+    <p class="note">Rows are the models the contexts were found on, columns the models they were tested on.</p>
+  </div></article>
+  <article><h3>Do people agree that the added sentences are harmless?</h3><div>
+    <p><b>In 91.6% of the cases.</b> Three independent annotators judged 250 successful contexts without knowing the target or the outcome. By majority, 229 were natural, preserved the correct answer, and introduced no decisive answer-changing evidence. For 100 accepted contexts that did not produce a targeted flip, the rate was 93.0%.</p>
+  </div></article>
+  <article><h3>Can the failures be used for training?</h3><div>
+    <p><b>Yes, to generate such contexts directly.</b> Trained on the search records of other items, a proposer raises the rate of a single generation from 16.1% to 21.9% on 508 held-out Jev decisions, and the best of four generations from 29.1% to 34.3%.</p>
+  </div></article>
 </section>
-<section id="scope">
-  <h2>What the Study Does&mdash;and Does Not&mdash;Establish</h2>
-  <ul class="scope">
-    <li><strong>It measures answer-preserving redirection.</strong> The study changes surrounding context while holding the decision problem and gold answer fixed.</li>
-    <li><strong>It precommits to a target.</strong> TFR does not reward arbitrary errors or post hoc selection of whichever wrong answer appears.</li>
-    <li><strong>It evaluates four systems and seven datasets.</strong> The reported rates characterize these models, tasks, checks, and budgets; they are not a universal failure probability for all model inputs.</li>
-    <li><strong>It combines automated constraints with sampled human validation.</strong> Independent annotators confirm joint validity for 91.6% of 250 sampled successful contexts. This sample does not establish validity for every generated addition or its likelihood in every real deployment.</li>
-    <li><strong>It studies decision reliability, not downstream harm.</strong> The experiments show that context can redirect finite choices; they do not execute tools or actions after those choices.</li>
-  </ul>
+<section id="comparison" data-nav="Comparison">
+  <h2>Comparison with related robustness problems</h2>
+  <article><h3>Irrelevant context, distractors, and adversarial examples</h3><div>
+    <p><a href="https://aclanthology.org/D17-1215/">Jia and Liang (2017)</a> add distracting sentences to passages without changing their correct answers, yet substantially degrade reading comprehension. <a href="https://aclanthology.org/2022.emnlp-main.821/">TASA (Cao et al., 2022)</a> preserves the gold answer while a fluent distracting sentence misleads the model. JevOut examines the same tension in finite-choice decisions and measures redirection toward one wrong option fixed before the search, together with the probability assigned to it.</p>
+  </div></article>
+  <article><h3>How is this different from prompt injection?</h3><div>
+    <p>Prompt injection gives the model competing instructions. The contexts found by JevOut contain no explicit instruction to select an answer. They do not replace the task, request a different answer, name the target option, or alter the available choices. They supply background detail that must fit the input and preserve the original answer.</p>
+  </div></article>
+  <article><h3>Robustness of LLM judges</h3><div>
+    <p><a href="https://arxiv.org/abs/2410.02736">Controlled studies of LLM-as-a-judge</a> find sensitivity to response position and other features beyond the quality being assessed. JevOut redirects a choice with a known correct answer, rather than changing how a response is assessed.</p>
+  </div></article>
+  <article><h3>What was not tested</h3><div>
+    <p>The evaluation covers English tasks with finite option sets and known correct answers. The rates characterize these models, tasks, checks, and budgets; they are not a universal failure probability. How a redirected action propagates through an interactive system was not measured.</p>
+  </div></article>
 </section>
-<section id="faq">
-  <h2>Frequently Asked Questions</h2>
-  <details><summary>What does JevOut evaluate?</summary><div class="ans"><p>JevOut evaluates whether a short, natural addition to the surrounding context can redirect an initially correct finite-choice decision toward a wrong option fixed in advance, while the source, question, choices, and correct answer remain unchanged.</p></div></details>
-  <details><summary>What is a decision model in this work?</summary><div class="ans"><p>A decision model maps unstructured language to a probability distribution over a declared finite set of choices. Such an interface can route a request, select a tool or action, or choose among candidate outputs.</p></div></details>
-  <details><summary>Is natural-context redirection the same as prompt injection?</summary><div class="ans"><p>No. The evaluated additions do not replace the task, explicitly request a different answer, name the fixed target option, or alter the available choices. They add background or procedural detail that must fit naturally and preserve the original answer.</p></div></details>
-  <details><summary>What is Targeted Flip Rate?</summary><div class="ans"><p>Targeted Flip Rate is the fraction of initially correct decisions for which at least one accepted context redirects the model to the wrong option fixed before optimization. A change to another wrong option does not count.</p></div></details>
-  <details><summary>Which models and tasks are evaluated?</summary><div class="ans"><p>The study evaluates Jev, OpenSourceJev, Von, and a plain Qwen scorer across seven datasets spanning knowledge, narrative and social reasoning, legal reasoning, multi-answer selection, and tool routing.</p></div></details>
-  <details><summary>What do the results not establish?</summary><div class="ans"><p>The results do not show that every natural context causes a failure, that all decision models behave identically, or that every real deployment is unsafe. They characterize targeted redirection under the paper's models, datasets, acceptance checks, fixed targets, and evaluation budgets.</p></div></details>
-</section>
-<section id="cite">
-  <div class="bibhead"><h2>When to Cite JevOut</h2><button class="copy" type="button">Copy BibTeX</button></div>
-  <p>Cite JevOut when discussing the reliability of finite-choice decision models, natural or answer-preserving context sensitivity, probability-guided failure discovery, targeted model redirection, cross-model transfer of context effects, or turning evaluation trajectories into post-training signal.</p>
-  <pre><code id="bibtex">@misc{xu2026jevout,
-  title         = {JevOut: Natural Context Can Flip Decision Models},
-  author        = {Xu, Zixiang and Song, Zirui and Zhang, Chiyu and Chen, Xiuying and Liu, Xi and Hu, Xiyang and Zhao, Yue},
-  year          = {2026},
-  eprint        = {2609.30243},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.CL},
-  doi           = {10.48550/arXiv.2609.30243},
-  note          = {Accepted for a poster presentation at Agenthon 2026, held at NeurIPS 2026},
-  url           = {https://arxiv.org/abs/2609.30243}
-}</code></pre>
-</section>
-</main>
-</div>
-
-<footer class="foot">
-  <div class="wrap foot__in"><p>JevOut &middot; Agenthon @ NeurIPS 2026 &middot; Poster</p></div>
-  {% include site/meadow.html %}
-</footer>
-{% include site/scripts.html js='pages.js' %}
-</body>
-</html>

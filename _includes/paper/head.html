@@ -1,0 +1,70 @@
+{% comment %} What search engines, Google Scholar and link previews read, all from the page's front matter. {% endcomment %}{% assign here = page.url | absolute_url %}{% assign pic = page.image.src | prepend: page.url | absolute_url %}{% assign card = 'images/card.jpg' | prepend: page.url | absolute_url %}<title>{{ page.title | escape }}</title>
+<meta name="description" content="{{ page.description | escape }}">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="{% for a in page.authors %}{{ a.name }}{% unless forloop.last %}, {% endunless %}{% endfor %}">
+<link rel="canonical" href="{{ here }}">
+<meta name="citation_title" content="{{ page.paper.title | escape }}">
+{% for a in page.authors %}{% assign family = a.name | split: ' ' | last %}{% assign n = a.at | first | minus: 1 %}<meta name="citation_author" content="{{ family }}, {{ a.name | split: ' ' | pop | join: ' ' }}">
+<meta name="citation_author_institution" content="{{ page.institutions[n].full | default: page.institutions[n].name }}">
+{% endfor %}<meta name="citation_publication_date" content="{{ page.paper.date | replace: '-', '/' }}">
+{% if page.paper.in %}<meta name="citation_conference_title" content="{{ page.paper.in | escape }}">
+{% endif %}{% if page.paper.pages %}<meta name="citation_firstpage" content="{{ page.paper.pages | first }}">
+<meta name="citation_lastpage" content="{{ page.paper.pages | last }}">
+{% endif %}{% if page.paper.publisher %}<meta name="citation_publisher" content="{{ page.paper.publisher }}">
+{% endif %}{% if page.paper.arxiv %}<meta name="citation_arxiv_id" content="{{ page.paper.arxiv }}">
+{% endif %}{% if page.paper.doi %}<meta name="citation_doi" content="{{ page.paper.doi }}">
+{% endif %}<meta name="citation_abstract_html_url" content="{{ page.paper.url }}">
+<meta name="citation_public_url" content="{{ here }}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{ page.title | escape }}">
+<meta property="og:description" content="{{ page.description | escape }}">
+<meta property="og:url" content="{{ here }}">
+<meta property="og:image" content="{{ card }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ page.paper.title | escape }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page.title | escape }}">
+<meta name="twitter:description" content="{{ page.description | escape }}">
+<meta name="twitter:image" content="{{ card }}">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "name": {{ page.paper.title | jsonify }},
+  "headline": {{ page.paper.title | jsonify }},
+  "url": "{{ here }}",
+  "mainEntityOfPage": "{{ here }}",
+  "image": "{{ pic }}",
+  "datePublished": "{{ page.paper.date }}",
+  "inLanguage": "en",
+  "description": {{ page.description | jsonify }},
+  "abstract": {{ page.abstract | strip | jsonify }},
+  "author": [{% for a in page.authors %}{% assign n = a.at | first | minus: 1 %}
+    {"@type": "Person", "name": {{ a.name | jsonify }}{% if a.name == site.data.home.profile.name %}, "@id": "{{ site.url }}/#person", "url": "{{ site.url }}/", "sameAs": "{{ site.academic_identity.orcid }}"{% elsif a.url %}, "url": "{{ a.url }}"{% endif %}, "affiliation": {"@type": "Organization", "name": {{ page.institutions[n].full | default: page.institutions[n].name | jsonify }}}}{% unless forloop.last %},{% endunless %}{% endfor %}
+  ],{% if page.paper.in %}
+  "isPartOf": {"@type": "CreativeWork", "name": {{ page.paper.in | jsonify }}},{% endif %}{% if page.paper.publisher %}
+  "publisher": {"@type": "Organization", "name": {{ page.paper.publisher | jsonify }}},{% endif %}{% if page.paper.pages %}
+  "pagination": "{{ page.paper.pages | join: '-' }}",{% endif %}
+  "identifier": [{% if page.paper.doi %}{"@type": "PropertyValue", "propertyID": "DOI", "value": "{{ page.paper.doi }}"}{% if page.paper.arxiv %}, {% endif %}{% endif %}{% if page.paper.arxiv %}{"@type": "PropertyValue", "propertyID": "arXiv", "value": "{{ page.paper.arxiv }}"}{% endif %}],
+  "about": {{ page.topics | jsonify }},
+  "sameAs": {{ page.paper.same_as | default: page.paper.url | jsonify }}{% if page.paper.code %},
+  "codeRepository": "{{ page.paper.code }}"{% endif %}
+}
+</script>
+{% if page.dataset %}{% assign d = page.dataset %}<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": {{ d.name | jsonify }},
+  "description": {{ d.description | jsonify }},
+  "url": "{{ d.url }}",
+  "version": "{{ d.version }}",
+  "dateModified": "{{ d.modified }}",
+  "license": "{{ d.license }}",
+  "creator": {"@id": "{{ site.url }}/#person", "@type": "Person", "name": {{ site.data.home.profile.name | jsonify }}},
+  "isBasedOn": "{{ page.paper.url }}",
+  "distribution": {"@type": "DataDownload", "contentUrl": "{{ d.url }}"}
+}
+</script>
+{% endif %}

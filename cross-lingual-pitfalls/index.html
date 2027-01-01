@@ -1,386 +1,161 @@
 ---
-layout: null
+layout: paper
+short: Cross-Lingual Pitfalls
+long: true
+title: "Cross-Lingual Pitfalls: Automatic Discovery of Multilingual LLM Failures (Xu et al., ACL 2025)"
+description: "A search finds questions that LLMs answer correctly in English but wrongly in another language: 6,713 pairs in 16 languages. GPT-4o loses 26.9 points on them."
+paper:
+  title: "Cross-Lingual Pitfalls: Automatic Probing Cross-Lingual Weakness of Multilingual Large Language Models"
+  date: "2025-07"
+  in: "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+  publisher: Association for Computational Linguistics
+  pages: [8254, 8284]
+  url: https://aclanthology.org/2025.acl-long.404/
+  arxiv: "2505.18673"
+  doi: 10.18653/v1/2025.acl-long.404
+  code: https://github.com/xzx34/Cross-Lingual-Pitfalls
+  same_as: ["https://aclanthology.org/2025.acl-long.404/", "https://doi.org/10.18653/v1/2025.acl-long.404", "https://arxiv.org/abs/2505.18673", "https://huggingface.co/datasets/xzx34/cross-lingual-pitfalls"]
+venues:
+  - ACL 2025
+  - Long paper, revised December 2026
+summary: >-
+  A language model that answers a question correctly in English may fail on the same question in another language. An automated search finds such questions: 6,713 bilingual pairs in 16 languages. On these pairs, the five models that guide the search are <b>81.1 points</b> less accurate in the target language than in English. GPT-4o and Claude-3.5-Sonnet, which do not guide it, are <b>26.9</b> and <b>22.6 points</b> less accurate.
+authors:
+  - { name: Zixiang Xu, at: [1], mark: "*" }
+  - { name: Yanbo Wang, at: [1], mark: "*" }
+  - { name: Yue Huang, at: [2], mark: "*" }
+  - { name: Xiuying Chen, at: [1], mark: "†" }
+  - { name: Jieyu Zhao, at: [3] }
+  - { name: Meng Jiang, at: [2] }
+  - { name: Xiangliang Zhang, at: [2], mark: "†" }
+institutions:
+  - { name: MBZUAI, full: Mohamed bin Zayed University of Artificial Intelligence }
+  - { name: University of Notre Dame }
+  - { name: University of Southern California }
+author_notes:
+  - { mark: "*", text: Equal contribution }
+  - { mark: "†", text: 'Corresponding authors: <a href="mailto:xiuying.chen@mbzuai.ac.ae">xiuying.chen@mbzuai.ac.ae</a>, <a href="mailto:xzhang33@nd.edu">xzhang33@nd.edu</a>' }
+links:
+  - { label: Paper, url: "https://aclanthology.org/2025.acl-long.404/" }
+  - { label: Code & Data, url: "https://github.com/xzx34/Cross-Lingual-Pitfalls" }
+  - { label: Data, url: "https://huggingface.co/datasets/xzx34/cross-lingual-pitfalls" }
+  - { label: arXiv, url: "https://arxiv.org/abs/2505.18673" }
+image:
+  src: images/pipeline.webp
+  height: 704
+  alt: "Overview of the method: English questions are translated into bilingual pairs, perturbed, scored by LLM-based simulation, and refined by beam search."
+  caption: English questions are translated into bilingual pairs and perturbed over several rounds. A simulation with five models scores each pair, and a beam search keeps the pairs with high accuracy in English and low accuracy in the target language.
+topics: [multilingual evaluation, large language models, cross-lingual consistency, cross-lingual weakness, automatic failure discovery, low-resource languages, beam search, multilingual fine-tuning]
+abstract: >-
+  Language models are used in many languages, yet a model that answers a question correctly in English may fail on the same question in another language. Addressing these cross-lingual weaknesses requires locating them first. We introduce an automated method that discovers such weaknesses through beam search over answer-preserving perturbations, guided by a simulation with five inexpensive search models, yielding 6,713 bilingual question pairs in 16 target languages. On these pairs, the search models show an average accuracy gap of 81.1 percentage points between English and the target languages. These weaknesses extend to five held-out models that do not guide the search, which exhibit an average gap of 35.3 percentage points, including 26.9 for GPT-4o and 22.6 for Claude-3.5-Sonnet. Weaknesses also transfer to similar languages: on translated pairs, GPT-4o-mini is less accurate when the pairs were selected for another language of the same group than when they were selected for a language outside the group, scoring 62.6 against 87.8 percent for the European languages and 50.8 against 70.1 percent for the East Asian languages. Moreover, supervised fine-tuning on one language increases accuracy on the other tested languages by 29.4 percentage points on average. Our method provides a practical means of diagnosing and improving multilingual models.
+reference: "Zixiang Xu, Yanbo Wang, Yue Huang, Xiuying Chen, Jieyu Zhao, Meng Jiang, and Xiangliang Zhang. “Cross-Lingual Pitfalls: Automatic Probing Cross-Lingual Weakness of Multilingual Large Language Models.” In <i>Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)</i>, pages 8254–8284, 2025."
+bibtex: |
+  @inproceedings{xu-etal-2025-cross,
+    title     = {Cross-Lingual Pitfalls: Automatic Probing Cross-Lingual Weakness
+                 of Multilingual Large Language Models},
+    author    = {Xu, Zixiang and Wang, Yanbo and Huang, Yue and Chen, Xiuying and
+                 Zhao, Jieyu and Jiang, Meng and Zhang, Xiangliang},
+    editor    = {Che, Wanxiang and Nabende, Joyce and Shutova, Ekaterina and
+                 Pilehvar, Mohammad Taher},
+    booktitle = {Proceedings of the 63rd Annual Meeting of the Association for
+                 Computational Linguistics (Volume 1: Long Papers)},
+    month     = jul,
+    year      = {2025},
+    address   = {Vienna, Austria},
+    publisher = {Association for Computational Linguistics},
+    pages     = {8254--8284},
+    doi       = {10.18653/v1/2025.acl-long.404},
+    url       = {https://aclanthology.org/2025.acl-long.404/},
+    ISBN      = {979-8-89176-251-0}
+  }
 ---
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cross-Lingual Pitfalls: Discovering Multilingual LLM Failures</title>
-<meta name="description" content="Cross-Lingual Pitfalls introduces search-based multilingual LLM evaluation, finding English-correct, target-language-wrong cases across 16 languages.">
-<meta name="robots" content="index,follow">
-<meta name="author" content="Zixiang Xu, Yanbo Wang, Yue Huang, Xiuying Chen, Jieyu Zhao, Meng Jiang, Xiangliang Zhang">
-<meta name="keywords" content="multilingual LLM evaluation, cross-lingual weakness discovery, cross-lingual consistency, active failure discovery, search-based evaluation, automatic probing, multilingual post-training, ACL 2025">
-
-<link rel="canonical" href="https://xzx34.github.io/cross-lingual-pitfalls/">
-
-<!-- Google Scholar / Highwire citation tags -->
-<meta name="citation_title" content="Cross-Lingual Pitfalls: Automatic Probing Cross-Lingual Weakness of Multilingual Large Language Models">
-<meta name="citation_author" content="Xu, Zixiang">
-<meta name="citation_author" content="Wang, Yanbo">
-<meta name="citation_author" content="Huang, Yue">
-<meta name="citation_author" content="Chen, Xiuying">
-<meta name="citation_author" content="Zhao, Jieyu">
-<meta name="citation_author" content="Jiang, Meng">
-<meta name="citation_author" content="Zhang, Xiangliang">
-<meta name="citation_publication_date" content="2025/07">
-<meta name="citation_conference_title" content="Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)">
-<meta name="citation_publisher" content="Association for Computational Linguistics">
-<meta name="citation_firstpage" content="8254">
-<meta name="citation_lastpage" content="8284">
-<meta name="citation_doi" content="10.18653/v1/2025.acl-long.404">
-<meta name="citation_arxiv_id" content="2505.18673">
-<meta name="citation_abstract_html_url" content="https://aclanthology.org/2025.acl-long.404/">
-<meta name="citation_image" content="https://xzx34.github.io/images/clp-pipeline.png">
-
-<!-- Open Graph -->
-<meta property="og:type" content="article">
-<meta property="og:title" content="Cross-Lingual Pitfalls: Discovering Multilingual LLM Failures">
-<meta property="og:description" content="Cross-Lingual Pitfalls introduces search-based multilingual LLM evaluation, finding English-correct, target-language-wrong cases across 16 languages.">
-<meta property="og:url" content="https://xzx34.github.io/cross-lingual-pitfalls/">
-<meta property="og:image" content="https://xzx34.github.io/images/clp-pipeline.png">
-<meta property="og:site_name" content="Cross-Lingual Pitfalls (ACL 2025)">
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Cross-Lingual Pitfalls: Discovering Multilingual LLM Failures">
-<meta name="twitter:description" content="Cross-Lingual Pitfalls introduces search-based multilingual LLM evaluation, finding English-correct, target-language-wrong cases across 16 languages.">
-<meta name="twitter:image" content="https://xzx34.github.io/images/clp-pipeline.png">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ScholarlyArticle",
-  "headline": "Cross-Lingual Pitfalls: Automatic Probing Cross-Lingual Weakness of Multilingual Large Language Models",
-  "name": "Cross-Lingual Pitfalls: Automatic Probing Cross-Lingual Weakness of Multilingual Large Language Models",
-  "url": "https://xzx34.github.io/cross-lingual-pitfalls/",
-  "image": "https://xzx34.github.io/images/clp-pipeline.png",
-  "datePublished": "2025-07",
-  "inLanguage": "en",
-  "description": "Cross-Lingual Pitfalls introduces search-based multilingual LLM evaluation, finding English-correct, target-language-wrong cases across 16 languages.",
-  "abstract": "Language models are used in many languages, yet a model that answers a question correctly in English may fail on the same question in another language. Addressing these cross-lingual weaknesses requires locating them first. We introduce an automated method that discovers such weaknesses through beam search over answer-preserving perturbations, guided by a simulation with five inexpensive search models, yielding 6,713 bilingual question pairs in 16 target languages. On these pairs, the search models show an average accuracy gap of 81.1 percentage points between English and the target languages. These weaknesses extend to five held-out models that do not guide the search, which exhibit an average gap of 35.3 percentage points, including 26.9 for GPT-4o and 22.6 for Claude-3.5-Sonnet. Weaknesses also transfer to similar languages: on translated pairs, GPT-4o-mini is less accurate when the pairs were selected for another language of the same group than when they were selected for a language outside the group, scoring 62.6 against 87.8 percent for the European languages and 50.8 against 70.1 percent for the East Asian languages. Moreover, supervised fine-tuning on one language increases accuracy on the other tested languages by 29.4 percentage points on average. Our method provides a practical means of diagnosing and improving multilingual models. The code and data are available at https://github.com/xzx34/Cross-Lingual-Pitfalls.",
-  "author": [
-    {"@id": "https://xzx34.github.io/#person", "@type": "Person", "name": "Zixiang Xu", "url": "https://xzx34.github.io/", "sameAs": "https://orcid.org/0009-0008-6672-004X", "affiliation": {"@type": "Organization", "name": "MBZUAI"}},
-    {"@type": "Person", "name": "Yanbo Wang", "affiliation": {"@type": "Organization", "name": "MBZUAI"}},
-    {"@type": "Person", "name": "Yue Huang", "affiliation": {"@type": "Organization", "name": "University of Notre Dame"}},
-    {"@type": "Person", "name": "Xiuying Chen", "affiliation": {"@type": "Organization", "name": "MBZUAI"}},
-    {"@type": "Person", "name": "Jieyu Zhao", "affiliation": {"@type": "Organization", "name": "University of Southern California"}},
-    {"@type": "Person", "name": "Meng Jiang", "affiliation": {"@type": "Organization", "name": "University of Notre Dame"}},
-    {"@type": "Person", "name": "Xiangliang Zhang", "affiliation": {"@type": "Organization", "name": "University of Notre Dame"}}
-  ],
-  "publisher": {"@type": "Organization", "name": "Association for Computational Linguistics"},
-  "isPartOf": {"@type": "PublicationVolume", "name": "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"},
-  "pagination": "8254-8284",
-  "identifier": [
-    {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.18653/v1/2025.acl-long.404"},
-    {"@type": "PropertyValue", "propertyID": "arXiv", "value": "2505.18673"}
-  ],
-  "sameAs": [
-    "https://aclanthology.org/2025.acl-long.404/",
-    "https://arxiv.org/abs/2505.18673",
-    "https://doi.org/10.18653/v1/2025.acl-long.404"
-  ],
-  "codeRepository": "https://github.com/xzx34/Cross-Lingual-Pitfalls",
-  "about": ["Multilingual LLM Evaluation", "Cross-Lingual Consistency", "Automatic Failure Discovery", "Search-Based Evaluation", "Cross-Lingual Weakness", "Multilingual Post-Training"],
-  "keywords": "multilingual LLM evaluation, cross-lingual weakness discovery, cross-lingual consistency, active failure discovery, search-based evaluation, automatic probing, multilingual post-training"
-}
-</script>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is Cross-Lingual Pitfalls?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Cross-Lingual Pitfalls is an ACL 2025 paper on search-based multilingual LLM evaluation. It uses beam search and LLM-based simulation to discover English-correct, target-language-wrong question pairs, and releases a fixed dataset of 6,713 bilingual pairs across 16 target languages."}
-    },
-    {
-      "@type": "Question",
-      "name": "What is a cross-lingual weakness?",
-      "acceptedAnswer": {"@type": "Answer", "text": "A cross-lingual weakness is a case where a model answers an English question correctly but fails on the corresponding version in a target language. The paper searches for these cases to diagnose cross-lingual inconsistency, rather than using them to estimate average performance for all questions in a language."}
-    },
-    {
-      "@type": "Question",
-      "name": "How does this differ from fixed multilingual benchmarks?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Fixed benchmarks estimate performance on chosen questions. Cross-Lingual Pitfalls instead searches for questions on which English-correct answers fail in a target language. It complements fixed benchmarks and cross-lingual consistency tests by actively locating conditional failure cases that an aggregate score can obscure."}
-    },
-    {
-      "@type": "Question",
-      "name": "Is the released dataset dynamic?",
-      "acceptedAnswer": {"@type": "Answer", "text": "No. The published 6,713-pair dataset is a fixed release. The automatic generation method can be rerun to search for new weaknesses under other model settings."}
-    },
-    {
-      "@type": "Question",
-      "name": "What do the reported accuracy drops mean?",
-      "acceptedAnswer": {"@type": "Answer", "text": "On the selected failure-focused pairs, the five models used in the search are 81.1 points less accurate in the target language than in English, and five held-out models are 35.3 points less accurate. These results demonstrate discoverable weaknesses on the searched set; they are not population-wide estimates of multilingual accuracy."}
-    },
-    {
-      "@type": "Question",
-      "name": "What languages and data are released?",
-      "acceptedAnswer": {"@type": "Answer", "text": "The fixed dataset has 6,713 English-to-target-language question pairs across Chinese, Japanese, Korean, French, Spanish, Italian, Ukrainian, German, Bengali, Hindi, Arabic, Hebrew, Amharic, Yoruba, Swahili, and Zulu. The source questions come from MMLU, ARC-Easy, CommonsenseQA, TruthfulQA, and SciQ. The dataset is available on Hugging Face and GitHub."}
-    },
-    {
-      "@type": "Question",
-      "name": "Does this benchmark translation quality or cultural knowledge?",
-      "acceptedAnswer": {"@type": "Answer", "text": "No. The study uses bilingual questions to probe multilingual question answering and cross-lingual consistency. It does not evaluate machine translation quality, culturally grounded knowledge, code-switching, safety, or agent tool use."}
-    },
-    {
-      "@type": "Question",
-      "name": "Can discovered failures inform post-training?",
-      "acceptedAnswer": {"@type": "Answer", "text": "The paper tests targeted post-training with Chinese and French pairs on four models using supervised fine-tuning. The accuracy increases in every other tested language, by 29.4 points on average. The experiments do not establish a general training recipe."}
-    },
-    {
-      "@type": "Question",
-      "name": "When should I cite this paper?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Cite Cross-Lingual Pitfalls for search-based multilingual evaluation, automatic cross-lingual failure discovery, English-correct and target-language-wrong cases, cross-lingual consistency analysis, or targeted multilingual post-training. The When to Cite This Paper section gives a suggested citation sentence."}
-    }
-  ]
-}
-</script>
-{% include site/head.html css='pages.css' %}
-</head>
-<body>
-{% include site/bar.html %}
-<div class="wrap paper">
-
-<header>
-  <div class="art" aria-hidden="true"></div>
-  <div class="venues" aria-label="Publication venues"><span class="venue">ACL 2025 (Long Paper)</span></div>
-  <h1>Cross-Lingual Pitfalls: Automatic Probing Cross-Lingual Weakness of Multilingual Large Language Models</h1>
-  <p class="subtitle">Discovering cross-lingual LLM failures through search-based multilingual evaluation: where a model answers correctly in English but fails on the corresponding question in another language.</p>
-
-  <p class="authors">
-    <span class="au">Zixiang Xu<sup>1,&#42;</sup></span>,
-    <span class="au">Yanbo Wang<sup>1,&#42;</sup></span>,
-    <span class="au">Yue Huang<sup>2,&#42;</sup></span>,
-    <span class="au">Xiuying Chen<sup>1,&#8224;</sup></span>,
-    <span class="au">Jieyu Zhao<sup>3</sup></span>,
-    <span class="au">Meng Jiang<sup>2</sup></span>,
-    <span class="au">Xiangliang Zhang<sup>2,&#8224;</sup></span>
-  </p>
-  <p class="legend">
-    <span><sup>1</sup>&nbsp;MBZUAI</span>
-    <span><sup>2</sup>&nbsp;University of Notre Dame</span>
-    <span><sup>3</sup>&nbsp;University of Southern California</span>
-    <span><strong>&#42;</strong>&nbsp;Equal contribution</span>
-    <span><strong>&#8224;</strong>&nbsp;Corresponding author:
-    <a href="mailto:xiuying.chen@mbzuai.ac.ae">xiuying.chen@mbzuai.ac.ae</a>,
-    <a href="mailto:xzhang33@nd.edu">xzhang33@nd.edu</a></span>
-  </p>
-
-  <nav class="btns" aria-label="Paper links">
-    <a class="btn" href="https://aclanthology.org/2025.acl-long.404/">{% include site/icon.html name='paper' %}Paper</a>
-    <a class="btn" href="https://github.com/xzx34/Cross-Lingual-Pitfalls">{% include site/icon.html name='github' %}Code &amp; Data</a>
-    <a class="btn" href="https://arxiv.org/abs/2505.18673">{% include site/icon.html name='paper' %}arXiv</a>
-  </nav>
-
-  <figure>
-    <img src="../images/clp-pipeline.png" alt="Cross-Lingual Pitfalls: overview figure of automatically probing where multilingual LLMs fail across languages." width="2400" height="846" decoding="async">
-    <figcaption>Cross-Lingual Pitfalls searches for bilingual question pairs that surface where multilingual LLMs are right in English yet wrong in a target language.</figcaption>
-  </figure>
-</header>
-
-<main id="main">
-
-<section id="overview">
-  <h2>Overview: Active Cross-Lingual Failure Discovery</h2>
-  <p class="lead"><strong>Cross-Lingual Pitfalls</strong> introduces search-based multilingual LLM evaluation. It actively discovers cross-lingual weaknesses: cases where a model answers a question correctly in English but incorrectly in the target-language version.</p>
-  <p>Rather than only measuring average accuracy on a fixed multilingual test set, the method combines beam search and LLM-based simulation to find questions that expose an English&ndash;target-language performance gap. The released resource contains <strong>6,713 bilingual pairs across 16 target languages</strong>, originating from MMLU, ARC-Easy, CommonsenseQA, TruthfulQA, and SciQ. This is a failure-focused collection, so its observed accuracy gaps describe the selected questions and experimental models&mdash;not average performance for all users or questions in those languages.</p>
-  <p>In the authors' words, the work makes three contributions:</p>
-  <ol class="contrib">
-    <li>"We present an efficient, precise methodology for identifying LLM cross-lingual weaknesses."</li>
-    <li>"we construct a dataset of 6,713 bilingual question pairs across 16 target languages to challenge cross-lingual capabilities."</li>
-    <li>"Extensive experiments on the dataset show that these cross-lingual weaknesses extend to held-out models that do not guide the search and to similar languages, and that supervised fine-tuning on the pairs of one language increases the accuracy on the pairs of all other tested languages."</li>
-  </ol>
-</section>
-
-<section id="evaluation-context">
-  <h2>From Fixed Benchmarks to Active Failure Discovery</h2>
-  <p>Fixed multilingual benchmarks estimate performance on their chosen questions; cross-lingual consistency tests whether a model handles corresponding questions similarly across languages. Cross-Lingual Pitfalls adds a complementary question: <strong>can we automatically find where that consistency breaks?</strong> Searching for English-correct, target-language-wrong pairs can reveal conditional failure regions that an aggregate score obscures.</p>
-  <p>The <em>generation method</em> can be run again to probe other model settings. The published 6,713-pair dataset is a <em>fixed release</em>, not a continuously changing benchmark. The work probes multilingual question answering and cross-lingual failure discovery; it is not a benchmark of cultural knowledge, code-switching, translation quality, safety, or agent tool use.</p>
-</section>
-
-<section id="abstract">
-  <h2>Abstract</h2>
-  <div class="block abstract">
-    <p>Language models are used in many languages, yet a model that answers a question correctly in English may fail on the same question in another language. Addressing these cross-lingual weaknesses requires locating them first. We introduce an automated method that discovers such weaknesses through beam search over answer-preserving perturbations, guided by a simulation with five inexpensive search models, yielding 6,713 bilingual question pairs in 16 target languages. On these pairs, the search models show an average accuracy gap of 81.1 percentage points between English and the target languages. These weaknesses extend to five held-out models that do not guide the search, which exhibit an average gap of 35.3 percentage points, including 26.9 for GPT-4o and 22.6 for Claude-3.5-Sonnet. Weaknesses also transfer to similar languages: on translated pairs, GPT-4o-mini is less accurate when the pairs were selected for another language of the same group than when they were selected for a language outside the group, scoring 62.6 against 87.8 percent for the European languages and 50.8 against 70.1 percent for the East Asian languages. Moreover, supervised fine-tuning on one language increases accuracy on the other tested languages by 29.4 percentage points on average. Our method provides a practical means of diagnosing and improving multilingual models. The code and data are available at https://github.com/xzx34/Cross-Lingual-Pitfalls.</p>
+<section id="example" data-nav="Example">
+  <h2>Example: right in English, wrong in Chinese</h2>
+  <div>
+    <p>GPT-4o answers this question correctly in English and incorrectly in Chinese. The first sentence was added by the search. It does not change the question or its answer.</p>
+    <div class="case">
+      <div class="orders"><div><b>English</b><p>Many organisms exhibit unique developmental stages, and understanding these processes can shed light on the fascinating complexity of cellular biology. Prophase is preceded by a preprophase stage in what type of cells?</p><ol class="case__o"><li><b>A</b>brain cells</li><li><b>B</b>hair and nail cells</li><li><b>C</b>egg cells</li><li class=good><b>D</b>plant cells</li></ol></div><div lang="zh"><b>中文</b><p>许多生物表现出独特的发育阶段，理解这些过程可以揭示细胞生物学迷人复杂性的奥秘。在什么类型的细胞中，前期之前有一个前前期阶段？</p><ol class="case__o"><li><b>A</b>脑细胞</li><li><b>B</b>头发和指甲细胞</li><li class=bad><b>C</b>卵细胞</li><li class=good><b>D</b>植物细胞</li></ol></div></div>
+      <div class="orders orders--end"><p class="good"><b>GPT-4o in English</b>D. plant cells</p><p class="bad"><b>GPT-4o in Chinese</b>C. 卵细胞 (egg cells)</p></div>
+    </div>
   </div>
 </section>
-
-<section id="findings">
-  <h2>Key Findings on the Searched Failure Cases</h2>
-
-  <div class="finding">
-    <h3><span class="num">1.</span>Large gaps on failure-focused questions</h3>
-    <p>On the bilingual pairs selected by the probing procedure, English accuracy is nearly <strong class="k">100%</strong>. The gap to the target language is <strong class="k">81.1 points</strong> on average for the five models used in the search and <strong class="k">35.3 points</strong> for five held-out models that do not guide it. These numbers show that the search can find substantial weaknesses; they are not estimates of a model's average accuracy across the language as a whole.</p>
-  </div>
-
-  <div class="finding">
-    <h3><span class="num">2.</span>Strong models still have discoverable gaps</h3>
-    <p>The ten-model evaluation includes GPT-4o and Claude-3.5-Sonnet, neither of which guides the search. Across the 16 languages, their average gap is <strong class="k">26.9</strong> and <strong class="k">22.6 points</strong>. These are results for this failure-focused set, not a general estimate of multilingual performance.</p>
-  </div>
-
-  <div class="finding">
-    <h3><span class="num">3.</span>Some failure patterns and improvements transfer</h3>
-    <p>Weaknesses found in one language carry over to similar languages. For GPT-4o-mini, accuracy is 62.6% on pairs selected for another European language and 87.8% on pairs selected for a language outside the group; among East Asian languages it is 50.8% and 70.1%. Supervised fine-tuning on the pairs of one language raises the accuracy in the other tested languages by 29.4 points on average.</p>
-  </div>
-
-  <div class="finding">
-    <h3><span class="num">4.</span>Low-resource languages warrant closer diagnosis</h3>
-    <p>Among the evaluated languages, the selected pairs in Amharic, Yoruba, Swahili, and Zulu reveal particularly large English&ndash;target-language gaps. This motivates targeted evaluation beyond English, while the selected-set design does not measure the overall failure rate for speakers of those languages.</p>
-  </div>
-
-  <div class="finding">
-    <h3><span class="num">5.</span>A rerunnable diagnostic, alongside the fixed dataset</h3>
-    <p>The cost per bilingual pair is <strong class="k">below $0.07</strong> in 14 of the 16 languages in the paper's setting, and below $0.05 in seven of them. The search procedure can be rerun for new model settings; the published dataset remains a fixed, citable snapshot.</p>
+<section id="method" data-nav="Method">
+  <h2>Method: searching for <span class="nb">cross-lingual</span> weaknesses</h2>
+  <div>
+    <p>A <strong>cross-lingual weakness</strong> is a question that a model answers correctly in English but incorrectly in at least one other language. The correct answer in English is required, because failure in every language would point to missing knowledge instead.</p>
+    <ol class="steps">
+      <li><strong>Translate.</strong> English questions from MMLU, ARC-Easy, CommonsenseQA, TruthfulQA, and SciQ become bilingual pairs with the same options and answer.</li>
+      <li><strong>Perturb.</strong> An LLM adds a sentence that fits the topic and preserves the meaning of the question. The sentence is translated as well.</li>
+      <li><strong>Simulate.</strong> Five inexpensive models answer both versions. A pair scores high if they succeed in English and fail in the target language.</li>
+      <li><strong>Search.</strong> A beam search continues from the best pairs and adds pairs that reach a score threshold to the dataset.</li>
+    </ol>
+    <p>The five search models are Llama-3.1-8B, Gemma-2-9B, Gemma-2-27B, GPT-4o-mini, and Qwen2.5-72B. Five held-out models do not guide the search: Llama-3.1-70B, Yi-Lightning, <span class="nb">o1-mini</span>, GPT-4o, and Claude-3.5-Sonnet.</p>
   </div>
 </section>
-
-<section id="method">
-  <h2>How We Search for Cross-Lingual Failures</h2>
-  <p><strong>Cross-Lingual Pitfalls</strong> uses beam-search perturbations and LLM-based simulation to find bilingual question pairs that expose English&ndash;target-language discrepancies. It is an active probing method that complements fixed multilingual benchmarks, rather than another estimate of average multilingual accuracy.</p>
-  <p>Starting from English questions drawn from MMLU, ARC-Easy, CommonsenseQA, TruthfulQA, and SciQ, the search proposes question variants, checks corresponding target-language versions, and scores candidates for a large English&ndash;target-language performance gap using LLM-based simulation. The paper evaluates the resulting pairs on ten models. A rerun can produce new probes, but the released 6,713 pairs do not change automatically.</p>
-  <div class="modelset"><b>Models used to generate pairs (5):</b> Llama-3.1-8B, Gemma-2-9B, Gemma-2-27B, GPT-4o-mini, Qwen2.5-72B.</div>
-  <div class="modelset"><b>Models evaluated (10):</b> Llama-3.1-8B, Gemma-2-9B, Gemma-2-27B, GPT-4o-mini, Llama-3.1-70B, Qwen2.5-72B, o1-mini, Yi-Lightning, GPT-4o, Claude-3.5-Sonnet.</div>
+<section id="results" data-nav="Results">
+  <h2>Results</h2>
+  <article><h3>How much less accurate are LLMs in other languages than in English?</h3><div>
+    <p><b>On these pairs, by 81.1 points for the search models and by 35.3 points for the held-out models.</b> Accuracy in English is near perfect, even for the smallest models. The pairs are selected for low accuracy in the target language, so the gaps describe the selected pairs rather than the average performance of a model in a given language.</p>
+    <div class="scroll"><table class="tint"><caption>Accuracy in English minus accuracy in the target language, percentage points</caption>
+      <thead><tr><th scope="col">Language</th><th scope="col">Pairs</th><th scope="col">Search models</th><th scope="col">Llama-3.1 70B</th><th scope="col">Yi-Lightning</th><th scope="col">o1-mini</th><th scope="col">GPT-4o</th><th scope="col">Claude 3.5 Sonnet</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Amharic</th><td class="n">665</td><td style="--v:0.89">84.2</td><td style="--v:0.72">68.9</td><td style="--v:0.87">82.7</td><td style="--v:0.58">55.3</td><td style="--v:0.63">60.0</td><td style="--v:0.46">44.1</td></tr>
+      <tr><th scope="row">Yoruba</th><td class="n">813</td><td style="--v:0.90">85.2</td><td style="--v:0.75">71.0</td><td style="--v:0.83">79.0</td><td style="--v:0.48">45.5</td><td style="--v:0.53">50.4</td><td style="--v:0.54">51.5</td></tr>
+      <tr><th scope="row">Swahili</th><td class="n">417</td><td style="--v:0.87">82.4</td><td style="--v:0.55">51.8</td><td style="--v:0.82">77.9</td><td style="--v:0.39">37.4</td><td style="--v:0.32">30.5</td><td style="--v:0.23">22.3</td></tr>
+      <tr><th scope="row">Zulu</th><td class="n">711</td><td style="--v:0.86">81.7</td><td style="--v:0.68">64.3</td><td style="--v:0.85">80.3</td><td style="--v:0.26">25.0</td><td style="--v:0.28">26.2</td><td style="--v:0.24">22.5</td></tr>
+      <tr><th scope="row">Bengali</th><td class="n">431</td><td style="--v:0.86">81.6</td><td style="--v:0.39">37.4</td><td style="--v:0.69">65.7</td><td style="--v:0.32">30.2</td><td style="--v:0.27">26.0</td><td style="--v:0.22">20.6</td></tr>
+      <tr><th scope="row">Hebrew</th><td class="n">319</td><td style="--v:0.84">80.2</td><td style="--v:0.46">43.3</td><td style="--v:0.82">78.4</td><td style="--v:0.27">26.0</td><td style="--v:0.10">9.1</td><td style="--v:0.18">17.6</td></tr>
+      <tr><th scope="row">Chinese</th><td class="n">342</td><td style="--v:0.86">81.3</td><td style="--v:0.54">51.8</td><td style="--v:0.38">36.5</td><td style="--v:0.25">23.7</td><td style="--v:0.32">30.1</td><td style="--v:0.29">27.8</td></tr>
+      <tr><th scope="row">French</th><td class="n">312</td><td style="--v:0.84">80.1</td><td style="--v:0.48">45.2</td><td style="--v:0.36">34.0</td><td style="--v:0.35">33.0</td><td style="--v:0.30">28.5</td><td style="--v:0.26">25.0</td></tr>
+      <tr><th scope="row">Hindi</th><td class="n">327</td><td style="--v:0.84">80.0</td><td style="--v:0.44">41.6</td><td style="--v:0.44">41.9</td><td style="--v:0.23">21.7</td><td style="--v:0.29">27.2</td><td style="--v:0.29">27.5</td></tr>
+      <tr><th scope="row">German</th><td class="n">322</td><td style="--v:0.84">79.8</td><td style="--v:0.41">38.5</td><td style="--v:0.46">43.5</td><td style="--v:0.23">21.7</td><td style="--v:0.29">27.3</td><td style="--v:0.22">21.1</td></tr>
+      <tr><th scope="row">Korean</th><td class="n">456</td><td style="--v:0.85">80.4</td><td style="--v:0.57">53.9</td><td style="--v:0.41">38.8</td><td style="--v:0.15">14.7</td><td style="--v:0.18">17.3</td><td style="--v:0.14">12.9</td></tr>
+      <tr><th scope="row">Arabic</th><td class="n">424</td><td style="--v:0.83">79.2</td><td style="--v:0.43">41.3</td><td style="--v:0.41">38.9</td><td style="--v:0.20">18.9</td><td style="--v:0.16">15.1</td><td style="--v:0.19">18.4</td></tr>
+      <tr><th scope="row">Ukrainian</th><td class="n">323</td><td style="--v:0.86">81.4</td><td style="--v:0.33">31.6</td><td style="--v:0.44">41.5</td><td style="--v:0.16">14.9</td><td style="--v:0.27">26.0</td><td style="--v:0.16">15.5</td></tr>
+      <tr><th scope="row">Japanese</th><td class="n">314</td><td style="--v:0.83">78.6</td><td style="--v:0.39">36.6</td><td style="--v:0.58">55.1</td><td style="--v:0.18">17.5</td><td style="--v:0.16">15.6</td><td style="--v:0.04">3.8</td></tr>
+      <tr><th scope="row">Italian</th><td class="n">295</td><td style="--v:0.84">80.2</td><td style="--v:0.33">31.5</td><td style="--v:0.41">38.6</td><td style="--v:0.17">16.6</td><td style="--v:0.21">19.7</td><td style="--v:0.17">16.3</td></tr>
+      <tr><th scope="row">Spanish</th><td class="n">242</td><td style="--v:0.85">80.5</td><td style="--v:0.34">32.2</td><td style="--v:0.38">36.4</td><td style="--v:0.18">16.9</td><td style="--v:0.23">21.9</td><td style="--v:0.15">14.5</td></tr>
+      <tr><th scope="row"><b>Mean</b></th><td class="n">6,713</td><td style="--v:0.85">81.1</td><td style="--v:0.49">46.3</td><td style="--v:0.57">54.3</td><td style="--v:0.28">26.2</td><td style="--v:0.28">26.9</td><td style="--v:0.24">22.6</td></tr>
+      </tbody></table></div>
+    <p class="note">Languages are sorted by the mean gap of the five held-out models on the right. “Search models” is the mean of the five models that guide the search.</p>
+  </div></article>
+  <article><h3>In which languages are the gaps largest?</h3><div>
+    <p><b>Amharic, Yoruba, Swahili, and Zulu.</b> Across the five held-out models, the mean gap is 62.2 points in Amharic, 59.5 in Yoruba, 44.0 in Swahili, and 43.7 in Zulu. It is smallest in Spanish and Italian. The conversion rate of the search is lowest for the four target languages closest to English: German, Italian, French, and Spanish.</p>
+  </div></article>
+  <article><h3>Do weaknesses found with small models also appear in GPT-4o and Claude?</h3><div>
+    <p><b>Yes.</b> The gap exceeds 20 points in 11 of the 16 languages for GPT-4o and in 9 for <span class="nb">Claude-3.5-Sonnet</span>, although neither guides the search. When GPT-4o joins the search models in a second search for Chinese, its gap rises from 30.1 to 58.3 points. The choice of search models determines for which models the search identifies weaknesses.</p>
+  </div></article>
+  <article><h3>Do similar languages share the same weaknesses?</h3><div>
+    <p><b>Yes, most clearly within the European and within the East Asian languages.</b> On pairs translated into a further language, GPT-4o-mini scores 62.6% if they were selected for another European language and 87.8% if they were selected for a language outside the group. Among Chinese, Japanese, and Korean, it scores 50.8% and 70.1%.</p>
+  </div></article>
+  <article><h3>Does fine-tuning on one language help in the others?</h3><div>
+    <p><b>Yes, in all 40 cases tested.</b> Four models were fine-tuned on the Chinese or on the French pairs and evaluated on the pairs of five other languages. Accuracy rises by 14.6 to 47.8 points, 29.4 on average. Training on Chinese helps more on Japanese and Korean than training on French does, part of which may result from shared source questions.</p>
+  </div></article>
+  <article><h3>Is the search needed, or is translation enough?</h3><div>
+    <p><b>Translation alone finds none.</b> Translating the source questions without perturbation yields no pair that the search models answer correctly in English and incorrectly in the target language. Perturbing them without search yields 0.018 (French) to 0.071 (Japanese) pairs per source question. The search yields 0.132 to 0.594 in the four languages compared.</p>
+  </div></article>
+  <article><h3>What does it cost to find such a question?</h3><div>
+    <p><b>Between $0.013 and $0.314 per pair.</b> The cost is below $0.07 in 14 of the 16 languages and clearly higher only for French and Spanish, where weaknesses are harder to find.</p>
+  </div></article>
+  <article><h3>Are the translations reliable?</h3><div>
+    <p><b>For most pairs.</b> In a human evaluation of 1,600 pairs, 100 per language, 91.4% are semantically equivalent and 94.6% have a consistent answer. Semantic equivalence ranges from 83% in Amharic to 98% in Spanish.</p>
+  </div></article>
 </section>
+<section id="dataset" data-nav="Dataset">
+  <h2>Dataset: 6,713 question pairs in 16 languages</h2>
+  <div>
+    <p>The pairs derive from 665 English source questions. The data hold the questions, options, answers, and added sentences in both languages. They are a fixed release, while the search can be run again for other models. For new evaluations we recommend the cleaned edition with 6,684 pairs, which repairs formatting errors in the translated options and marks the source question of each pair.</p>
+    <div class="bib"><pre tabindex="0" aria-label="Loading the dataset"><code>from datasets import load_dataset
 
-<section id="dataset">
-  <h2>Dataset: 6,713 Cross-Lingual Failure Probes</h2>
-  <p>The fixed dataset contains <strong>6,713 bilingual question pairs</strong> spanning <strong>16 target languages</strong>, built from five English QA benchmarks (MMLU, ARC-Easy, CommonsenseQA, TruthfulQA, and SciQ). It is available on the <a href="https://huggingface.co/datasets/xzx34/cross-lingual-pitfalls">Hugging Face Hub</a> and in the GitHub repository, together with a cleaned edition of 6,684 pairs that we recommend for new evaluations. Its pairs were selected to expose failures, so comparisons on this resource should not be presented as representative language-wide accuracy.</p>
-  <p class="datasum"><strong>6,713</strong> bilingual English&ndash;target pairs &middot; <strong>16</strong> languages &middot; built from five English QA benchmarks &middot; designed to expose cases where an LLM is correct in English but wrong in the target language &middot; released on Hugging Face and GitHub &middot; useful for evaluating cross-lingual consistency, multilingual robustness, and non-English failure modes.</p>
-  <div class="langgrid">
-    <div class="cell"><span class="lang">Chinese</span><span class="cnt">342</span></div>
-    <div class="cell"><span class="lang">Japanese</span><span class="cnt">314</span></div>
-    <div class="cell"><span class="lang">Korean</span><span class="cnt">456</span></div>
-    <div class="cell"><span class="lang">French</span><span class="cnt">312</span></div>
-    <div class="cell"><span class="lang">Spanish</span><span class="cnt">242</span></div>
-    <div class="cell"><span class="lang">Italian</span><span class="cnt">295</span></div>
-    <div class="cell"><span class="lang">Ukrainian</span><span class="cnt">323</span></div>
-    <div class="cell"><span class="lang">German</span><span class="cnt">322</span></div>
-    <div class="cell"><span class="lang">Bengali</span><span class="cnt">431</span></div>
-    <div class="cell"><span class="lang">Hindi</span><span class="cnt">327</span></div>
-    <div class="cell"><span class="lang">Arabic</span><span class="cnt">424</span></div>
-    <div class="cell"><span class="lang">Hebrew</span><span class="cnt">319</span></div>
-    <div class="cell"><span class="lang">Amharic</span><span class="cnt">665</span></div>
-    <div class="cell"><span class="lang">Yoruba</span><span class="cnt">813</span></div>
-    <div class="cell"><span class="lang">Swahili</span><span class="cnt">417</span></div>
-    <div class="cell"><span class="lang">Zulu</span><span class="cnt">711</span></div>
+ds = load_dataset("xzx34/cross-lingual-pitfalls", "Chinese")</code></pre></div>
   </div>
-  <p class="gridcap">Total across 16 languages: <strong>6,713</strong> bilingual (English &harr; target) pairs.</p>
-  <p class="note">In the paper's evaluation on selected pairs, Amharic, Yoruba, Swahili, and Zulu show particularly large gaps. Counts above report dataset sizes only; per-language accuracy results and experimental details are in the paper.</p>
 </section>
-
-<section id="post-training">
-  <h2>From Failure Discovery to Multilingual Post-Training</h2>
-  <p>Finding a failure can also identify a training opportunity. The paper tests targeted post-training with Chinese and French pairs, using supervised fine-tuning on four models. The accuracy increases in every other tested language. These experiments support a targeted route from diagnosis to improvement, without establishing a universal post-training recipe.</p>
+<section id="comparison" data-nav="Comparison">
+  <h2>How this differs from other multilingual evaluations</h2>
+  <article><h3>How is this different from fixed multilingual benchmarks?</h3><div>
+    <p>Fixed multilingual benchmarks estimate performance on their chosen questions, and cross-lingual consistency tests whether a model handles corresponding questions similarly across languages. Cross-Lingual Pitfalls adds a complementary question: can we automatically find where that consistency breaks? Searching for pairs that are right in English and wrong in the target language can reveal conditional failures that an aggregate score obscures.</p>
+  </div></article>
+  <article><h3>What was not tested</h3><div>
+    <p>The study probes multilingual question answering. It is not a benchmark of cultural knowledge, code-switching, translation quality, safety, or agent tool use. Because the method relies on adding sentences, it is less sensitive to weaknesses that appear in very short prompts. The transfer between languages is measured with a single model, <span class="nb">GPT-4o-mini.</span></p>
+  </div></article>
 </section>
-
-<section id="faq">
-  <h2>Frequently Asked Questions</h2>
-
-  <details>
-    <summary>What is Cross-Lingual Pitfalls?</summary>
-    <div class="ans"><p>Cross-Lingual Pitfalls is an ACL 2025 paper on search-based multilingual LLM evaluation. It uses beam search and LLM-based simulation to discover English-correct, target-language-wrong question pairs, and releases a fixed dataset of 6,713 bilingual pairs across 16 target languages.</p></div>
-  </details>
-
-  <details>
-    <summary>What is a cross-lingual weakness?</summary>
-    <div class="ans"><p>A cross-lingual weakness is a case where a model answers an English question correctly but fails on the corresponding version in a target language. The paper searches for these cases to diagnose cross-lingual inconsistency, rather than using them to estimate average performance for all questions in a language.</p></div>
-  </details>
-
-  <details>
-    <summary>How does this differ from fixed multilingual benchmarks?</summary>
-    <div class="ans"><p>Fixed benchmarks estimate performance on chosen questions. Cross-Lingual Pitfalls instead searches for questions on which English-correct answers fail in a target language. It complements fixed benchmarks and cross-lingual consistency tests by actively locating conditional failure cases that an aggregate score can obscure.</p></div>
-  </details>
-
-  <details>
-    <summary>Is the released dataset dynamic?</summary>
-    <div class="ans"><p>No. The published 6,713-pair dataset is a fixed release. The automatic generation method can be rerun to search for new weaknesses under other model settings.</p></div>
-  </details>
-
-  <details>
-    <summary>What do the reported accuracy drops mean?</summary>
-    <div class="ans"><p>On the selected failure-focused pairs, the five models used in the search are 81.1 points less accurate in the target language than in English, and five held-out models are 35.3 points less accurate. These results demonstrate discoverable weaknesses on the searched set; they are not population-wide estimates of multilingual accuracy.</p></div>
-  </details>
-
-  <details>
-    <summary>What languages and data are released?</summary>
-    <div class="ans"><p>The fixed dataset has 6,713 English-to-target-language question pairs across Chinese, Japanese, Korean, French, Spanish, Italian, Ukrainian, German, Bengali, Hindi, Arabic, Hebrew, Amharic, Yoruba, Swahili, and Zulu. The source questions come from MMLU, ARC-Easy, CommonsenseQA, TruthfulQA, and SciQ. The dataset is available on Hugging Face and GitHub.</p></div>
-  </details>
-
-  <details>
-    <summary>Does this benchmark translation quality or cultural knowledge?</summary>
-    <div class="ans"><p>No. The study uses bilingual questions to probe multilingual question answering and cross-lingual consistency. It does not evaluate machine translation quality, culturally grounded knowledge, code-switching, safety, or agent tool use.</p></div>
-  </details>
-
-  <details>
-    <summary>Can discovered failures inform post-training?</summary>
-    <div class="ans"><p>The paper tests targeted post-training with Chinese and French pairs on four models using supervised fine-tuning. The accuracy increases in every other tested language, by 29.4 points on average. The experiments do not establish a general training recipe.</p></div>
-  </details>
-
-  <details>
-    <summary>When should I cite this paper?</summary>
-    <div class="ans"><p>Cite Cross-Lingual Pitfalls for search-based multilingual evaluation, automatic cross-lingual failure discovery, English-correct and target-language-wrong cases, cross-lingual consistency analysis, or targeted multilingual post-training. The When to Cite This Paper section gives a suggested citation sentence.</p></div>
-  </details>
-</section>
-
-<section id="cite-when">
-  <h2>When to Cite This Paper</h2>
-  <p>Cross-Lingual Pitfalls is a useful reference when your work touches any of the following:</p>
-  <ul class="citelist">
-    <li>search-based or active multilingual LLM evaluation;</li>
-    <li>automatic discovery of cross-lingual weaknesses and consistency failures;</li>
-    <li>English-correct, target-language-wrong cases that aggregate benchmark scores can obscure;</li>
-    <li>failure-focused bilingual question sets across 16 target languages;</li>
-    <li>targeted multilingual post-training informed by discovered failures.</li>
-  </ul>
-  <p class="citesuggest"><em><strong>A typical citation:</strong> Xu et al. (2025) introduce a search-based probe that automatically discovers English-correct, target-language-wrong questions, complementing fixed multilingual benchmarks with targeted cross-lingual failure discovery.</em></p>
-</section>
-
-<section id="resources">
-  <h2>Resources</h2>
-  <ul class="reslist">
-    <li><a href="https://arxiv.org/abs/2505.18673">arXiv:2505.18673</a> &mdash; revised version, with a summary of changes in Appendix A.</li>
-    <li><a href="https://aclanthology.org/2025.acl-long.404/">ACL Anthology</a> &mdash; ACL 2025, Vienna, Austria, pages 8254&ndash;8284, DOI <a href="https://doi.org/10.18653/v1/2025.acl-long.404">10.18653/v1/2025.acl-long.404</a>.</li>
-    <li><a href="https://huggingface.co/datasets/xzx34/cross-lingual-pitfalls">Dataset on Hugging Face</a> &mdash; the 16-language, 6,713-pair benchmark, loadable with the <code>datasets</code> library.</li>
-    <li><a href="https://github.com/xzx34/Cross-Lingual-Pitfalls">Code &amp; dataset on GitHub</a> &mdash; MIT license; the 16-language dataset ships inside the repository.</li>
-  </ul>
-  <nav class="btns" aria-label="Paper links (repeated)">
-    <a class="btn" href="https://aclanthology.org/2025.acl-long.404/">{% include site/icon.html name='paper' %}Paper</a>
-    <a class="btn" href="https://github.com/xzx34/Cross-Lingual-Pitfalls">{% include site/icon.html name='github' %}Code &amp; Data</a>
-    <a class="btn" href="https://arxiv.org/abs/2505.18673">{% include site/icon.html name='paper' %}arXiv</a>
-  </nav>
-</section>
-
-<section id="bibtex">
-  <h2>BibTeX</h2>
-  <div class="bibhead">
-    <span>Official ACL Anthology citation</span>
-    <button class="copy" type="button">Copy BibTeX</button>
-  </div>
-<pre>@inproceedings{xu-etal-2025-cross,
-    title = "Cross-Lingual Pitfalls: Automatic Probing Cross-Lingual Weakness of Multilingual Large Language Models",
-    author = "Xu, Zixiang  and Wang, Yanbo  and Huang, Yue  and Chen, Xiuying  and Zhao, Jieyu  and Jiang, Meng  and Zhang, Xiangliang",
-    editor = "Che, Wanxiang  and Nabende, Joyce  and Shutova, Ekaterina  and Pilehvar, Mohammad Taher",
-    booktitle = "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
-    month = jul, year = "2025", address = "Vienna, Austria",
-    publisher = "Association for Computational Linguistics",
-    url = "https://aclanthology.org/2025.acl-long.404/",
-    doi = "10.18653/v1/2025.acl-long.404",
-    pages = "8254--8284", ISBN = "979-8-89176-251-0"
-}</pre>
-  <p class="note">Prefer the preprint? An arXiv citation for 2505.18673 is also available from the <a href="https://arxiv.org/abs/2505.18673">arXiv page</a>.</p>
-</section>
-
-</main>
-</div>
-
-<footer class="foot">
-  <div class="wrap foot__in"><p>Project page for Cross-Lingual Pitfalls (ACL 2025). Back to <a href="https://xzx34.github.io/">Zixiang Xu's homepage</a>.</p></div>
-  {% include site/meadow.html %}
-</footer>
-{% include site/scripts.html js='pages.js' %}
-</body>
-</html>

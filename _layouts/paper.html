@@ -1,0 +1,37 @@
+{% comment %} The page of one paper. The front matter holds what is stated about it (title, authors, links, abstract, citation), the page itself the sections in between.
+In a section the headings stand on the left and the text on the right: <section id data-nav><h2><div>text, or <article><h3>question</h3><div>answer. {% endcomment %}{% assign p = page.paper %}<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+{% include paper/head.html %}
+{% include site/head.html css='paper.css' %}</head>
+<body>
+{% include site/bar.html here=page.short content=content %}<main class="wrap paper" id="main">
+<header>
+  <p class="venues">{% for v in page.venues %}<span{% if forloop.first %} class="venue{% if v contains 'Preprint' %} is-pre{% endif %}"{% endif %}>{{ v }}</span>{% endfor %}</p>
+  <h1{% if page.long %} class="long"{% endif %}>{{ page.heading | default: p.title }}</h1>
+  <p class="say">{{ page.summary }}</p>
+  <p class="authors">{% for a in page.authors %}<span>{% if a.name == site.data.home.profile.name %}<a href="/">{{ a.name }}</a>{% elsif a.url %}<a href="{{ a.url }}">{{ a.name }}</a>{% else %}{{ a.name }}{% endif %}<sup>{{ a.at | join: ',' }}{% if a.mark %}{% if a.at %},{% endif %}{{ a.mark }}{% endif %}</sup></span> {% endfor %}</p>
+  <p class="legend">{% for i in page.institutions %}<span><sup>{{ forloop.index }}</sup> {{ i.name }}</span> {% endfor %}{% for n in page.author_notes %}<span><sup>{{ n.mark }}</sup> {{ n.text }}</span> {% endfor %}</p>
+  <nav class="btns" aria-label="Paper links">{% for l in page.links %}{% case l.label %}{% when 'Paper', 'arXiv' %}{% assign ic = 'paper' %}{% when 'Code', 'Code & Data' %}{% assign ic = 'github' %}{% when 'Data' %}{% assign ic = 'data' %}{% else %}{% assign ic = 'globe' %}{% endcase %}<a class="btn" href="{{ l.url }}">{% include site/icon.html name=ic %}{{ l.label | escape }}</a>{% endfor %}<a class="btn" href="#cite">BibTeX</a></nav>
+</header>
+<figure class="lead">
+  {% include paper/shot.html src=page.image.src height=page.image.height alt=page.image.alt lead=true %}
+  <figcaption>{{ page.image.caption }}</figcaption>
+</figure>
+<section id="abstract">
+  <h2>Abstract</h2>
+  <div><p>{{ page.abstract | strip }}</p></div>
+</section>
+{{ content }}
+<section id="cite">
+  <h2>Cite this paper</h2>
+  <div><p>{{ page.reference }}</p>
+  <div class="bib"><button class="copy" type="button">Copy BibTeX</button><pre tabindex="0" aria-label="BibTeX citation"><code>{{ page.bibtex | strip | escape }}</code></pre></div></div>
+</section>
+{% include paper/works.html %}
+</main>
+{% include site/foot.html %}
+{% include site/scripts.html js='paper.js' %}</body>
+</html>

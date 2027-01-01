@@ -5,13 +5,13 @@ Source for [xzx34.github.io](https://xzx34.github.io/), built with Jekyll and pu
 | Edit | Files |
 | --- | --- |
 | Homepage text, links, the papers it shows, what the small figures say | `_data/home.json` |
-| Papers | `_data/publications.yml`, with homepage figures cut from the papers in `images/papers/` |
+| Papers | `_data/publications.yml`, with one figure cut from each paper in `images/papers/` (1200 px wide) |
 | Photo | `images/avatar.webp`, and `images/portrait.jpg` for link previews |
 | Star counts | `_data/stars.json`. Browsers refresh the numbers from GitHub. |
 | Email, CV, metadata | `_config.yml`, `_includes/seo.html`, `_includes/profile-jsonld.html` |
 | Layouts | `_layouts/` and `_includes/` |
-| Styles and interactions | `assets/site/`. All pages: `base.css`, `site.js`. Homepage: `home.css`, `home.js`, `scene.js` (opening picture), `theory.js` (Research and the lines down the page), `figure.js` (small figure). Other pages: `pages.css`, `pages.js`. `way.js` draws the forest and the aurora behind the lists. |
-| Project pages | `<slug>/index.html`. [AlgoWorlds](https://github.com/xzx34/AlgoWorlds) is separate. |
+| Styles and interactions | `assets/site/`. All pages: `base.css`, `site.js`. Homepage: `home.css`, `home.js`, `scene.js` (opening picture), `theory.js` (Research and the lines down the page), `figure.js` (small figure), `way.js` (forest and aurora behind the lists). Other pages: `paper.css`, `paper.js`. |
+| Project pages | `<slug>/index.html`: what is stated about a paper (title, authors, links, abstract, citation) in the front matter, the sections below it. `_layouts/paper.html` and `_includes/paper/` make the page and its metadata. Figures are in `<slug>/images/` (2000 px wide). [AlgoWorlds](https://github.com/xzx34/AlgoWorlds) is separate. |
 
 ## Preview
 

@@ -32,6 +32,8 @@
       url: "https://openreview.net/forum?id=Dz5eZ0Kjjg"
     - label: "Code & Data"
       url: "https://github.com/xzx34/State-Tracking-MLLM"
+    - label: "arXiv"
+      url: "https://arxiv.org/abs/2612.51117"
 
 - title: "Grid-Bench: Can LLMs Predict How Discrete Worlds Change?"
   id: "gridbench"
@@ -137,6 +139,8 @@
       url: "https://github.com/yzhao062/agent-risk"
 
 - title: "VisualDecision: Stability of Visual Decision Models"
+  id: "visualdecision"
+  figure_height: 667   # images/papers/visualdecision.webp
   venue:
     - "Preprint 2026"
   authors: "Jingqi Tian*, <strong>Zixiang Xu*</strong>, Yiheng Du*, Xu Jiang, Junyuan Xiao, Xingming Shui, Qingqian Yang, Zhihuan Jiang, Deyi Zhu, Wenhao Zhang, Jiayu Ding, Kuanwei Lin, Hongbo Jin <span class='equal-contribution'>(* Equal contribution)</span>"
@@ -161,6 +165,8 @@
       url: "https://arxiv.org/abs/2607.11871"
 
 - title: "GTA: Graph Theory Agent and Benchmark for Algorithmic Graph Reasoning with LLMs"
+  id: "gta"
+  figure_height: 465   # images/papers/gta.webp, 1200 px wide, cut from the paper
   venue:
     - "Preprint 2026"
   authors: "<strong>Zixiang Xu</strong>, Yanbo Wang, Chenxi Wang, Lang Gao, Zirui Song, Yue Huang, Zhaorun Chen, Xiangliang Zhang, Xiuying Chen"
@@ -173,6 +179,8 @@
       url: "https://github.com/xzx34/GTA"
 
 - title: "Temporal-IRL: Modeling Port Congestion and Berth Scheduling with Inverse Reinforcement Learning"
+  id: "temporal-irl"
+  figure_height: 334   # images/papers/temporal-irl.webp
   venue:
     - "TRB 2025"
     - "Oral"
@@ -182,6 +190,8 @@
       url: "https://arxiv.org/abs/2506.19843"
 
 - title: "Do LLMs “Feel”? Emotion Circuits Discovery and Control"
+  id: "emotion"
+  figure_height: 710   # images/papers/emotion.webp
   venue:
     - "ICML 2026"
   authors: "Chenxi Wang, Yixuan Zhang, et al., <strong>Zixiang Xu</strong>, et al."
@@ -192,6 +202,8 @@
       url: "https://github.com/Aurora-cx/EmotionCircuits-LLM"
 
 - title: "Audio Jailbreak: An Open Comprehensive Benchmark for Jailbreaking Large Audio-Language Models"
+  id: "audio-jailbreak"
+  figure_height: 1201   # images/papers/audio-jailbreak.webp
   venue:
     - "ACL 2026"
   authors: "Zirui Song, Qian Jiang, et al., <strong>Zixiang Xu</strong>, et al."
@@ -202,6 +214,8 @@
       url: "https://github.com/mbzuai-nlp/AudioJailbreak"
 
 - title: "Beyond Survival: Evaluating LLMs in Social Deduction Games with Human-Aligned Strategies"
+  id: "beyond-survival"
+  figure_height: 447   # images/papers/beyond-survival.webp
   venue:
     - "EMNLP 2026"
   authors: "Zirui Song, Yuan Huang, Junchang Liu, et al., <strong>Zixiang Xu</strong>, et al."
@@ -210,6 +224,8 @@
       url: "https://aclanthology.org/2026.emnlp-main.2208/"
 
 - title: "ManipLVM-R1: Reinforcement Learning for Reasoning in Embodied Manipulation with Large Vision-Language Models"
+  id: "maniplvm"
+  figure_height: 634   # images/papers/maniplvm.webp
   venue:
     - "AAAI 2026"
   authors: "Zirui Song, Guangxian Ouyang, et al., <strong>Zixiang Xu</strong>, et al."
@@ -218,6 +234,8 @@
       url: "https://ojs.aaai.org/index.php/AAAI/article/view/38922"
 
 - title: "Under the Shadow of Babel: How Language Shapes Reasoning in LLMs"
+  id: "babel"
+  figure_height: 386   # images/papers/babel.webp
   venue:
     - "Findings of EMNLP 2025"
   authors: "Chenxi Wang, Yixuan Zhang, Lang Gao, <strong>Zixiang Xu</strong>, et al."
@@ -226,6 +244,8 @@
       url: "https://aclanthology.org/2025.findings-emnlp.1321/"
 
 - title: "Foundation Modeling for Payment Intelligence"
+  id: "payment"
+  figure_height: 660   # images/papers/payment.webp
   venue:
     - "Preprint 2026"
   authors: "Yuehan Qin, Yingtong Dou, Chenxiao Yu, Jiate Li, Wei Yang, <strong>Zixiang Xu</strong>, Yue Zhao, Yuzhong Chen, Yiwei Cai"
@@ -236,6 +256,8 @@
       url: "https://arxiv.org/abs/2612.06555"
 
 - title: "Crucible: Evaluating LLM Agents in Executable Chemistry Research Environments"
+  id: "crucible"
+  figure_height: 614   # images/papers/crucible.webp
   venue:
     - "Preprint 2026"
   authors: "Yinjun Liu*, Xinye Li*, Ruisen Peng*, Lang Gao, <strong>Zixiang Xu</strong>, Zirui Song, Xiuying Chen <span class='equal-contribution'>(* Equal contribution)</span>"
@@ -244,6 +266,8 @@
       url: "https://arxiv.org/abs/2611.34254"
 
 - title: "ProbeAgent: Principled Diagnosis of Agent Failures in Verifiable Environments"
+  id: "probeagent"
+  figure_height: 291   # images/papers/probeagent.webp
   venue:
     - "Preprint 2026"
   authors: "Yue Huang, Yuchen Ma, Shuhang Lin, Yuyang Wu, Zixuan Weng, <strong>Zixiang Xu</strong>, Xiangqi Wang, Yuexing Hao, Yujun Zhou, Yue Zhao, Olexandr Isayev, Stefan Feuerriegel, Xiangliang Zhang"
@@ -254,6 +278,8 @@
       url: "https://arxiv.org/abs/2611.26897"
 
 - title: "What a Calibrated Probability Hides: Belief-Level Post-Training for Decision Models"
+  id: "calibrated"
+  figure_height: 674   # images/papers/calibrated.webp
   venue:
     - "Preprint 2026"
   authors: "Xinye Li*, Zirui Song*, Huaxing Liu, Xiang Wang, Shuai Li, <strong>Zixiang Xu</strong>, Yinjun Liu, Zhewen Zhang, Xiaojun Chang, Xiuying Chen <span class='equal-contribution'>(* Equal contribution)</span>"
@@ -262,6 +288,8 @@
       url: "https://arxiv.org/abs/2611.25168"
 
 - title: "Evaluate Bias without Manual Test Sets: A Concept Representation Perspective for LLMs"
+  id: "concept-bias"
+  figure_height: 542   # images/papers/concept-bias.webp
   venue:
     - "Preprint 2025"
   authors: "Lang Gao, Kaiyang Wan, Wei Liu, et al., <strong>Zixiang Xu</strong>, et al."
@@ -270,6 +298,8 @@
       url: "https://arxiv.org/abs/2505.15524"
 
 - title: "GenUDC: High-Quality 3D Mesh Generation with Unsigned Dual Contouring Representation"
+  id: "genudc"
+  figure_height: 416   # images/papers/genudc.webp
   venue:
     - "ACM MM 2024"
   authors: "Ruowei Wang, Jiaqi Li, et al., <strong>Zixiang Xu</strong>, et al."
@@ -278,6 +308,8 @@
       url: "https://dl.acm.org/doi/abs/10.1145/3664647.3681241"
 
 - title: "MTFusion: Reconstructing Any 3D Object from Single Image Using Multi-word Textual Inversion"
+  id: "mtfusion"
+  figure_height: 373   # images/papers/mtfusion.webp
   venue:
     - "PRCV 2024"
     - "Oral"

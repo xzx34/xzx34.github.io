@@ -1,214 +1,205 @@
 ---
-layout: null
+layout: paper
+short: Graph Theory Agent
+long: true
+title: "GTA and GT Bench: How Graph Representation Changes LLM Algorithmic Reasoning (Xu et al., 2026)"
+description: "Written as sentences, an adjacency list, or a matrix, the same graph can change whether an LLM solves it. GT Bench covers 24 graph problems; GTA picks the format."
+paper:
+  title: "GTA: Graph Theory Agent and Benchmark for Algorithmic Graph Reasoning with LLMs"
+  date: "2026-09-10"
+  url: https://arxiv.org/abs/2609.12265
+  arxiv: "2609.12265"
+  doi: 10.48550/arXiv.2609.12265
+  code: https://github.com/xzx34/GTA
+venues:
+  - Preprint, September 2026
+summary: >-
+  How a graph is written in the prompt changes whether an LLM can solve a problem on it: accuracy on connectivity in sparse graphs spans <b>60.5% to 89.1%</b> across four equivalent formats. GT Bench measures this for 24 classical graph problems. The Graph Theory Agent (GTA) selects a format for each instance, breaks the algorithm into steps, and lifts a frozen Phi-4 from <b>53.5% to 69.1%</b> on the easy subset and from 33.0% to 41.5% on the hard one.
+authors:
+  - { name: Zixiang Xu, at: [1] }
+  - { name: Yanbo Wang, at: [2] }
+  - { name: Chenxi Wang, at: [3] }
+  - { name: Lang Gao, at: [3] }
+  - { name: Zirui Song, at: [3] }
+  - { name: Yue Huang, at: [4] }
+  - { name: Zhaorun Chen, at: [5] }
+  - { name: Xiangliang Zhang, at: [4] }
+  - { name: Xiuying Chen, at: [3], mark: "*" }
+institutions:
+  - { name: University of Southern California }
+  - { name: "University of California, Los Angeles" }
+  - { name: MBZUAI, full: Mohamed bin Zayed University of Artificial Intelligence }
+  - { name: University of Notre Dame }
+  - { name: University of Chicago }
+author_notes:
+  - { mark: "*", text: 'Corresponding author: <a href="mailto:xiuying.chen@mbzuai.ac.ae">xiuying.chen@mbzuai.ac.ae</a>' }
+links:
+  - { label: Paper, url: "https://arxiv.org/abs/2609.12265" }
+  - { label: Code & Data, url: "https://github.com/xzx34/GTA" }
+image:
+  src: images/representations.webp
+  height: 774
+  alt: "The same five-node undirected graph written as natural language, structured language, an adjacency list, and an adjacency matrix."
+  caption: The same undirected graph in the four input representations of GT Bench. Each keeps the same vertices and edges.
+topics: [graph reasoning, large language models, graph representation, prompt format sensitivity, algorithmic reasoning benchmark, adjacency list, adjacency matrix, LLM agents, adaptive representation selection, plan and decompose]
+abstract: >-
+  Large Language Models (LLMs) are increasingly asked to reason over structured data such as graphs, yet how reliably they can carry out multi-step graph algorithms in language remains unclear. Existing evaluations tend to use simple tasks on small graphs, to score code generation rather than reasoning over the graph itself, or to fix a single input format. We introduce <strong>Graph Theory Bench (GT Bench)</strong>, a benchmark covering 24 classical graph problems in 44 task–structure settings, with over 100,000 examples across four representations: natural language, structured language, adjacency list, and adjacency matrix. Evaluating eight LLMs on GT Bench shows that accuracy is strongly tied to the input representation, that the best representation shifts with graph density, size, and topology as well as with the model, and that this sensitivity persists, attenuated, in the strongest reasoning models. Building on these observations, we propose the <strong>Graph Theory Agent (GTA)</strong>, which pairs a preference-trained representation selector with plan-and-decompose scaffolding around a frozen executor LLM. GTA lifts Phi-4 from 53.5% to 69.1% on the benchmark’s easy split and from 33.0% to 41.5% on its hard split, outperforming eight prompting and agent baselines, and transfers without retraining to GraCoRe and NLGraph.
+reference: "Zixiang Xu, Yanbo Wang, Chenxi Wang, Lang Gao, Zirui Song, Yue Huang, Zhaorun Chen, Xiangliang Zhang, and Xiuying Chen. “GTA: Graph Theory Agent and Benchmark for Algorithmic Graph Reasoning with LLMs.” arXiv:2609.12265, 2026."
+bibtex: |
+  @misc{xu2026gta,
+    title         = {{GTA}: Graph Theory Agent and Benchmark for
+                     Algorithmic Graph Reasoning with {LLMs}},
+    author        = {Xu, Zixiang and Wang, Yanbo and Wang, Chenxi and
+                     Gao, Lang and Song, Zirui and Huang, Yue and
+                     Chen, Zhaorun and Zhang, Xiangliang and Chen, Xiuying},
+    year          = {2026},
+    eprint        = {2609.12265},
+    archivePrefix = {arXiv},
+    primaryClass  = {cs.AI},
+    doi           = {10.48550/arXiv.2609.12265},
+    url           = {https://arxiv.org/abs/2609.12265}
+  }
 ---
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GTA: Graph Theory Agent for Algorithmic Reasoning with LLMs</title>
-<meta name="description" content="GTA introduces GT Bench, covering 24 graph problems and four representations, plus an agent that improves algorithmic graph reasoning without retraining.">
-<meta name="robots" content="index,follow">
-<meta name="author" content="Zixiang Xu, Yanbo Wang, Chenxi Wang, Lang Gao, Zirui Song, Yue Huang, Zhaorun Chen, Xiangliang Zhang, Xiuying Chen">
-<link rel="canonical" href="https://xzx34.github.io/gta/">
-<meta name="citation_title" content="GTA: Graph Theory Agent and Benchmark for Algorithmic Graph Reasoning with LLMs">
-<meta name="citation_author" content="Xu, Zixiang">
-<meta name="citation_author" content="Wang, Yanbo">
-<meta name="citation_author" content="Wang, Chenxi">
-<meta name="citation_author" content="Gao, Lang">
-<meta name="citation_author" content="Song, Zirui">
-<meta name="citation_author" content="Huang, Yue">
-<meta name="citation_author" content="Chen, Zhaorun">
-<meta name="citation_author" content="Zhang, Xiangliang">
-<meta name="citation_author" content="Chen, Xiuying">
-<meta name="citation_publication_date" content="2026/09/10">
-<meta name="citation_public_url" content="https://xzx34.github.io/gta/">
-<meta name="citation_arxiv_id" content="2609.12265">
-<meta name="citation_doi" content="10.48550/arXiv.2609.12265">
-<meta name="citation_abstract_html_url" content="https://arxiv.org/abs/2609.12265">
-<meta property="og:type" content="article">
-<meta property="og:title" content="GTA: Graph Theory Agent for Algorithmic Reasoning with LLMs">
-<meta property="og:description" content="GTA introduces GT Bench, covering 24 graph problems and four representations, plus an agent that improves algorithmic graph reasoning without retraining.">
-<meta property="og:url" content="https://xzx34.github.io/gta/">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="GTA: Graph Theory Agent for Algorithmic Reasoning with LLMs">
-<meta name="twitter:description" content="GTA introduces GT Bench, covering 24 graph problems and four representations, plus an agent that improves algorithmic graph reasoning without retraining.">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ScholarlyArticle",
-  "name": "GTA: Graph Theory Agent and Benchmark for Algorithmic Graph Reasoning with LLMs",
-  "headline": "GTA: Graph Theory Agent and Benchmark for Algorithmic Graph Reasoning with LLMs",
-  "url": "https://xzx34.github.io/gta/",
-  "mainEntityOfPage": "https://xzx34.github.io/gta/",
-  "datePublished": "2026-09-10",
-  "inLanguage": "en",
-  "description": "GT Bench evaluates language-based algorithmic reasoning across 24 graph problems, 44 task-structure settings, and four equivalent graph encodings. GTA combines learned representation selection and algorithmic decomposition around a frozen executor LLM.",
-  "author": [
-    {"@id": "https://xzx34.github.io/#person", "@type": "Person", "name": "Zixiang Xu", "url": "https://xzx34.github.io/", "sameAs": "https://orcid.org/0009-0008-6672-004X", "affiliation": {"@type": "Organization", "name": "University of Southern California"}},
-    {"@type": "Person", "name": "Yanbo Wang", "affiliation": {"@type": "Organization", "name": "University of California, Los Angeles"}},
-    {"@type": "Person", "name": "Chenxi Wang", "affiliation": {"@type": "Organization", "name": "Mohamed bin Zayed University of Artificial Intelligence"}},
-    {"@type": "Person", "name": "Lang Gao", "affiliation": {"@type": "Organization", "name": "Mohamed bin Zayed University of Artificial Intelligence"}},
-    {"@type": "Person", "name": "Zirui Song", "affiliation": {"@type": "Organization", "name": "Mohamed bin Zayed University of Artificial Intelligence"}},
-    {"@type": "Person", "name": "Yue Huang", "affiliation": {"@type": "Organization", "name": "University of Notre Dame"}},
-    {"@type": "Person", "name": "Zhaorun Chen", "affiliation": {"@type": "Organization", "name": "University of Chicago"}},
-    {"@type": "Person", "name": "Xiangliang Zhang", "affiliation": {"@type": "Organization", "name": "University of Notre Dame"}},
-    {"@type": "Person", "name": "Xiuying Chen", "affiliation": {"@type": "Organization", "name": "Mohamed bin Zayed University of Artificial Intelligence"}}
-  ],
-  "identifier": [
-    {"@type": "PropertyValue", "propertyID": "arXiv", "value": "2609.12265"},
-    {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.48550/arXiv.2609.12265"}
-  ],
-  "sameAs": "https://arxiv.org/abs/2609.12265",
-  "codeRepository": "https://github.com/xzx34/GTA"
-}
-</script>
-{% include site/head.html css='pages.css' %}
-</head>
-<body>
-{% include site/bar.html %}
-<div class="wrap paper">
-<header>
-  <div class="art" aria-hidden="true"></div>
-  <div class="venues" aria-label="Publication venues"><span class="venue is-pre">Preprint 2026</span></div>
-  <h1>GTA: Graph Theory Agent and Benchmark for Algorithmic Graph Reasoning with LLMs</h1>
-  <p class="subtitle">Same graph, different representations. Measuring algorithmic reasoning&mdash;and improving it with adaptive representation selection and decomposition.</p>
-  <p class="authors">
-    <span class="au"><a href="https://xzx34.github.io/">Zixiang Xu</a><sup>1</sup></span>,
-    <span class="au">Yanbo Wang<sup>2</sup></span>,
-    <span class="au">Chenxi Wang<sup>3</sup></span>,
-    <span class="au">Lang Gao<sup>3</sup></span>,
-    <span class="au">Zirui Song<sup>3</sup></span>,
-    <span class="au">Yue Huang<sup>4</sup></span>,
-    <span class="au">Zhaorun Chen<sup>5</sup></span>,
-    <span class="au">Xiangliang Zhang<sup>4</sup></span>,
-    <span class="au">Xiuying Chen<sup>3,*</sup></span>
-  </p>
-  <p class="legend">
-    <span><sup>1</sup> University of Southern California</span>
-    <span><sup>2</sup> University of California, Los Angeles</span>
-    <span><sup>3</sup> Mohamed bin Zayed University of Artificial Intelligence</span>
-    <span><sup>4</sup> University of Notre Dame</span>
-    <span><sup>5</sup> University of Chicago</span>
-    <span><strong>*</strong> Corresponding author: <a href="mailto:xiuying.chen@mbzuai.ac.ae">xiuying.chen@mbzuai.ac.ae</a></span>
-  </p>
-  <nav class="btns" aria-label="Paper links">
-    <a class="btn" href="https://arxiv.org/abs/2609.12265">{% include site/icon.html name='paper' %}Paper</a>
-    <a class="btn" href="https://github.com/xzx34/GTA">{% include site/icon.html name='github' %}Code &amp; Data</a>
-  </nav>
-  <figure>
-    <a class="shot" href="images/representations.png" aria-label="View the four graph representations at full resolution"><img src="images/representations.png" alt="The same five-node undirected graph written as natural language, a structured edge list, an adjacency list, and an adjacency matrix. Each encoding preserves the same vertices and edges." width="2257" height="873" decoding="async"></a>
-    <figcaption>Four equivalent encodings of the same graph. The underlying problem stays fixed; the model's ability to solve it can change substantially.</figcaption>
-  </figure>
-</header>
-<main id="main">
-<section id="overview">
-  <h2>Overview (TL;DR)</h2>
-  <p class="lead">Can an LLM carry out a graph algorithm <strong>in language</strong>, rather than write a program that solves it? GT Bench tests whether models can interpret a graph, maintain intermediate state, and follow a sequence of dependent operations.</p>
-  <p>Across eight models, a seemingly simple choice&mdash;<strong>how the graph is represented</strong>&mdash;changes accuracy. No single encoding works best for every task, graph structure, and model. GTA turns this diagnosis into a method: choose a suitable representation for each problem, then plan and decompose the computation for a <strong>frozen executor LLM</strong>.</p>
-  <dl class="facts">
-    <div class="fact"><dt>24 problems</dt><dd>44 task&ndash;structure settings spanning sparse graphs, dense graphs, and trees.</dd></div>
-    <div class="fact"><dt>105,600 examples</dt><dd>Encoded examples across four equivalent representations, with algorithmically verified reference answers.</dd></div>
-    <div class="fact"><dt>+15.6 / +8.5 points</dt><dd>Phi-4 accuracy gains on GT Bench Easy / Hard, without updating the executor's weights.</dd></div>
-  </dl>
+<section id="example" data-nav="Example">
+  <h2>Example: one graph, two formats, two answers</h2>
+  <div>
+    <p>GPT-4o-mini is asked whether vertex 14 and vertex 3 are connected in an undirected graph with 17 vertices and 17 edges. They are, through vertices 4 and 8. Only the format of the graph differs between the two prompts.</p>
+    <div class="case">
+      <div class="orders"><div><b>Natural language</b><p>There is an edge between vertex 13 and vertex 11. There is an edge between vertex 12 and vertex 11. There is an edge between vertex 7 and vertex 15. … There is an edge between vertex 8 and vertex 4.</p></div><div><b>Adjacency list</b><p>Vertex 1: 3, 12<br>Vertex 2: 13, 7<br>Vertex 3: 1, 8<br>Vertex 4: 14, 8<br>…<br>Vertex 14: 4</p></div></div>
+      <div class="orders orders--end"><p class="bad"><b>Wrong</b>“Vertex 14 and vertex 3 are not connected.”</p><p class="good"><b>Right</b>“Yes, vertex 14 and vertex 3 are connected.”</p></div>
+    </div>
+    <p class="note">From the case studies of the paper. The failure is not a lack of capability in the abstract: the same model solves the same instance once the structure arrives in a form matched to the task.</p>
+  </div>
 </section>
-<section id="abstract">
-  <h2>Abstract</h2>
-  <div class="block abstract"><p>Large Language Models (LLMs) are increasingly asked to reason over structured data such as graphs, yet how reliably they can carry out multi-step graph algorithms in language remains unclear. Existing evaluations tend to use simple tasks on small graphs, to score code generation rather than reasoning over the graph itself, or to fix a single input format. We introduce <strong>Graph Theory Bench (GT Bench)</strong>, a benchmark covering 24 classical graph problems in 44 task&ndash;structure settings, with over 100,000 examples across four representations: natural language, structured language, adjacency list, and adjacency matrix. Evaluating eight LLMs on GT Bench shows that accuracy is strongly tied to the input representation, that the best representation shifts with graph density, size, and topology as well as with the model, and that this sensitivity persists, attenuated, in the strongest reasoning models. Building on these observations, we propose the <strong>Graph Theory Agent (GTA)</strong>, which pairs a preference-trained representation selector with plan-and-decompose scaffolding around a frozen executor LLM. GTA lifts Phi-4 from 53.5% to 69.1% on the benchmark's easy split and from 33.0% to 41.5% on its hard split, outperforming eight prompting and agent baselines, and transfers without retraining to GraCoRe and NLGraph. The benchmark, generation pipeline, and agent are open-source. Code: <a href="https://github.com/xzx34/GTA">https://github.com/xzx34/GTA</a>.</p></div>
-  <p class="note">Abstract reproduced from the manuscript.</p>
+<section id="benchmark" data-nav="GT Bench">
+  <h2>GT Bench: 24 graph problems in four formats</h2>
+  <div>
+    <p>Every problem instance is given in four equivalent representations: natural language, structured language, adjacency list, and adjacency matrix. Twenty problem types are evaluated on both sparse and dense graphs, and four are specific to trees, which yields 44 task–structure settings and 105,600 examples. Models answer in language, without writing or executing code.</p>
+    <dl class="list"><div><dt>Connectivity and structure</dt><dd>Connectivity, bipartiteness check, minimum cycle length, biconnected components, bridge count, triangle count, cycle count</dd></div><div><dt>Paths and combinatorial problems</dt><dd>Eulerian path and circuit, Hamiltonian path and circuit, maximum clique size, maximum independent set</dd></div><div><dt>Weights and flows</dt><dd>Shortest path length, spanning tree count, minimum and second minimum spanning tree, maximum flow, minimum cut, min-cost max-flow</dd></div><div><dt>Trees</dt><dd>Tree diameter, tree centroid, lowest common ancestor, maximum independent set of a tree</dd></div></dl>
+    <p>Graphs have 6 to 60 nodes, with ranges calibrated per task so that every instance fits the context window under all four representations. Generation is fully automated, and canonical algorithms supply the reference answers. The examples are split into an easy subset (GT-E) and a hard subset (GT-H).</p>
+  </div>
 </section>
-<section id="findings">
-  <h2>Key Findings &amp; Why They Matter</h2>
-  <div class="finding"><h3><span class="num">1.</span>Representation is part of the reasoning problem</h3><p>On sparse-graph Connectivity, mean accuracy across the eight evaluated models ranges from <strong>60.5% to 89.1%</strong> across encodings. The best format depends on the model and graph structure, so fixing one representation can conceal capabilities or exaggerate weaknesses.</p></div>
-  <div class="finding"><h3><span class="num">2.</span>Hard graph problems expose substantial headroom</h3><p>All eight models lose accuracy from the Easy to the Hard split. QwQ-32B, for example, falls from <strong>85.62% to 38.46%</strong>. Difficulty also changes model rankings: strong performance on easy instances does not establish reliable multi-step reasoning.</p></div>
-  <div class="finding"><h3><span class="num">3.</span>Selection and decomposition make complementary contributions</h3><p>With Phi-4 as the frozen executor, full GTA reaches <strong>69.1%</strong> on GT-E. Removing representation selection reduces this to 58.2%; removing planning and decomposition reduces it to 62.1%. Even a selector retrained for direct execution reaches 63.8%, leaving an additional 5.3-point gain from the full pipeline.</p></div>
-  <div class="finding"><h3><span class="num">4.</span>The gains transfer where reasoning headroom remains</h3><p>Components trained on GT Bench transfer to GraCoRe and NLGraph without benchmark-specific retraining. They also work with unseen executors: DeepSeek-R1 improves from <strong>64.1% to 72.2%</strong> on GT-H, while its near-ceiling scores on easier evaluation sets remain essentially unchanged.</p></div>
+<section id="method" data-nav="Agent">
+  <h2>GTA: how the agent works</h2>
+  <div>
+    <p>The base LLM, the executor, is never trained or fine-tuned on GT Bench data. Only the auxiliary modules around it are optimized.</p>
+    <ol class="steps">
+      <li><strong>Select a representation.</strong> A learned Selector chooses the format for each instance, based on the graph and the task. It is trained for a specific executor.</li>
+      <li><strong>Generate a plan.</strong> An off-the-shelf LLM formulates a high-level strategy, without detailed instructions or executable code.</li>
+      <li><strong>Decompose the plan.</strong> A trained Decomposer refines the strategy into a concise sequence of concrete sub-steps.</li>
+      <li><strong>Execute in language.</strong> The frozen executor works through the sub-steps to compute the answer.</li>
+    </ol>
+    <p>The Decomposer and the Selector are trained with direct preference optimization on pairs that are labeled by whether the executor reached a correct solution.</p>
+  </div>
 </section>
-<section id="method">
-  <h2>How GTA Works</h2>
-  <p>The graph and task remain unchanged. GTA adapts the representation and the reasoning procedure around the model.</p>
-  <ol class="pipe">
-    <li><strong>Select a representation.</strong> A learned Selector chooses natural language, structured language, an adjacency list, or an adjacency matrix based on the graph and task.</li>
-    <li><strong>Generate an algorithmic plan.</strong> A prompted, off-the-shelf Generator outlines the high-level strategy, rather than producing executable code.</li>
-    <li><strong>Decompose the plan.</strong> A trained Decomposer turns the strategy into concrete, sequential reasoning steps.</li>
-    <li><strong>Execute in language.</strong> The frozen Executor works through those steps to compute the answer, without external code execution.</li>
-  </ol>
-  <p>The Selector and Decomposer learn from demonstrations and preferences grounded in downstream task success. <strong>The Generator and Executor are not fine-tuned.</strong> This is a trained auxiliary framework around a frozen model, not a training-free agent.</p>
-</section>
-<section id="results">
+<section id="results" data-nav="Results">
   <h2>Results</h2>
-  <p>GTA achieves the highest accuracy across all four evaluation columns in the paper's comparison, using the same frozen Phi-4 executor as the baselines.</p>
-  <div class="table-wrap" role="region" aria-label="Accuracy comparison, scroll horizontally on narrow screens" tabindex="0">
-    <table>
-      <caption>Accuracy (%) with a frozen Phi-4 executor</caption>
+  <article><h3>Does the way a graph is written change LLM accuracy?</h3><div>
+    <p><b>Yes.</b> Accuracy swings with the input representation by up to nine points per model and far more on individual tasks. Connectivity on sparse graphs spans 60.5% to 89.1% across the four formats. Sensitivity persists in the strongest reasoning models, where the gap between the best and worst format narrows to 2.8 points for o3-mini and 1.9 for DeepSeek-R1.</p>
+    <div class="scroll"><table class="tint tint--wide"><caption>Accuracy by representation, averaged over the eight models, %</caption>
+      <thead><tr><th scope="col">Task</th><th scope="col">Natural language</th><th scope="col">Structured language</th><th scope="col">Adjacency matrix</th><th scope="col">Adjacency list</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Connectivity, sparse</th><td style="--v:0.94">87.3</td><td style="--v:0.96">88.0</td><td style="--v:0.00">60.5</td><td style="--v:1.00"><b>89.1</b></td></tr>
+      <tr><th scope="row">Bipartite check, sparse</th><td style="--v:0.49"><b>89.9</b></td><td style="--v:0.27">83.6</td><td style="--v:0.00">75.9</td><td style="--v:0.04">77.0</td></tr>
+      <tr><th scope="row">Maximum clique, dense</th><td style="--v:0.09">24.7</td><td style="--v:0.00">22.1</td><td style="--v:0.58"><b>38.6</b></td><td style="--v:0.45">34.9</td></tr>
+      <tr><th scope="row">Hamiltonian circuit, dense</th><td style="--v:0.01">81.4</td><td style="--v:0.00">81.0</td><td style="--v:0.07">83.0</td><td style="--v:0.26"><b>88.3</b></td></tr>
+      <tr><th scope="row">Tree centroid</th><td style="--v:0.48">56.3</td><td style="--v:0.64"><b>60.8</b></td><td style="--v:0.00">42.6</td><td style="--v:0.30">51.1</td></tr>
+      </tbody></table></div>
+  </div></article>
+  <article><h3>Which graph representation is best for LLMs?</h3><div>
+    <p><b>No single one.</b> Natural language suits tasks on sparse graphs, and structured language dominates on trees. The adjacency matrix wins on dense graphs, where it lays out every potential connection at once. The adjacency list is strongest for pathfinding and neighbor-iteration tasks at any density. The preference also depends on the model, so an evaluation that fixes one format across models will flatter some and shortchange others.</p>
+    <div class="scroll"><table class="tint tint--wide"><caption>Accuracy on GT Bench by model and representation, %</caption>
+      <thead><tr><th scope="col">Model</th><th scope="col">Natural language</th><th scope="col">Structured language</th><th scope="col">Adjacency matrix</th><th scope="col">Adjacency list</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Llama-3.1-8B</th><td style="--v:0.17">29.0</td><td style="--v:0.00">27.4</td><td style="--v:0.22"><b>29.4</b></td><td style="--v:0.12">28.5</td></tr>
+      <tr><th scope="row">Phi-4</th><td style="--v:0.53">43.7</td><td style="--v:0.66"><b>44.9</b></td><td style="--v:0.00">38.8</td><td style="--v:0.42">42.7</td></tr>
+      <tr><th scope="row">GPT-4o-mini</th><td style="--v:0.30">36.2</td><td style="--v:0.00">33.4</td><td style="--v:0.48">37.8</td><td style="--v:0.79"><b>40.7</b></td></tr>
+      <tr><th scope="row">Llama-3.3-70B</th><td style="--v:0.46"><b>44.9</b></td><td style="--v:0.04">41.1</td><td style="--v:0.00">40.7</td><td style="--v:0.37">44.1</td></tr>
+      <tr><th scope="row">GPT-4o</th><td style="--v:0.20">45.5</td><td style="--v:0.00">43.7</td><td style="--v:0.17">45.3</td><td style="--v:0.42"><b>47.6</b></td></tr>
+      <tr><th scope="row">QwQ-32B</th><td style="--v:0.11">63.1</td><td style="--v:0.11">63.1</td><td style="--v:0.00">62.1</td><td style="--v:1.00"><b>71.3</b></td></tr>
+      <tr><th scope="row">DeepSeek-R1</th><td style="--v:0.03">80.9</td><td style="--v:0.00">80.6</td><td style="--v:0.21"><b>82.5</b></td><td style="--v:0.03">80.9</td></tr>
+      <tr><th scope="row">o3-mini</th><td style="--v:0.00">87.4</td><td style="--v:0.27">89.9</td><td style="--v:0.17">89.0</td><td style="--v:0.30"><b>90.2</b></td></tr>
+      </tbody></table></div>
+    <p class="note">Bold marks the best format of each row. The tint shows the distance to the worst format of the row.</p>
+  </div></article>
+  <article><h3>Does it help to show all four representations at once?</h3><div>
+    <p><b>No.</b> Concatenating all formats into a single prompt consistently degrades accuracy relative to the best single format: from 29.4% to 22.4% for Llama-3.1-8B, from 44.9% to 34.6% for Phi-4, and from 47.6% to 40.3% for GPT-4o.</p>
+  </div></article>
+  <article><h3>How well do LLMs solve graph problems without code?</h3><div>
+    <p><b>Hard problems remain far from solved.</b> All eight models drop sharply from the easy to the hard subset. QwQ-32B falls by 47 points, from 85.62% to 38.46%, and the best evaluated model reaches 75.1%. The ordering changes as well: GPT-4o edges out Llama-3.3-70B on easy instances yet trails it on hard ones.</p>
+    <div class="scroll"><table><caption>Accuracy on the easy and hard subsets of GT Bench, %</caption>
+      <thead><tr><th scope="col">Model</th><th scope="col">Easy (GT-E)</th><th scope="col">Hard (GT-H)</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Llama-3.1-8B</th><td><i class="bar" style="--v:38.1"></i>38.13</td><td class="key"><i class="bar" style="--v:19.1"></i>19.05</td></tr>
+      <tr><th scope="row">GPT-4o-mini</th><td><i class="bar" style="--v:44.1"></i>44.15</td><td class="key"><i class="bar" style="--v:27.5"></i>27.47</td></tr>
+      <tr><th scope="row">Phi-4</th><td><i class="bar" style="--v:53.5"></i>53.51</td><td class="key"><i class="bar" style="--v:33.0"></i>32.97</td></tr>
+      <tr><th scope="row">Llama-3.3-70B</th><td><i class="bar" style="--v:58.2"></i>58.19</td><td class="key"><i class="bar" style="--v:30.4"></i>30.40</td></tr>
+      <tr><th scope="row">GPT-4o</th><td><i class="bar" style="--v:60.5"></i>60.54</td><td class="key"><i class="bar" style="--v:28.9"></i>28.94</td></tr>
+      <tr><th scope="row">QwQ-32B</th><td><i class="bar" style="--v:85.6"></i>85.62</td><td class="key"><i class="bar" style="--v:38.5"></i>38.46</td></tr>
+      <tr><th scope="row">DeepSeek-R1</th><td><i class="bar" style="--v:96.3"></i>96.32</td><td class="key"><i class="bar" style="--v:64.1"></i>64.10</td></tr>
+      <tr><th scope="row">o3-mini</th><td><i class="bar" style="--v:98.7"></i>98.66</td><td class="key"><i class="bar" style="--v:75.1"></i>75.09</td></tr>
+      </tbody></table></div>
+  </div></article>
+  <article><h3>How much does GTA improve accuracy?</h3><div>
+    <p><b>By 15.6 points on the easy and 8.5 points on the hard subset.</b> With the same frozen Phi-4 as executor, GTA achieves the highest accuracy on every benchmark, ahead of MaAS and AFlow. It is trained solely on GT Bench, so its accuracy on GraCoRe and NLGraph indicates transfer to related graph reasoning settings.</p>
+    <div class="scroll"><table><caption>Accuracy with a frozen Phi-4 executor, %</caption>
       <thead><tr><th scope="col">Method</th><th scope="col">GT-E</th><th scope="col">GT-H</th><th scope="col">GraCoRe</th><th scope="col">NLGraph</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Vanilla</th><td>53.5</td><td>33.0</td><td>66.8</td><td>80.2</td></tr>
-        <tr><th scope="row">CoT</th><td>52.1</td><td>34.2</td><td>67.2</td><td>81.0</td></tr>
-        <tr><th scope="row">LLM-Debate</th><td>58.9</td><td>35.5</td><td>70.3</td><td>84.4</td></tr>
-        <tr><th scope="row">Self-Refine</th><td>56.8</td><td>34.6</td><td>68.0</td><td>83.1</td></tr>
-        <tr><th scope="row">GraphTeam*</th><td>50.1</td><td>27.2</td><td>51.6</td><td>63.2</td></tr>
-        <tr><th scope="row">ADAS</th><td>52.8</td><td>32.7</td><td>67.5</td><td>80.5</td></tr>
-        <tr><th scope="row">AFlow</th><td>62.0</td><td>37.2</td><td>75.4</td><td>86.2</td></tr>
-        <tr><th scope="row">MaAS</th><td>63.2</td><td>37.6</td><td>78.8</td><td>86.0</td></tr>
-        <tr class="gta-row"><th scope="row">GTA (Ours)</th><td>69.1</td><td>41.5</td><td>80.5</td><td>89.4</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="note">GT-E / GT-H: GT Bench Easy / Hard. GTA is trained only on GT Bench. The method comparison uses 1,000 instances per dataset, with GraCoRe's Graph Understanding subset and sampled NLGraph instances; inference temperature is 0.01. *GraphTeam is adapted to reasoning-only execution, with search, coding, and tool execution disabled.</p>
-  <figure>
-    <a class="shot" href="images/scalability.png" aria-label="View graph-size scaling results at full resolution"><img src="images/scalability.png" alt="Accuracy versus graph scale increases from 0 to 60 percent on GT-E and GT-H. GTA degrades more gradually than vanilla Phi-4 and GPT-4o-mini, but its hard-split accuracy still declines as graphs grow." width="1480" height="580" loading="lazy" decoding="async"></a>
-    <figcaption>Increasing graph size remains challenging. GTA slows the loss of accuracy; it does not eliminate the difficulty of larger, harder graphs. Figure reproduced from the paper.</figcaption>
-  </figure>
+      <tr><th scope="row">Vanilla prompting</th><td>53.5</td><td>33.0</td><td>66.8</td><td>80.2</td></tr>
+      <tr><th scope="row">Chain of thought</th><td>52.1</td><td>34.2</td><td>67.2</td><td>81.0</td></tr>
+      <tr><th scope="row">LLM-Debate</th><td>58.9</td><td>35.5</td><td>70.3</td><td>84.4</td></tr>
+      <tr><th scope="row">Self-Refine</th><td>56.8</td><td>34.6</td><td>68.0</td><td>83.1</td></tr>
+      <tr><th scope="row">GraphTeam</th><td>50.1</td><td>27.2</td><td>51.6</td><td>63.2</td></tr>
+      <tr><th scope="row">ADAS</th><td>52.8</td><td>32.7</td><td>67.5</td><td>80.5</td></tr>
+      <tr><th scope="row">AFlow</th><td>62.0</td><td>37.2</td><td>75.4</td><td>86.2</td></tr>
+      <tr><th scope="row">MaAS</th><td>63.2</td><td>37.6</td><td>78.8</td><td>86.0</td></tr>
+      <tr><th scope="row"><b>GTA</b></th><td class="key">69.1</td><td class="key">41.5</td><td class="key">80.5</td><td class="key">89.4</td></tr>
+      </tbody></table></div>
+    <p class="note">GraphTeam is used in its reasoning-only configuration. Each method is evaluated on 1,000 instances per dataset.</p>
+  </div></article>
+  <article><h3>Which part of GTA matters most?</h3><div>
+    <p><b>The choice of representation.</b> Removing the Selector is the single most damaging change: GT-E falls from 69.1% to 58.2%. Removing planning and decomposition costs 7.0 points (62.1%), and replacing the learned Selector with a heuristic lookup costs 4.6 points (64.5%). The same ordering holds on GT-H, GraCoRe, and NLGraph.</p>
+  </div></article>
+  <article><h3>Does GTA work with other models?</h3><div>
+    <p><b>Yes, without retraining.</b> Its components were tuned with Phi-4, yet GPT-4o-mini and GPT-4o gain between 6 and 9 points on every benchmark. Where DeepSeek-R1 is already near ceiling its accuracy hardly changes, while on GT-H it gains 8.1 points.</p>
+    <div class="scroll"><table><caption>Accuracy without and with GTA, by executor, %</caption>
+      <thead><tr><th scope="col">Executor</th><th scope="col">GT-E</th><th scope="col">GT-H</th><th scope="col">GraCoRe</th><th scope="col">NLGraph</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">GPT-4o-mini</th><td>44.2 → <b>53.1</b></td><td>27.5 → <b>34.2</b></td><td>56.2 → <b>63.5</b></td><td>70.3 → <b>76.6</b></td></tr>
+      <tr><th scope="row">Phi-4</th><td>53.5 → <b>69.1</b></td><td>33.0 → <b>41.5</b></td><td>66.8 → <b>80.5</b></td><td>80.2 → <b>89.4</b></td></tr>
+      <tr><th scope="row">GPT-4o</th><td>60.5 → <b>68.8</b></td><td>28.9 → <b>36.9</b></td><td>70.2 → <b>78.8</b></td><td>81.4 → <b>88.2</b></td></tr>
+      <tr><th scope="row">DeepSeek-R1</th><td>96.3 → <b>96.4</b></td><td>64.1 → <b>72.2</b></td><td>97.6 → <b>97.6</b></td><td>99.0 → <b>98.8</b></td></tr>
+      </tbody></table></div>
+  </div></article>
+  <article><h3>Do the gains hold on larger graphs?</h3><div>
+    <p><b>GTA slows the loss of accuracy but does not remove it.</b> On GT-E it stays comparatively flat as the node count grows, while Phi-4 and GPT-4o-mini decline steadily. On GT-H it declines as well, far more gently than its own base model, which it outperforms at every size tested.</p>
+    <figure>{% include paper/shot.html src="images/scalability.webp" height=783 alt="Accuracy against graph scale on GT-E and GT-H for Phi-4, GPT-4o-mini, QwQ-32B and GTA." %}
+      <figcaption>Accuracy on the easy and hard subsets as the graph scale increases.</figcaption></figure>
+  </div></article>
+  <article><h3>What does GTA cost?</h3><div>
+    <p><b>$1.11 for 600 instances.</b> Each instance passes through the Selector, Generator, Decomposer, and executor once, so token usage is roughly five to six times that of plain prompting, which costs $0.20. LLM-Debate costs $7.29, Self-Refine $3.94, AFlow $2.01, and MaAS $0.92 on the same instances. Training, with its data generation, is a one-time cost of roughly $92.</p>
+  </div></article>
 </section>
-<section id="benchmark">
-  <h2>Inside GT Bench</h2>
-  <p>The benchmark covers <strong>20 problems on both sparse and dense graphs</strong>, plus <strong>four tree-specific problems</strong>. Every instance has four equivalent encodings. The 105,600-example total counts these encoded versions, not independent graphs.</p>
-  <ul class="task-list">
-    <li><strong>Connectivity and graph structure:</strong> Connectivity, Bipartiteness Check, Minimum Cycle Length, Biconnected Components, Bridge Count, Triangle Count, and Cycle Count.</li>
-    <li><strong>Paths and combinatorial problems:</strong> Eulerian Path and Circuit, Hamiltonian Path and Circuit, Maximum Clique Size, and Maximum Independent Set.</li>
-    <li><strong>Weighted optimization and flows:</strong> Shortest Path Length, Spanning Tree Count, Minimum Spanning Tree, Second Minimum Spanning Tree, Maximum Flow, Minimum Cut, and Min-Cost Max-Flow.</li>
-    <li><strong>Tree-specific problems:</strong> Tree Diameter, Tree Centroid, Lowest Common Ancestor, and Tree Maximum Independent Set.</li>
-  </ul>
-  <p>Graphs are generated automatically, with reference answers computed by task-specific algorithms. Evaluated sizes range from <strong>6 to 60 nodes</strong>, calibrated by task complexity and prompt length. Easy and Hard are defined by the task and graph structure, not simply by node count.</p>
+<section id="comparison" data-nav="Comparison">
+  <h2>Comparison with other graph benchmarks</h2>
+  <article><h3>GT Bench, GraCoRe, NLGraph, GraphOmni, and GraphAlgorithm</h3><div>
+    <div class="scroll"><table class="words"><caption>Reported scope and evaluation protocol</caption>
+      <thead><tr><th scope="col">Benchmark</th><th scope="col">Tasks</th><th scope="col">Scale</th><th scope="col">Input and execution</th></tr></thead>
+      <tbody>
+      <tr><th scope="row"><b>GT Bench</b></th><td>24 problems, 44 settings</td><td>105,600 encoded examples</td><td>Four equivalent graph encodings; answers in language</td></tr>
+      <tr><th scope="row"><a href="https://aclanthology.org/2025.coling-main.531/">GraCoRe</a></th><td>19 tasks</td><td>5,140 graphs</td><td>Pure and heterogeneous graphs; direct answers</td></tr>
+      <tr><th scope="row"><a href="https://proceedings.neurips.cc/paper_files/paper/2023/file/622afc4edf2824a1b6aaf5afe153fa93-Paper-Conference.pdf">NLGraph</a></th><td>8 tasks</td><td>29,370 problems</td><td>Natural-language graphs; direct answers</td></tr>
+      <tr><th scope="row"><a href="https://arxiv.org/abs/2504.12764">GraphOmni</a></th><td>6 core tasks, 2 extensions</td><td>241,726 core queries</td><td>Seven serializations and nine prompt schemes</td></tr>
+      <tr><th scope="row"><a href="https://arxiv.org/abs/2509.24260">GraphAlgorithm</a></th><td>239 problems</td><td>3,041 test instances</td><td>Algorithm reasoning, then generated and executed code</td></tr>
+      </tbody></table></div>
+  </div></article>
+  <article><h3>Studies of graph representation</h3><div>
+    <p><a href="https://proceedings.iclr.cc/paper_files/paper/2024/file/bf72f65f30eedf5d48da6980ee02b589-Paper-Conference.pdf">“Talk like a Graph” (Fatemi et al., 2024)</a> demonstrated that the choice among encodings matters, and <a href="https://arxiv.org/abs/2511.10234">Herbst et al. (2025)</a> show that LLM graph reasoners are not invariant to node relabeling, edge reordering, or syntax. GraphOmni studies both representation sensitivity and adaptive selection on six core tasks. GT Bench measures the sensitivity across 44 task–structure settings, four standard representations, and eight models, and GTA turns the choice into an adaptive, per-instance selection coupled with plan, decomposition, and execution.</p>
+  </div></article>
+  <article><h3>Benchmarks that score generated code</h3><div>
+    <p><a href="https://aclanthology.org/2025.findings-naacl.452/">GraphEval36K</a> evaluates generated programs on graph problems, and GraphAlgorithm evaluates algorithm design followed by code execution. This measures executable algorithmic solutions. GT Bench evaluates answers produced in language, which shows whether a model can interpret a graph, maintain intermediate algorithmic state, and carry out a sequence of dependent operations.</p>
+  </div></article>
+  <article><h3>What was not tested</h3><div>
+    <p>GT Bench consists of synthetically generated instances of classical graph problems. The evaluation does not establish performance on domain-attributed graphs or tasks that require social, molecular, or other application-specific knowledge, and the reported accuracy remains specific to the evaluated size ranges.</p>
+  </div></article>
 </section>
-<section id="faq">
-  <h2>Frequently Asked Questions</h2>
-  <details><summary>What is the difference between GT Bench and GTA?</summary><div class="ans"><p>GT Bench is the evaluation benchmark. GTA is the agent framework developed from its findings: a representation Selector, an Algorithm Generator, a Decomposer, and a frozen Executor.</p></div></details>
-  <details><summary>Does GTA solve graph problems by generating code?</summary><div class="ans"><p>No. The evaluated pipeline reasons in language without external code execution. Algorithms are used to generate and verify benchmark reference answers, not to solve test questions on behalf of the executor.</p></div></details>
-  <details><summary>Which parts of GTA are trained?</summary><div class="ans"><p>The Learned Selector and Algorithm Decomposer are optimized using supervised and preference-based training. The Algorithm Generator is prompted without task-specific fine-tuning, and the Executor's weights remain frozen.</p></div></details>
-  <details><summary>Is one graph representation always best?</summary><div class="ans"><p>No. The best encoding varies with the task, graph density, size, topology, and model. GTA selects a representation per instance rather than imposing a universal format.</p></div></details>
-  <details><summary>What do the results not establish?</summary><div class="ans"><p>These experiments evaluate synthetic classical graph problems and transfer to related graph benchmarks. They do not establish performance on domain-attributed molecular or social graphs, guarantee exact solutions, or show that accuracy remains stable at arbitrary graph sizes.</p></div></details>
-</section>
-<section id="resources">
-  <h2>Resources</h2>
-  <p><a href="https://arxiv.org/abs/2609.12265">arXiv:2609.12265</a> &mdash; preprint abstract page.</p>
-  <p><a href="https://github.com/xzx34/GTA">Code &amp; Data</a> are available on GitHub.</p>
-</section>
-<section id="citation">
-  <h2>BibTeX</h2>
-  <div class="bibhead"><span>Cite GT Bench and the GTA framework</span><button class="copy" type="button">Copy BibTeX</button></div>
-  {% raw %}<pre tabindex="0" aria-label="BibTeX citation"><code id="bibtex">@misc{xu2026gta,
-  title = {{GTA}: Graph Theory Agent and Benchmark for
-           Algorithmic Graph Reasoning with {LLMs}},
-  author = {Xu, Zixiang and Wang, Yanbo and Wang, Chenxi and
-            Gao, Lang and Song, Zirui and Huang, Yue and
-            Chen, Zhaorun and Zhang, Xiangliang and Chen, Xiuying},
-  year = {2026},
-  eprint = {2609.12265},
-  archivePrefix = {arXiv},
-  primaryClass = {cs.AI},
-  doi = {10.48550/arXiv.2609.12265},
-  url = {https://arxiv.org/abs/2609.12265}
-}</code></pre>{% endraw %}
-</section>
-</main>
-</div>
-
-<footer class="foot">
-  <div class="wrap foot__in"><p><a href="https://xzx34.github.io/">Zixiang Xu's Homepage</a> &nbsp;&middot;&nbsp; GTA &amp; GT Bench</p></div>
-  {% include site/meadow.html %}
-</footer>
-{% include site/scripts.html js='pages.js' %}
-</body>
-</html>

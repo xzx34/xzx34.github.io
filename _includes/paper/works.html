@@ -1,0 +1,5 @@
+{% comment %} The other papers of the same research direction on the homepage, each with its figure. A direction is found through the address of this page in _data/home.json. {% endcomment %}{% assign dir = nil %}{% for r in site.data.home.research %}{% for w in r.works %}{% if w.href == page.url %}{% assign dir = r %}{% endif %}{% endfor %}{% endfor %}{% if dir %}<section id="works">
+  <h2>More on {{ page.direction | default: dir.title }}</h2>
+  <ol class="works">{% for w in dir.works %}{% unless w.href == page.url %}{% for p in site.data.publications %}{% assign hit = false %}{% for l in p.links %}{% if l.url == w.href %}{% assign hit = true %}{% endif %}{% endfor %}{% if hit and p.id %}{% include paper/row.html p=p %}{% endif %}{% endfor %}{% endunless %}{% endfor %}</ol>
+</section>
+{% endif %}
