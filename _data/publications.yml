@@ -177,6 +177,8 @@
       url: "https://arxiv.org/abs/2609.12265"
     - label: "Code & Data"
       url: "https://github.com/xzx34/Graph-Theory-Bench"
+    - label: "Data"
+      url: "https://huggingface.co/datasets/xzx34/Graph-Theory-Bench"
 
 - title: "Temporal-IRL: Modeling Port Congestion and Berth Scheduling with Inverse Reinforcement Learning"
   id: "temporal-irl"

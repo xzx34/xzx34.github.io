@@ -36,11 +36,19 @@ author_notes:
 links:
   - { label: Paper, url: "https://arxiv.org/abs/2609.12265" }
   - { label: Code & Data, url: "https://github.com/xzx34/Graph-Theory-Bench" }
+  - { label: Data, url: "https://huggingface.co/datasets/xzx34/Graph-Theory-Bench" }
 image:
   src: images/representations.webp
   height: 774
   alt: "The same five-node undirected graph written as natural language, structured language, an adjacency list, and an adjacency matrix."
   caption: The same undirected graph in the four input representations of GT Bench. Each keeps the same vertices and edges.
+dataset:
+  name: Graph Theory Bench (GT Bench)
+  description: "1,760 examples: 440 instances of 24 graph problems in 44 task-structure settings, each as natural language, structured language, adjacency list, and adjacency matrix, with exact answers."
+  url: https://huggingface.co/datasets/xzx34/Graph-Theory-Bench
+  version: "1.0.0"
+  modified: "2027-01-01"
+  license: https://creativecommons.org/licenses/by/4.0/
 topics: [graph reasoning, large language models, graph representation, prompt format sensitivity, algorithmic reasoning benchmark, adjacency list, adjacency matrix, LLM agents, adaptive representation selection, plan and decompose]
 abstract: >-
   Large Language Models (LLMs) are increasingly asked to reason over structured data such as graphs, yet how reliably they can carry out multi-step graph algorithms in language remains unclear. Existing evaluations tend to use simple tasks on small graphs, to score code generation rather than reasoning over the graph itself, or to fix a single input format. We introduce <strong>Graph Theory Bench (GT Bench)</strong>, a benchmark covering 24 classical graph problems in 44 task–structure settings, with over 100,000 examples across four representations: natural language, structured language, adjacency list, and adjacency matrix. Evaluating eight LLMs on GT Bench shows that accuracy is strongly tied to the input representation, that the best representation shifts with graph density, size, and topology as well as with the model, and that this sensitivity persists, attenuated, in the strongest reasoning models. Building on these observations, we propose the <strong>Graph Theory Agent (GTA)</strong>, which pairs a preference-trained representation selector with plan-and-decompose scaffolding around a frozen executor LLM. GTA lifts Phi-4 from 53.5% to 69.1% on the benchmark’s easy split and from 33.0% to 41.5% on its hard split, outperforming eight prompting and agent baselines, and transfers without retraining to GraCoRe and NLGraph.
@@ -77,6 +85,10 @@ bibtex: |
     <p>Every problem instance is given in four equivalent representations: natural language, structured language, adjacency list, and adjacency matrix. Twenty problem types are evaluated on both sparse and dense graphs, and four are specific to trees, which yields 44 task–structure settings and 105,600 examples. Models answer in language, without writing or executing code.</p>
     <dl class="list"><div><dt>Connectivity and structure</dt><dd>Connectivity, bipartiteness check, minimum cycle length, biconnected components, bridge count, triangle count, cycle count</dd></div><div><dt>Paths and combinatorial problems</dt><dd>Eulerian path and circuit, Hamiltonian path and circuit, maximum clique size, maximum independent set</dd></div><div><dt>Weights and flows</dt><dd>Shortest path length, spanning tree count, minimum and second minimum spanning tree, maximum flow, minimum cut, min-cost max-flow</dd></div><div><dt>Trees</dt><dd>Tree diameter, tree centroid, lowest common ancestor, maximum independent set of a tree</dd></div></dl>
     <p>Graphs have 6 to 60 nodes, with ranges calibrated per task so that every instance fits the context window under all four representations. Generation is fully automated, and canonical algorithms supply the reference answers. The examples are split into an easy subset (GT-E) and a hard subset (GT-H).</p>
+    <div class="bib"><pre tabindex="0" aria-label="Loading the dataset"><code>from datasets import load_dataset
+
+ds = load_dataset("xzx34/Graph-Theory-Bench", "adjacency_list")   # or the other three formats</code></pre></div>
+    <p>The <a href="https://huggingface.co/datasets/xzx34/Graph-Theory-Bench">dataset on Hugging Face</a> holds the 440 instances that ship with the code, ten for each task–structure setting, in all four formats. The generator on <a href="https://github.com/xzx34/Graph-Theory-Bench">GitHub</a> produces larger sets.</p>
   </div>
 </section>
 <section id="method" data-nav="Agent">
