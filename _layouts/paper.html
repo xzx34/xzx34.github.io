@@ -21,8 +21,8 @@ In a section the headings stand on the left and the text on the right: <section 
   <figcaption>{{ page.image.caption }}</figcaption>
 </figure>
 <section id="abstract">
-  <h2>Abstract</h2>
-  <div><p>{{ page.abstract | strip }}</p></div>
+  <h2>{% if page.overview %}Overview{% else %}Abstract{% endif %}</h2>
+  <div>{% for x in page.overview %}<p>{{ x }}</p>{% else %}<p>{{ page.abstract | strip }}</p>{% endfor %}</div>
 </section>
 {{ content }}
 <section id="cite">

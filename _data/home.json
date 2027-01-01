@@ -297,7 +297,7 @@
         },
         {
           "name": "JevOut",
-          "what": "Natural context can flip decision models",
+          "what": "Natural context to redirect decision models",
           "tag": "Agenthon @ NeurIPS 2026",
           "published": true,
           "href": "/jevout/"

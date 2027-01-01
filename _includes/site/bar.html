@@ -4,7 +4,7 @@
 <div class="top">
   <div class="wrap top__in">
     <nav class="crumbs" aria-label="Breadcrumb"><a class="top__name" href="/">{{ site.data.home.profile.name }}</a><i aria-hidden="true">/</i><b>{{ include.here }}</b></nav>
-    {% if include.content %}<nav class="top__nav" aria-label="On this page"><a href="#abstract">Abstract</a>{% assign cuts = include.content | split: 'data-nav="' %}{% for c in cuts offset: 1 %}<a href="#{{ cuts[forloop.index0] | split: 'id="' | last | split: '"' | first }}">{{ c | split: '"' | first }}</a>{% endfor %}<a href="#cite">Cite</a><span class="top__rib" aria-hidden="true"></span></nav>
+    {% if include.content %}<nav class="top__nav" aria-label="On this page"><a href="#abstract">{% if page.overview %}Overview{% else %}Abstract{% endif %}</a>{% assign cuts = include.content | split: 'data-nav="' %}{% for c in cuts offset: 1 %}<a href="#{{ cuts[forloop.index0] | split: 'id="' | last | split: '"' | first }}">{{ c | split: '"' | first }}</a>{% endfor %}<a href="#cite">Cite</a><span class="top__rib" aria-hidden="true"></span></nav>
     {% endif %}{% include site/theme.html %}
   </div>
 </div>

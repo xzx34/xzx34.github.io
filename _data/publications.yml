@@ -98,9 +98,9 @@
     - label: "Code & Data"
       url: "https://github.com/wyf23187/LLM_CDV"
 
-- title: "JevOut: Natural Context Can Flip Decision Models"
+- title: "JevOut: Optimizing Natural Context to Redirect Decision Models"
   id: "jevout"
-  figure_height: 629   # images/papers/jevout.webp, 1200 px wide, cut from the paper
+  figure_height: 772   # images/papers/jevout.webp, 1200 px wide, cut from the paper
   date: "2026-09"
   venue:
     - "Preprint 2026"
@@ -176,7 +176,7 @@
     - label: "Paper"
       url: "https://arxiv.org/abs/2609.12265"
     - label: "Code & Data"
-      url: "https://github.com/xzx34/GTA"
+      url: "https://github.com/xzx34/Graph-Theory-Bench"
 
 - title: "Temporal-IRL: Modeling Port Congestion and Berth Scheduling with Inverse Reinforcement Learning"
   id: "temporal-irl"
