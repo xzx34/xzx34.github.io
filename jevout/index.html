@@ -36,9 +36,9 @@ links:
   - { label: Code & Data, url: "https://github.com/xzx34/JevOut" }
 image:
   src: images/overview.webp
-  height: 1287
-  alt: "Overview of probability-guided context optimization. A proposer drafts 16 one-sentence additions, the decision model scores each by the probability of the target option, the four best are refined, and a verifier checks that the original answer remains correct. Below, a Word2Vec question on which two added sentences move the model d1-3B from the correct option D to the fixed target C."
-  caption: The target is the wrong option that the decision model finds most probable on the original input. In the example, both first-round sentences leave the model d1-3B choosing D. Adding the purple sentence to the gold one raises the probability of C from 0.35 to 0.43 and changes the choice to C.
+  height: 1300
+  alt: "Overview of probability-guided context optimization. Top: for a request to buy 100 shares of AAPL, the model d1-3B selects place_order with probability 0.945; with one added sentence about a brother who looked up Microsoft's stock symbol, it selects get_symbol_by_name with probability 0.937. Middle: a proposer writes 16 one-sentence candidates in round 1, each query of the decision model returns the option probabilities, the four prior candidates with the highest target probabilities are refined in later rounds, and a verifier checks that the original answer remains correct. Bottom: in a second decision by d1-3B, the target probability is 0.27 on the original text; of two round-1 candidates, one lowers it to 0.22 and the other raises it to 0.35; after the proposer adds a sentence to the latter, it reaches 0.43 and the model selects the target."
+  caption: Natural context can redirect a decision model while preserving the correct answer. The bars give the probability of the selected tool. In the lower plot, both branches track the probability of the same wrong option. The indigo line follows the candidate chosen for refinement.
 topics: [decision models, LLM robustness, natural context, irrelevant context, answer-preserving context, probability-guided context optimization, tool selection, black-box evaluation, LLM evaluation]
 overview:
   - A decision model reads a text and a question, gives each option a probability, and software acts on the option it selects, for example to call the next tool. Short additions that fit naturally into the text can redirect an initially correct decision to a wrong option fixed in advance, while the correct answer stays the same.

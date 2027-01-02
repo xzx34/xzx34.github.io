@@ -100,7 +100,7 @@
 
 - title: "JevOut: Optimizing Natural Context to Redirect Decision Models"
   id: "jevout"
-  figure_height: 772   # images/papers/jevout.webp, 1200 px wide, cut from the paper
+  figure_height: 780   # images/papers/jevout.webp, 1200 px wide, cut from the paper
   date: "2026-09"
   venue:
     - "Preprint 2026"
